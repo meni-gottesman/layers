@@ -161,26 +161,12 @@
     {
      "id": "LHK6P6SKF2PQ2EOCHOU7FCF3",
      "kind": "Bowl",
-     "name": "Balance Bowl",
+     "name": "Build Balance Bowl",
      "note": "Yogurt · 17g Protein",
      "price": "9.50",
      "calories": 275,
      "category_id": "U3ZVIEUXB6FUAMEYRMCFYIBH",
-     "base": [
-      "Lactose Free Plain Greek Yogurt"
-     ],
-     "toppings": [
-      "Banana",
-      "Organic Strawberry",
-      "Organic Blueberry",
-      "Layers granola",
-      "Organic Cacao nibs",
-      "Organic Coconut flower nectar"
-     ],
-     "macros": {
-      "protein": 17
-     },
-     "slot": "menu/balance-bowl",
+     "slot": "menu/build-balance-bowl",
      "image_source": "src-img/menu/sq-balance-bowl.png"
     },
     {
@@ -188,7 +174,7 @@
      "kind": "Bowl",
      "name": "Chia & Oat Pudding",
      "note": "",
-     "price": "8.75",
+     "price": "9.20",
      "calories": null,
      "category_id": "U3ZVIEUXB6FUAMEYRMCFYIBH",
      "base": [
@@ -197,14 +183,6 @@
       "Organic chia seed",
       "Organic raw oat",
       "Organic sea salt"
-     ],
-     "toppings": [
-      "Banana",
-      "Organic Strawberry",
-      "Organic Blueberry",
-      "Layers granola",
-      "Organic Cacao nibs",
-      "Organic Coconut flower nectar"
      ],
      "slot": "menu/chia-oat-pudding",
      "image_source": "src-img/menu/sq-chia-oat-pudding.jpeg"
