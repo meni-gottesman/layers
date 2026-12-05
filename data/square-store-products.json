@@ -2245,7 +2245,7 @@
    "allow_order_item_quantities": false,
    "badges": {
     "out_of_stock": false,
-    "low_stock": false,
+    "low_stock": true,
     "on_sale": false
    },
    "only_subscribable": false,
@@ -2261,12 +2261,12 @@
    "avg_rating": null,
    "avg_rating_all": null,
    "inventory": {
-    "total": 5,
+    "total": 4,
     "all_variations_sold_out": false,
     "marked_sold_out_at_all_existing_locations": false,
     "marked_sold_out_skus_count": 0,
-    "all_inventory_total": 5,
-    "lowest": 5,
+    "all_inventory_total": 4,
+    "lowest": 4,
     "enabled": false,
     "some_variations_sold_out": false,
     "has_location_not_tracking": false
@@ -2315,7 +2315,7 @@
    },
    "updated_date": "2026-11-10T17:09:25+00:00",
    "created_date": "2026-07-25T19:50:10+00:00",
-   "indexed_date": "2026-12-01T00:16:52+00:00",
+   "indexed_date": "2026-12-05T20:44:36+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -4116,6 +4116,257 @@
       "og_title": "",
       "og_description": "",
       "site_link": "shop/layers-bowls/U3ZVIEUXB6FUAMEYRMCFYIBH",
+      "permalink": "",
+      "ancestor_site_category_ids": [
+       "V37RL3MLBAUNXD3UE6G55KA3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "G6JR27HCBDMYDAQKGX27ITLX",
+   "owner_id": "152630010",
+   "merchant_id": "MLEWKHPC5TX03",
+   "site_id": "672900839876723331",
+   "channel_id": "CH_waa6CDakWe1ykYufMjFYkFHwrFP2Ym2TWHsfYRlQuYC",
+   "site_product_id": "G6JR27HCBDMYDAQKGX27ITLX",
+   "square_id": "G6JR27HCBDMYDAQKGX27ITLX",
+   "visibility": "visible",
+   "visibility_tl": "Visible",
+   "name": "Sweet Like Sigma    (Antioxidant & Daily Wellness)",
+   "short_description": "<p><strong>Naturally Sweetened with Whole Fruit. </strong></p><p><strong><u>Limited Edition December 7-12</u></strong></p><p>Organic Strawberry &amp; Organic Dark cherry, Banana, Organic Lucuma Powder, Organic Naked Reds, Organic Dates, Organic beetroot powder, Uji ceremonial matcha  greek yogurt (lactose free)</p><p><br></p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><strong>Protein: 4g Fiber: 13g Sugar: 33g</strong></p>",
+   "popularity_score": null,
+   "cross_sell_product_ids": [],
+   "variation_type": "3",
+   "product_type": "food",
+   "product_type_details": {
+    "dietary_preferences": [
+     "gluten-free",
+     "nut-free"
+    ],
+    "calorie_count": 240,
+    "dietary_preferences_tl": [
+     "Gluten-free",
+     "Nut-free"
+    ],
+    "ingredients": [],
+    "ingredients_tl": []
+   },
+   "taxable": null,
+   "required_feature_to_sell": null,
+   "min_prep_time": null,
+   "min_prep_time_duration_iso8601": null,
+   "advanced_notice_duration": "",
+   "measurement_unit_abbreviation": null,
+   "measurement_unit_precision": null,
+   "has_multiple_measurement_units": false,
+   "is_alcoholic": false,
+   "per_order_max": 0,
+   "allow_order_item_quantities": false,
+   "badges": {
+    "out_of_stock": true,
+    "low_stock": false,
+    "on_sale": false
+   },
+   "only_subscribable": false,
+   "fulfillable": true,
+   "site_link": "product/sweet-like-sigma-antioxidant-daily-wellness-/G6JR27HCBDMYDAQKGX27ITLX",
+   "absolute_site_link": "https://layerssuperfoodbar.square.site/product/sweet-like-sigma-antioxidant-daily-wellness-/G6JR27HCBDMYDAQKGX27ITLX",
+   "permalink": null,
+   "seo_product_image_id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
+   "seo_page_description": null,
+   "seo_page_title": null,
+   "og_title": null,
+   "og_description": null,
+   "avg_rating": null,
+   "avg_rating_all": null,
+   "inventory": {
+    "total": 0,
+    "all_variations_sold_out": true,
+    "marked_sold_out_at_all_existing_locations": true,
+    "marked_sold_out_skus_count": 1,
+    "all_inventory_total": 0,
+    "lowest": 0,
+    "enabled": false,
+    "some_variations_sold_out": true,
+    "has_location_not_tracking": false
+   },
+   "price": {
+    "regular_high_with_subscriptions": 12.95,
+    "regular_low_formatted_with_modifiers": "$13.20",
+    "high_with_modifiers": 13.2,
+    "low_formatted_with_subscriptions": "$12.95",
+    "regular_high_formatted": "$12.95",
+    "high_with_subscriptions": 12.95,
+    "high_formatted_with_subscriptions": "$12.95",
+    "low_formatted": "$12.95",
+    "low_with_subscriptions_subunits": 1295,
+    "regular_high_formatted_with_subscriptions": "$12.95",
+    "high_with_subscriptions_subunits": 1295,
+    "low_with_modifiers_subunits": 1320,
+    "high": 12.95,
+    "low_with_modifiers": 13.2,
+    "regular_low_with_subscriptions_subunits": 1295,
+    "regular_low_formatted": "$12.95",
+    "low": 12.95,
+    "regular_high_with_subscriptions_subunits": 1295,
+    "low_subunits": 1295,
+    "regular_high_with_modifiers": 13.2,
+    "regular_low_with_subscriptions": 12.95,
+    "regular_high_with_modifiers_subunits": 1320,
+    "low_formatted_with_modifiers": "$13.20",
+    "regular_low_with_modifiers_subunits": 1320,
+    "low_with_subscriptions": 12.95,
+    "high_with_modifiers_subunits": 1320,
+    "high_formatted": "$12.95",
+    "regular_low": 12.95,
+    "high_formatted_with_modifiers": "$13.20",
+    "regular_low_subunits": 1295,
+    "regular_high_subunits": 1295,
+    "regular_low_with_modifiers": 13.2,
+    "high_subunits": 1295,
+    "regular_high": 12.95,
+    "regular_high_formatted_with_modifiers": "$13.20",
+    "regular_low_formatted_with_subscriptions": "$12.95"
+   },
+   "on_sale": false,
+   "combo_type_details": {
+    "slots": []
+   },
+   "updated_date": "2026-12-05T20:09:43+00:00",
+   "created_date": "2026-12-05T19:28:24+00:00",
+   "indexed_date": "2026-12-05T20:09:53+00:00",
+   "preordering": {
+    "pickup": false,
+    "delivery": false,
+    "shipping": false,
+    "dine_in": false,
+    "manual": false,
+    "download": false
+   },
+   "fulfillment_availability": {
+    "pickup": [],
+    "delivery": [],
+    "shipping": [],
+    "dine_in": [],
+    "manual": []
+   },
+   "thumbnail": {
+    "data": {
+     "owner_id": "152630010",
+     "format": "jpeg",
+     "created_at": "2026-12-05T19:30:33.358Z",
+     "absolute_url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg",
+     "absolute_urls": {
+      "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=320",
+      "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=640",
+      "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=80",
+      "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=2560",
+      "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=160",
+      "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=1280"
+     },
+     "url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg",
+     "urls": {
+      "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=320",
+      "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=640",
+      "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=80",
+      "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=2560",
+      "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=160",
+      "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=1280"
+     },
+     "site_product_image_id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
+     "updated_at": "2026-12-05T19:30:33.275Z",
+     "site_id": "672900839876723331",
+     "width": 2560,
+     "id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
+     "height": 2560
+    }
+   },
+   "placeholder_image": {
+    "data": {
+     "placeholder": true,
+     "url": "/images/commerce/store-app/app/universal_product_placeholder.png",
+     "absolute_url": "cdn3.editmysite.com/images/commerce/store-app/app/universal_product_placeholder.png"
+    }
+   },
+   "categoryIds": [
+    "5W3OSXQNGMS6S7VWCABEDN5Y",
+    "IJHWZELSMJ7O5JGQQ4TB3IQT",
+    "NHZ4DMFVUNX36J2GZ7LRK2BD"
+   ],
+   "images": {
+    "data": [
+     {
+      "owner_id": "152630010",
+      "format": "jpeg",
+      "created_at": "2026-12-05T19:30:33.358Z",
+      "absolute_url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg",
+      "absolute_urls": {
+       "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=320",
+       "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=640",
+       "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=80",
+       "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=2560",
+       "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=160",
+       "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=1280"
+      },
+      "url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg",
+      "urls": {
+       "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=320",
+       "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=640",
+       "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=80",
+       "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=2560",
+       "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=160",
+       "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=1280"
+      },
+      "site_product_image_id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
+      "updated_at": "2026-12-05T19:30:33.275Z",
+      "site_id": "672900839876723331",
+      "width": 2560,
+      "id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
+      "height": 2560
+     },
+     {
+      "owner_id": "152630010",
+      "format": "jpeg",
+      "created_at": "2026-12-05T20:09:27.461Z",
+      "absolute_url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg",
+      "absolute_urls": {
+       "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=320",
+       "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=640",
+       "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=80",
+       "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=2560",
+       "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=160",
+       "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=1280"
+      },
+      "url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg",
+      "urls": {
+       "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=320",
+       "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=640",
+       "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=80",
+       "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=2560",
+       "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=160",
+       "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=1280"
+      },
+      "site_product_image_id": "K3XMGBXDVX77QWSF7EO53BZC",
+      "updated_at": "2026-12-05T20:09:27.427Z",
+      "site_id": "672900839876723331",
+      "width": 2560,
+      "id": "K3XMGBXDVX77QWSF7EO53BZC",
+      "height": 2560
+     }
+    ]
+   },
+   "categories": {
+    "data": [
+     {
+      "site_category_id": "5W3OSXQNGMS6S7VWCABEDN5Y",
+      "name": "Layers Smoothies",
+      "seo_page_description": "",
+      "seo_page_title": "",
+      "og_title": "",
+      "og_description": "",
+      "site_link": "shop/layers-smoothies/5W3OSXQNGMS6S7VWCABEDN5Y",
       "permalink": "",
       "ancestor_site_category_ids": [
        "V37RL3MLBAUNXD3UE6G55KA3"
@@ -12144,7 +12395,7 @@
    "allow_order_item_quantities": false,
    "badges": {
     "out_of_stock": false,
-    "low_stock": false,
+    "low_stock": true,
     "on_sale": false
    },
    "only_subscribable": false,
@@ -12160,12 +12411,12 @@
    "avg_rating": null,
    "avg_rating_all": null,
    "inventory": {
-    "total": 5,
+    "total": 4,
     "all_variations_sold_out": false,
     "marked_sold_out_at_all_existing_locations": false,
     "marked_sold_out_skus_count": 0,
-    "all_inventory_total": 5,
-    "lowest": 5,
+    "all_inventory_total": 4,
+    "lowest": 4,
     "enabled": false,
     "some_variations_sold_out": false,
     "has_location_not_tracking": false
@@ -12214,7 +12465,7 @@
    },
    "updated_date": "2026-11-18T16:52:09+00:00",
    "created_date": "2026-11-10T06:30:36+00:00",
-   "indexed_date": "2026-12-01T00:16:52+00:00",
+   "indexed_date": "2026-12-04T22:30:48+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -13430,8 +13681,8 @@
  ],
  "meta": {
   "pagination": {
-   "total": 46,
-   "count": 46,
+   "total": 47,
+   "count": 47,
    "per_page": 200,
    "current_page": 1,
    "total_pages": 1,

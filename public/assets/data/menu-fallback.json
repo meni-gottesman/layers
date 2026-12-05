@@ -427,6 +427,34 @@
      ],
      "slot": "menu/her-power",
      "image_source": "src-img/menu/sq-her-power.png"
+    },
+    {
+     "id": "G6JR27HCBDMYDAQKGX27ITLX",
+     "kind": "Smoothie",
+     "name": "Sweet Like Sigma",
+     "note": "Antioxidant & Daily Wellness",
+     "price": "13.20",
+     "calories": 240,
+     "category_id": "5W3OSXQNGMS6S7VWCABEDN5Y",
+     "ingredients": [
+      "Organic Strawberry & Organic Dark cherry",
+      "Banana",
+      "Organic Lucuma Powder",
+      "Organic Naked Reds",
+      "Organic Dates",
+      "Organic beetroot powder",
+      "Uji ceremonial matcha greek yogurt (lactose free)"
+     ],
+     "macros": {
+      "protein": 4,
+      "fiber": 13,
+      "sugar": 33
+     },
+     "allergens": [
+      "Nut-free and tree-nut-free (no cross-contact)."
+     ],
+     "slot": "menu/sweet-like-sigma",
+     "image_source": "src-img/menu/sq-sweet-like-sigma.jpeg"
     }
    ]
   },
