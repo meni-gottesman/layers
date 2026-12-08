@@ -2602,7 +2602,7 @@
    },
    "updated_date": "2026-10-15T04:43:41+00:00",
    "created_date": "2026-03-30T04:44:25+00:00",
-   "indexed_date": "2026-12-03T20:08:54+00:00",
+   "indexed_date": "2026-12-06T22:45:18+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -3054,12 +3054,12 @@
    "avg_rating": null,
    "avg_rating_all": null,
    "inventory": {
-    "total": 50,
+    "total": 49,
     "all_variations_sold_out": false,
     "marked_sold_out_at_all_existing_locations": false,
     "marked_sold_out_skus_count": 0,
-    "all_inventory_total": 50,
-    "lowest": 50,
+    "all_inventory_total": 49,
+    "lowest": 49,
     "enabled": false,
     "some_variations_sold_out": false,
     "has_location_not_tracking": false
@@ -3108,7 +3108,7 @@
    },
    "updated_date": "2026-11-10T06:41:05+00:00",
    "created_date": "2026-08-26T04:42:13+00:00",
-   "indexed_date": "2026-12-04T20:55:43+00:00",
+   "indexed_date": "2026-12-07T18:00:03+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -4014,7 +4014,7 @@
    },
    "updated_date": "2026-12-01T18:19:55+00:00",
    "created_date": "2026-06-16T17:23:27+00:00",
-   "indexed_date": "2026-12-03T20:08:57+00:00",
+   "indexed_date": "2026-12-07T22:17:28+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -4135,7 +4135,7 @@
    "visibility": "visible",
    "visibility_tl": "Visible",
    "name": "Sweet Like Sigma    (Antioxidant & Daily Wellness)",
-   "short_description": "<p><strong>Naturally Sweetened with Whole Fruit. </strong></p><p><strong><u>Limited Edition December 7-12</u></strong></p><p>Organic Strawberry &amp; Organic Dark cherry, Banana, Organic Lucuma Powder, Organic Naked Reds, Organic Dates, Organic beetroot powder, Uji ceremonial matcha  greek yogurt (lactose free)</p><p><br></p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><strong>Protein: 4g Fiber: 13g Sugar: 33g</strong></p>",
+   "short_description": "<p><strong><u>Limited Edition December 7-12</u></strong></p><p><strong>Naturally Sweetened with Whole Fruit.</strong></p><p>Organic Strawberry &amp; Organic Dark cherry, Banana, Organic Lucuma Powder, Organic Naked Reds, Organic Dates, Organic beetroot powder, Uji ceremonial matcha greek yogurt (lactose free)</p><p><br></p><p><strong>Protein: 4g Fiber: 8g Sugar: 37g</strong></p>",
    "popularity_score": null,
    "cross_sell_product_ids": [],
    "variation_type": "3",
@@ -4145,7 +4145,7 @@
      "gluten-free",
      "nut-free"
     ],
-    "calorie_count": 240,
+    "calorie_count": 255,
     "dietary_preferences_tl": [
      "Gluten-free",
      "Nut-free"
@@ -4165,7 +4165,7 @@
    "per_order_max": 0,
    "allow_order_item_quantities": false,
    "badges": {
-    "out_of_stock": true,
+    "out_of_stock": false,
     "low_stock": false,
     "on_sale": false
    },
@@ -4174,7 +4174,7 @@
    "site_link": "product/sweet-like-sigma-antioxidant-daily-wellness-/G6JR27HCBDMYDAQKGX27ITLX",
    "absolute_site_link": "https://layerssuperfoodbar.square.site/product/sweet-like-sigma-antioxidant-daily-wellness-/G6JR27HCBDMYDAQKGX27ITLX",
    "permalink": null,
-   "seo_product_image_id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
+   "seo_product_image_id": "K3XMGBXDVX77QWSF7EO53BZC",
    "seo_page_description": null,
    "seo_page_title": null,
    "og_title": null,
@@ -4183,60 +4183,60 @@
    "avg_rating_all": null,
    "inventory": {
     "total": 0,
-    "all_variations_sold_out": true,
-    "marked_sold_out_at_all_existing_locations": true,
-    "marked_sold_out_skus_count": 1,
+    "all_variations_sold_out": false,
+    "marked_sold_out_at_all_existing_locations": false,
+    "marked_sold_out_skus_count": 0,
     "all_inventory_total": 0,
-    "lowest": 0,
+    "lowest": null,
     "enabled": false,
-    "some_variations_sold_out": true,
-    "has_location_not_tracking": false
+    "some_variations_sold_out": false,
+    "has_location_not_tracking": true
    },
    "price": {
-    "regular_high_with_subscriptions": 12.95,
-    "regular_low_formatted_with_modifiers": "$13.20",
-    "high_with_modifiers": 13.2,
-    "low_formatted_with_subscriptions": "$12.95",
-    "regular_high_formatted": "$12.95",
-    "high_with_subscriptions": 12.95,
-    "high_formatted_with_subscriptions": "$12.95",
-    "low_formatted": "$12.95",
-    "low_with_subscriptions_subunits": 1295,
-    "regular_high_formatted_with_subscriptions": "$12.95",
-    "high_with_subscriptions_subunits": 1295,
-    "low_with_modifiers_subunits": 1320,
-    "high": 12.95,
-    "low_with_modifiers": 13.2,
-    "regular_low_with_subscriptions_subunits": 1295,
-    "regular_low_formatted": "$12.95",
-    "low": 12.95,
-    "regular_high_with_subscriptions_subunits": 1295,
-    "low_subunits": 1295,
-    "regular_high_with_modifiers": 13.2,
-    "regular_low_with_subscriptions": 12.95,
-    "regular_high_with_modifiers_subunits": 1320,
-    "low_formatted_with_modifiers": "$13.20",
-    "regular_low_with_modifiers_subunits": 1320,
-    "low_with_subscriptions": 12.95,
-    "high_with_modifiers_subunits": 1320,
-    "high_formatted": "$12.95",
-    "regular_low": 12.95,
-    "high_formatted_with_modifiers": "$13.20",
-    "regular_low_subunits": 1295,
-    "regular_high_subunits": 1295,
-    "regular_low_with_modifiers": 13.2,
-    "high_subunits": 1295,
-    "regular_high": 12.95,
-    "regular_high_formatted_with_modifiers": "$13.20",
-    "regular_low_formatted_with_subscriptions": "$12.95"
+    "regular_high_with_subscriptions": 11.95,
+    "regular_low_formatted_with_modifiers": "$12.20",
+    "high_with_modifiers": 12.2,
+    "low_formatted_with_subscriptions": "$11.95",
+    "regular_high_formatted": "$11.95",
+    "high_with_subscriptions": 11.95,
+    "high_formatted_with_subscriptions": "$11.95",
+    "low_formatted": "$11.95",
+    "low_with_subscriptions_subunits": 1195,
+    "regular_high_formatted_with_subscriptions": "$11.95",
+    "high_with_subscriptions_subunits": 1195,
+    "low_with_modifiers_subunits": 1220,
+    "high": 11.95,
+    "low_with_modifiers": 12.2,
+    "regular_low_with_subscriptions_subunits": 1195,
+    "regular_low_formatted": "$11.95",
+    "low": 11.95,
+    "regular_high_with_subscriptions_subunits": 1195,
+    "low_subunits": 1195,
+    "regular_high_with_modifiers": 12.2,
+    "regular_low_with_subscriptions": 11.95,
+    "regular_high_with_modifiers_subunits": 1220,
+    "low_formatted_with_modifiers": "$12.20",
+    "regular_low_with_modifiers_subunits": 1220,
+    "low_with_subscriptions": 11.95,
+    "high_with_modifiers_subunits": 1220,
+    "high_formatted": "$11.95",
+    "regular_low": 11.95,
+    "high_formatted_with_modifiers": "$12.20",
+    "regular_low_subunits": 1195,
+    "regular_high_subunits": 1195,
+    "regular_low_with_modifiers": 12.2,
+    "high_subunits": 1195,
+    "regular_high": 11.95,
+    "regular_high_formatted_with_modifiers": "$12.20",
+    "regular_low_formatted_with_subscriptions": "$11.95"
    },
    "on_sale": false,
    "combo_type_details": {
     "slots": []
    },
-   "updated_date": "2026-12-05T20:09:43+00:00",
+   "updated_date": "2026-12-07T00:52:29+00:00",
    "created_date": "2026-12-05T19:28:24+00:00",
-   "indexed_date": "2026-12-05T20:09:53+00:00",
+   "indexed_date": "2026-12-07T00:53:32+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -4256,30 +4256,30 @@
     "data": {
      "owner_id": "152630010",
      "format": "jpeg",
-     "created_at": "2026-12-05T19:30:33.358Z",
-     "absolute_url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg",
+     "created_at": "2026-12-05T20:09:27.461Z",
+     "absolute_url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg",
      "absolute_urls": {
-      "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=320",
-      "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=640",
-      "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=80",
-      "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=2560",
-      "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=160",
-      "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=1280"
+      "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=320",
+      "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=640",
+      "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=80",
+      "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=2560",
+      "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=160",
+      "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=1280"
      },
-     "url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg",
+     "url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg",
      "urls": {
-      "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=320",
-      "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=640",
-      "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=80",
-      "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=2560",
-      "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=160",
-      "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=1280"
+      "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=320",
+      "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=640",
+      "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=80",
+      "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=2560",
+      "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=160",
+      "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/K3XMGBXDVX77QWSF7EO53BZC.jpeg?width=1280"
      },
-     "site_product_image_id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
-     "updated_at": "2026-12-05T19:30:33.275Z",
+     "site_product_image_id": "K3XMGBXDVX77QWSF7EO53BZC",
+     "updated_at": "2026-12-05T20:09:27.427Z",
      "site_id": "672900839876723331",
      "width": 2560,
-     "id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
+     "id": "K3XMGBXDVX77QWSF7EO53BZC",
      "height": 2560
     }
    },
@@ -4297,35 +4297,6 @@
    ],
    "images": {
     "data": [
-     {
-      "owner_id": "152630010",
-      "format": "jpeg",
-      "created_at": "2026-12-05T19:30:33.358Z",
-      "absolute_url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg",
-      "absolute_urls": {
-       "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=320",
-       "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=640",
-       "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=80",
-       "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=2560",
-       "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=160",
-       "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=1280"
-      },
-      "url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg",
-      "urls": {
-       "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=320",
-       "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=640",
-       "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=80",
-       "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=2560",
-       "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=160",
-       "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=1280"
-      },
-      "site_product_image_id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
-      "updated_at": "2026-12-05T19:30:33.275Z",
-      "site_id": "672900839876723331",
-      "width": 2560,
-      "id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
-      "height": 2560
-     },
      {
       "owner_id": "152630010",
       "format": "jpeg",
@@ -4353,6 +4324,35 @@
       "site_id": "672900839876723331",
       "width": 2560,
       "id": "K3XMGBXDVX77QWSF7EO53BZC",
+      "height": 2560
+     },
+     {
+      "owner_id": "152630010",
+      "format": "jpeg",
+      "created_at": "2026-12-05T19:30:33.358Z",
+      "absolute_url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg",
+      "absolute_urls": {
+       "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=320",
+       "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=640",
+       "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=80",
+       "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=2560",
+       "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=160",
+       "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=1280"
+      },
+      "url": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg",
+      "urls": {
+       "320": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=320",
+       "640": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=640",
+       "80": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=80",
+       "2560": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=2560",
+       "160": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=160",
+       "1280": "https://152630010.cdn6.editmysite.com/uploads/1/5/2/6/152630010/TCJWPS7ACBOGUG4FPIXQ2CYZ.jpeg?width=1280"
+      },
+      "site_product_image_id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
+      "updated_at": "2026-12-05T19:30:33.275Z",
+      "site_id": "672900839876723331",
+      "width": 2560,
+      "id": "TCJWPS7ACBOGUG4FPIXQ2CYZ",
       "height": 2560
      }
     ]
@@ -4493,7 +4493,7 @@
    },
    "updated_date": "2026-10-17T04:14:12+00:00",
    "created_date": "2025-09-12T20:49:38+00:00",
-   "indexed_date": "2026-12-03T20:08:57+00:00",
+   "indexed_date": "2026-12-07T22:17:28+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -7231,7 +7231,7 @@
    "per_order_max": 0,
    "allow_order_item_quantities": false,
    "badges": {
-    "out_of_stock": false,
+    "out_of_stock": true,
     "low_stock": false,
     "on_sale": false
    },
@@ -7249,14 +7249,14 @@
    "avg_rating_all": null,
    "inventory": {
     "total": 0,
-    "all_variations_sold_out": false,
-    "marked_sold_out_at_all_existing_locations": false,
-    "marked_sold_out_skus_count": 0,
+    "all_variations_sold_out": true,
+    "marked_sold_out_at_all_existing_locations": true,
+    "marked_sold_out_skus_count": 1,
     "all_inventory_total": 0,
-    "lowest": null,
+    "lowest": 0,
     "enabled": false,
-    "some_variations_sold_out": false,
-    "has_location_not_tracking": true
+    "some_variations_sold_out": true,
+    "has_location_not_tracking": false
    },
    "price": {
     "regular_high_with_subscriptions": 9.25,
@@ -7302,7 +7302,7 @@
    },
    "updated_date": "2026-12-01T17:53:06+00:00",
    "created_date": "2026-03-29T22:57:39+00:00",
-   "indexed_date": "2026-12-03T20:08:57+00:00",
+   "indexed_date": "2026-12-07T22:17:25+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -9818,7 +9818,7 @@
    },
    "updated_date": "2026-10-21T18:35:16+00:00",
    "created_date": "2026-01-16T23:55:05+00:00",
-   "indexed_date": "2026-12-03T20:08:55+00:00",
+   "indexed_date": "2026-12-06T22:45:18+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -12027,7 +12027,7 @@
    },
    "updated_date": "2026-10-21T19:37:49+00:00",
    "created_date": "2026-06-30T04:21:59+00:00",
-   "indexed_date": "2026-12-03T20:08:56+00:00",
+   "indexed_date": "2026-12-07T22:17:33+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -12255,7 +12255,7 @@
    },
    "updated_date": "2026-10-17T04:12:18+00:00",
    "created_date": "2025-08-18T22:24:32+00:00",
-   "indexed_date": "2026-12-03T20:08:55+00:00",
+   "indexed_date": "2026-12-06T22:45:19+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -13160,7 +13160,7 @@
    "allow_order_item_quantities": false,
    "badges": {
     "out_of_stock": false,
-    "low_stock": false,
+    "low_stock": true,
     "on_sale": false
    },
    "only_subscribable": false,
@@ -13176,12 +13176,12 @@
    "avg_rating": null,
    "avg_rating_all": null,
    "inventory": {
-    "total": 5,
+    "total": 4,
     "all_variations_sold_out": false,
     "marked_sold_out_at_all_existing_locations": false,
     "marked_sold_out_skus_count": 0,
-    "all_inventory_total": 5,
-    "lowest": 5,
+    "all_inventory_total": 4,
+    "lowest": 4,
     "enabled": false,
     "some_variations_sold_out": false,
     "has_location_not_tracking": false
@@ -13230,7 +13230,7 @@
    },
    "updated_date": "2026-11-10T17:11:02+00:00",
    "created_date": "2026-07-16T04:10:53+00:00",
-   "indexed_date": "2026-12-01T00:16:52+00:00",
+   "indexed_date": "2026-12-05T23:10:09+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,

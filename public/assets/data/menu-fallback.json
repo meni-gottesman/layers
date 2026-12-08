@@ -433,8 +433,8 @@
      "kind": "Smoothie",
      "name": "Sweet Like Sigma",
      "note": "Antioxidant & Daily Wellness",
-     "price": "13.20",
-     "calories": 240,
+     "price": "12.20",
+     "calories": 255,
      "category_id": "5W3OSXQNGMS6S7VWCABEDN5Y",
      "ingredients": [
       "Organic Strawberry & Organic Dark cherry",
@@ -447,12 +447,9 @@
      ],
      "macros": {
       "protein": 4,
-      "fiber": 13,
-      "sugar": 33
+      "fiber": 8,
+      "sugar": 37
      },
-     "allergens": [
-      "Nut-free and tree-nut-free (no cross-contact)."
-     ],
      "slot": "menu/sweet-like-sigma",
      "image_source": "src-img/menu/sq-sweet-like-sigma.jpeg"
     }
