@@ -20,14 +20,6 @@
       "Antioxidant-Rich",
       "Fiber-Rich"
      ],
-     "base": [
-      "Organic Unsweetened Açaí",
-      "Banana",
-      "Organic Mix Blueberries",
-      "Organic Mango",
-      "Organic Dates",
-      "Organic Coconut Milk"
-     ],
      "toppings": [
       "Layers Crumble",
       "Organic Granola",
@@ -36,6 +28,15 @@
       "Organic Goji berry",
       "Organic Cacao nibs",
       "Organic Layers Oat/Chia pudding (contains almond milk)"
+     ],
+     "ingredients": [
+      "Layers-Made Açaí Base: Organic Unsweetened Açaí",
+      "Banana",
+      "Organic Blueberries",
+      "Organic Mango",
+      "Organic Dates",
+      "Organic Coconut Milk",
+      "Organic Unflavored Pea Protein"
      ],
      "allergens": [
       "Layers Crumble: Contains all tree nuts and dairy. Cross-contact with other nuts is possible."
@@ -46,7 +47,7 @@
     {
      "id": "VLK7BDLF3CHWWWUKENU3PK4C",
      "kind": "Bowl",
-     "name": "Mango Coco",
+     "name": "Nam Hom Mango Coco",
      "note": "",
      "price": "9.75",
      "calories": 280,
@@ -57,6 +58,7 @@
       "No added sugar — naturally sweetened with whole fruit"
      ],
      "base": [
+      "Organic Nam Hom Young Coconut Meat",
       "Banana",
       "Organic Mango",
       "Organic Coconut Cream",
@@ -66,17 +68,17 @@
      ],
      "toppings": [
       "Layers Crumble",
-      "Organic Mango",
+      "Organic Fresh Mango",
       "Layers Granola",
       "Organic Cacao Nibs",
-      "Layers Oat & Chia Pudding (contains almond milk)",
-      "Organic Cacao nibs",
-      "Organic Bee Pollen"
+      "Organic Bee Pollen",
+      "Layers Oat & Chia Pudding"
      ],
      "allergens": [
-      "Layers Crumble: Contains all tree nuts and dairy. Cross-contact with other nuts is possible."
+      "Oat & Chia Pudding contains tree nuts (almond).",
+      "Layers Crumble contains tree nuts and dairy."
      ],
-     "slot": "menu/mango-coco",
+     "slot": "menu/nam-hom-mango-coco",
      "image_source": "src-img/menu/sq-mango-coco.png"
     },
     {
@@ -130,15 +132,6 @@
       "Fiber-Rich",
       "No added sugar — naturally sweetened with whole fruit"
      ],
-     "base": [
-      "Organic Unsweetened Acai",
-      "Banana",
-      "Organic Mix Blueberries",
-      "Organic Mango",
-      "Organic Dates",
-      "Organic Coconut Milk",
-      "Organic pea protein powder unflavored"
-     ],
      "toppings": [
       "Layers Crumble",
       "Organic layers Granola",
@@ -152,6 +145,15 @@
       "Organic Flaxseed",
       "Organic Layers Oat/Chia pudding (contains almond milk)"
      ],
+     "ingredients": [
+      "Layers-Made Açaí Base: Organic Unsweetened Açaí",
+      "Banana",
+      "Organic Blueberries",
+      "Organic Mango",
+      "Organic Dates",
+      "Organic Coconut Milk",
+      "Organic Unflavored Pea Protein"
+     ],
      "allergens": [
       "Layers Crumble: Contains all tree nuts and dairy. Cross-contact with other nuts is possible."
      ],
@@ -161,12 +163,12 @@
     {
      "id": "LHK6P6SKF2PQ2EOCHOU7FCF3",
      "kind": "Bowl",
-     "name": "Build Balance Bowl",
-     "note": "Yogurt · 17g Protein",
-     "price": "9.50",
+     "name": "Build Balance Greek Yogurt Bowl — 17g Protein",
+     "note": "",
+     "price": "10.00",
      "calories": 275,
      "category_id": "U3ZVIEUXB6FUAMEYRMCFYIBH",
-     "slot": "menu/build-balance-bowl",
+     "slot": "menu/build-balance-greek-yogurt-bowl-17g-protein",
      "image_source": "src-img/menu/sq-balance-bowl.png"
     },
     {
@@ -174,15 +176,15 @@
      "kind": "Bowl",
      "name": "Chia & Oat Pudding",
      "note": "",
-     "price": "9.20",
+     "price": "9.25",
      "calories": null,
      "category_id": "U3ZVIEUXB6FUAMEYRMCFYIBH",
-     "base": [
+     "ingredients": [
       "Organic Coconut milk",
       "Almond milk",
       "Organic chia seed",
       "Organic raw oat",
-      "Organic sea salt"
+      "Organic sea salt with Organic Nam Hom Coconut Nectar"
      ],
      "slot": "menu/chia-oat-pudding",
      "image_source": "src-img/menu/sq-chia-oat-pudding.jpeg"
@@ -190,7 +192,7 @@
     {
      "id": "GU5VYQ27LDDOP7GJ2AG2OCP2",
      "kind": "Bowl",
-     "name": "Build Your Bowl",
+     "name": "Build Your Layers Bowl",
      "note": "",
      "price": "13.50",
      "calories": null,
@@ -201,7 +203,7 @@
      "allergens": [
       "Layers Crumble: Contains all tree nuts and dairy. Cross-contact with other nuts is possible."
      ],
-     "slot": "menu/build-your-bowl",
+     "slot": "menu/build-your-layers-bowl",
      "image_source": "src-img/originals/studio-build-your-bowl-hand.jpg"
     }
    ]
@@ -320,7 +322,8 @@
       "Organic Fresh Spinach",
       "Organic Flaxseed",
       "Organic Dates",
-      "Organic Blue spirulina greek yogurt (Lactose free)"
+      "Sea salt",
+      "Organic spirulina greek yogurt (Lactose free)"
      ],
      "macros": {
       "protein": 6,
@@ -409,18 +412,19 @@
      "category_id": "5W3OSXQNGMS6S7VWCABEDN5Y",
      "highlights": [
       "No added sugar — naturally sweetened with whole fruit",
-      "38g Plant Protein"
+      "38g Protein",
+      "Plant-Powered Functional Blend"
      ],
      "ingredients": [
-      "Organic Blue spirulina powder",
-      "Organic Plant-based pea protein",
+      "Organic Blue Spirulina",
+      "Organic Pea Protein",
       "Organic Creatine",
       "Organic Cordyceps",
-      "Organic Hemp hearts",
+      "Organic Hemp Hearts",
       "Organic Pineapple",
       "Banana",
       "Organic Mango",
-      "Organic Greek yogurt (lactose free)"
+      "Organic Lactose-Free Greek Yogurt"
      ],
      "allergens": [
       "Nut-free and tree-nut-free (no cross-contact)."
