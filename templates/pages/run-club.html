@@ -1,0 +1,22 @@
+{#- Layers Run Club: the Wednesday run (content/pages/run-club.json, the same
+    words as the homepage section) and the Run Club's own albums
+    (content/albums, "Shown on" = Layers Run Club; the first is the latest
+    run), each a grid of all its photos that opens the album viewer. -#}
+{% extends "base.html" %}
+{% import "partials/sections.html" as sections with context %}
+{% import "partials/runclub.html" as runclub with context %}
+{% block main %}
+
+<section class="runclub runclub--page" aria-labelledby="runclub-page-title"{{ edit_attr(edit_page, "Edit the Run Club words") }}>
+  <div class="runclub__text">
+    {{ runclub.block(page, "h1", "runclub-page-title") }}
+  </div>
+</section>
+
+<div id="albums" class="album-grids ed-block--last"{{ edit_attr(edit_url("albums"), "Edit the Run Club albums: add photos or a new run (Photo albums)") }}>
+  {{ album_grids_html("run-club") }}
+</div>
+{% if more_sections %}
+{{ sections.render(more_sections) }}
+{% endif %}
+{% endblock %}

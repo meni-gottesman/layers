@@ -28,41 +28,33 @@ def test_seed_content_has_no_errors(repo):
 
 
 def test_every_problem_has_the_reported_shape(repo):
-    edit(repo, "hours.json", lambda d: d["weekly"]["monday"].update(open="nine"))
+    edit(repo, "announcement.json", lambda d: d.update(enabled=True, message="x" * 300))
     for p in run(repo):
         assert set(p) >= {"level", "where", "field", "message"}
         assert p["level"] in ("error", "warning")
 
 
-def test_bad_time(repo):
-    edit(repo, "hours.json", lambda d: d["weekly"]["saturday"].update(open="9am"))
-    p = find(errors(run(repo)), where="Opening hours", field="Saturday → Opens")
-    assert p["field"] == "Saturday → Opens"            # the CMS's own labels, nothing else
-    assert "24-hour" in p["message"] and "9am" in p["message"]
+def test_the_current_hours_link_is_required_and_checked(repo):
+    """Every "See current hours" link goes to Business details › Current
+    hours link (Google Maps): it can't be left empty, and must be a web address."""
+    edit(repo, "site.json", lambda d: d["business"].pop("hours_url"))
+    find(errors(run(repo)), where="Business details", field="Address and contact → Current hours link")
+    edit(repo, "site.json", lambda d: d["business"].update(hours_url="maps.google.com/layers"))
+    find(errors(run(repo)), where="Business details", field="Address and contact → Current hours link")
 
 
-def test_closing_before_opening(repo):
-    edit(repo, "hours.json", lambda d: d["weekly"]["saturday"].update(open="18:00", close="09:00"))
-    p = find(errors(run(repo)), where="Opening hours", field="Saturday → Opens")
-    assert "Saturday’s opening time (18:00) is not before its closing time (09:00)" in p["message"]
-
-
-def test_closed_day_needs_no_times(repo):
-    edit(repo, "hours.json", lambda d: d["weekly"]["sunday"].update(closed=True, open="", close=""))
-    assert errors(run(repo)) == []
-
-
-def test_special_hours_checks(repo):
-    edit(repo, "hours.json", lambda d: d.update(special=[
-        {"date": "2026-11-26", "label": "Thanksgiving", "closed": True},
-        {"date": "2026-11-26", "label": "Again", "closed": True},
-        {"date": "2026-13-01", "label": "Bad", "closed": True},
-        {"date": "2026-12-24", "label": "Short day", "closed": False, "open": "10:00", "close": ""}]))
-    errs = errors(run(repo))
-    # each item: its number and the text the CMS shows on it ("{date} {label}")
-    find(errs, field="Special hours 2 (“2026-11-26 Again”) → Date", message="listed twice")
-    find(errs, field="Special hours 3 (“2026-13-01 Bad”) → Date", message="isn’t a date")
-    find(errs, field="Special hours 4 (“2026-12-24 Short day”) → Opens", message="both an opening and a closing time")
+def test_order_ahead_and_the_moving_photos(repo):
+    """A category that isn't Coming soon without its link is a friendly note;
+    a moving photo needs its description; a bad link is an error."""
+    edit(repo, "pages/home.json", lambda d: d["order"]["categories"][0].pop("link"))
+    p = find(run(repo), where="Page: Home", field="Order ahead → Category 1 (“Layers Bowls”) → Link")
+    assert p["level"] == "warning" and "Coming soon" in p["message"]
+    edit(repo, "pages/home.json", lambda d: d["order"]["categories"][1].update(link="square.site/#x"))
+    find(errors(run(repo)), where="Page: Home", field="Order ahead → Category 2 (“Layers Smoothies”) → Link")
+    edit(repo, "pages/home.json", lambda d: d["hero"]["slides"][0].update(alt=""))
+    find(errors(run(repo)), where="Page: Home", field="Top of the page → Moving photo 1 → Photo description")
+    edit(repo, "pages/home.json", lambda d: d["hero"].update(slides=[]))
+    find(errors(run(repo)), where="Page: Home", field="Top of the page → Moving photos", message="at least 1")
 
 
 def test_missing_alt_text(repo):
@@ -110,10 +102,10 @@ def test_leading_slash_image_path_is_accepted(repo):
 def test_small_upload_is_rejected_with_sizes(repo):
     from PIL import Image
     Image.new("RGB", (700, 500), "white").save(repo / "src-img" / "uploads" / "tiny.jpg")
-    edit(repo, "pages/home.json", lambda d: d["photos"]["hero"].update(image="src-img/uploads/tiny.jpg"))
+    edit(repo, "pages/home.json", lambda d: d["community"]["wide"]["photo"].update(image="src-img/uploads/tiny.jpg"))
     edit(repo, "pages/what.json", lambda d: d["photos"]["hero"].update(image="src-img/uploads/tiny.jpg"))
     errs = errors(run(repo))
-    full = find(errs, where="Page: Home", field="Top photo → Photo")["message"]
+    full = find(errs, where="Page: Home", field="Community → Wide photo → Photo → Photo")["message"]
     assert "700×500 pixels" in full and "at least 1200 pixels" in full
     half = find(errs, where="Page: What We Make")["message"]
     assert "at least 800 pixels" in half
@@ -122,7 +114,7 @@ def test_small_upload_is_rejected_with_sizes(repo):
 def test_big_enough_upload_passes(repo):
     from PIL import Image
     Image.new("RGB", (1600, 1000), "white").save(repo / "src-img" / "uploads" / "big.jpg")
-    edit(repo, "pages/home.json", lambda d: d["photos"]["hero"].update(image="src-img/uploads/big.jpg"))
+    edit(repo, "pages/home.json", lambda d: d["community"]["wide"]["photo"].update(image="src-img/uploads/big.jpg"))
     assert errors(run(repo)) == []
 
 
@@ -255,11 +247,11 @@ def test_report_files(repo):
     assert rep["status"] == "passed" and rep["errors"] == 0
     md = (repo / "build-report.md").read_text()
     assert md.startswith("# Website update: published")
-    edit(repo, "hours.json", lambda d: d["weekly"]["monday"].update(open="9"))
+    edit(repo, "announcement.json", lambda d: d.update(enabled=True, message="x" * 300))
     probs = run(repo)
     V.write_report(repo, probs, "failed")
     md = (repo / "build-report.md").read_text()
-    assert md.startswith("# Website update didn’t publish") and "**Opening hours** › Monday → Opens" in md
+    assert md.startswith("# Website update didn’t publish") and "**Announcement bar** › Message" in md
 
 
 # ---------------------------------------------------------------------------
@@ -326,18 +318,18 @@ def test_small_photo_outside_uploads_is_checked_too(repo):
 def test_portrait_photo_in_a_wide_band_is_judged_on_its_crop(repo):
     """1000×1600 passes the long-edge rule but a 21:9 band crops it to 1000×429."""
     path = _photo(repo, "uploads", "tall.jpg", (1000, 1600))
-    edit(repo, "pages/home.json", lambda d: d["photos"]["visit"].update(image=path))
-    p = find(errors(run(repo)), where="Page: Home", field="Photos → Visit photo → Photo")
+    edit(repo, "pages/home.json", lambda d: d["community"]["wide"]["photo"].update(image=path))
+    p = find(errors(run(repo)), where="Page: Home", field="Community → Wide photo → Photo → Photo")
     assert "1000×1600 pixels" in p["message"] and "cropped to 1000×429" in p["message"]
     assert "at least 1200 pixels wide after cropping" in p["message"]
 
 
 def test_big_portrait_photo_in_a_wide_band_gets_a_composition_warning(repo):
     path = _photo(repo, "uploads", "big-tall.jpg", (1333, 2000))
-    edit(repo, "pages/home.json", lambda d: d["photos"]["visit"].update(image=path))
+    edit(repo, "pages/home.json", lambda d: d["community"]["wide"]["photo"].update(image=path))
     probs = run(repo)
     assert errors(probs) == []
-    p = find(probs, level="warning", where="Page: Home", field="Photos → Visit photo → Photo")
+    p = find(probs, level="warning", where="Page: Home", field="Community → Wide photo → Photo → Photo")
     assert "1333×571 of it shows" in p["message"] and "landscape" in p["message"]
 
 
@@ -367,11 +359,11 @@ def test_photos_placed_before_the_cms_are_exempt_in_their_own_spot_only(repo):
     assert "608×760 pixels" in p["message"]
 
 
-def test_a_small_square_photo_cant_become_the_homepage_hero(repo):
+def test_a_small_square_photo_cant_become_a_wide_homepage_photo(repo):
     """sq-mango-coco.png (364×337) is exempt on the menu card it was made for,
     never in a full-width spot."""
-    edit(repo, "pages/home.json", lambda d: d["photos"]["hero"].update(image="src-img/menu/sq-mango-coco.png"))
-    p = find(errors(run(repo)), where="Page: Home", field="Top photo → Photo")
+    edit(repo, "pages/home.json", lambda d: d["community"]["wide"]["photo"].update(image="src-img/menu/sq-mango-coco.png"))
+    p = find(errors(run(repo)), where="Page: Home", field="Community → Wide photo → Photo → Photo")
     assert "364×337 pixels" in p["message"] and "1200" in p["message"]
 
 

@@ -5,7 +5,8 @@
     with its own script adds it in {% block scripts %}, and a page that needs
     something more in the <head> (/edit's web app manifest) adds it in
     {% block head_extra %}.
-    Business details come from content/site.json, hours from content/hours.json;
+    Business details come from content/site.json (the site lists no opening
+    hours: "See current hours" links to Google Maps);
     technical page settings (header mode, nav item, body class, preloads,
     JSON-LD) from PAGE_CONFIG in tools/render.py — never from editable content.
     A page without its own SEO description (the link-in-bio page, the staff
@@ -46,12 +47,11 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{# Archivo: the closest open-licence match to Happier's editorial grotesk (Scout).
-    One family, two widths: 87.5% for display/labels/navigation, 100% for reading. #}
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87.5..100,400..700&display=swap" rel="stylesheet">
+{# The brand's type (Dec 2026): Spectral regular for headlines, Hanken Grotesk
+    for body text, navigation and buttons. #}
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/styles.css">
 {% block head_extra %}{% endblock %}
-<meta name="layers-hours" content='{{ hours_meta }}'>
 {% for p in preloads %}
 <link rel="preload" as="image" type="image/webp" href="{{ p.href }}" imagesrcset="{{ p.srcset }}" imagesizes="{{ p.sizes }}" media="{{ p.media }}" fetchpriority="high">
 {% endfor %}

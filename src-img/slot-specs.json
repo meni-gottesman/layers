@@ -1,40 +1,5 @@
 {
   "_comment": "TECHNICAL photo specs, not edited in the CMS. Per slot: where its photo comes from (content), the crop aspect, the output width set (see WIDTHS in tools/build-home-media.py), an optional max_width, and 'tuned': the hand-tuned crop + retouch for the photo chosen today. While the content still points at tuned.image with focus/zoom on 'auto', the tuned focal/zoom/edit are used exactly; any other photo gets the focus/zoom keywords and the gentle default retouch. Edit keys: tools/photo_edit.py.",
-  "home/hero": {
-    "content": "pages/home:photos.hero",
-    "aspect": "16:10",
-    "widths": "full",
-    "tuned": {
-      "image": "src-img/originals/prep-cap-topdown.jpg",
-      "focal": [0.58, 0.5],
-      "zoom": 1.0,
-      "edit": {
-        "wb": 0.3,
-        "exposure": 0.35,
-        "shadows": 0.3,
-        "highlights": 0.1,
-        "saturation": -0.08,
-        "denoise": 1
-      }
-    }
-  },
-  "home/hero-m": {
-    "content": "pages/home:photos.hero_mobile",
-    "aspect": "3:4",
-    "widths": "phone",
-    "tuned": {
-      "image": "src-img/originals/counter-receipt-laugh.jpg",
-      "focal": [0.36, 0.6],
-      "zoom": 1.15,
-      "edit": {
-        "wb": 0.4,
-        "temp": 0.1,
-        "denoise": 1.5,
-        "highlights": 0.12,
-        "shadows": 0.1
-      }
-    }
-  },
   "home/fresh-1": {
     "content": "pages/home:photos.fresh_1",
     "aspect": "4:5",
@@ -185,19 +150,6 @@
       "edit": {
         "highlights": 0.3,
         "shadows": 0.2
-      }
-    }
-  },
-  "home/visit": {
-    "content": "pages/home:photos.visit",
-    "aspect": "2.333",
-    "widths": "full",
-    "tuned": {
-      "image": "src-img/originals/friends-at-storefront.jpg",
-      "focal": [0.5, 0.3],
-      "zoom": 1.0,
-      "edit": {
-        "highlights": 0.25
       }
     }
   },
@@ -626,13 +578,6 @@
     "tuned": {
       "image": "src-img/albums/01-behind-the-counter/06.jpg",
       "focal": [0.55, 0.55]
-    }
-  },
-  "album-cover/run-clubs": {
-    "album": "run-clubs",
-    "tuned": {
-      "image": "src-img/albums/02-run-clubs/10.jpg",
-      "focal": [0.5, 0.55]
     }
   },
   "album-cover/community": {

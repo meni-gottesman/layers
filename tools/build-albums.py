@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """
-Builds the photo albums on "A Day at Layers" from content/albums/*.json.
+Builds the photo albums from content/albums/*.json: each is shown on the
+page its "Shown on" names — A Day at Layers (cover tiles), Layers in the
+Community (one album per partner) or Layers Run Club (the first is the
+latest run; the homepage shows its first photos).
 
   python3 tools/build-albums.py && python3 tools/build-pages.py
   python3 tools/build-albums.py --force      # rebuild even if unchanged
@@ -168,7 +171,8 @@ def build(force=False, cleanup=True):
         for old in sorted(dest.iterdir()):         # photos the album no longer has
             if old.name.rsplit(".", 1)[0] not in keep:
                 report["stale"].append(old)
-        albums_out.append({"slug": slug, "title": title, "count": len(photos), "cover": f"/assets/albums/{slug}/cover",
+        albums_out.append({"slug": slug, "title": title, "page": a["page"], "count": len(photos),
+                           "cover": f"/assets/albums/{slug}/cover",
                            "cover_widths": list(COVER), "photos": photos})
         new_manifest[slug] = {"photos": man_photos, "cover_fp": cover_fp}
         print(f"  {slug:24s} {len(photos):3d} photos")

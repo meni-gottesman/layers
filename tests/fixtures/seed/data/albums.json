@@ -2,6 +2,7 @@
  {
   "slug": "behind-the-counter",
   "title": "Behind the counter",
+  "page": "day",
   "count": 8,
   "cover": "/assets/albums/behind-the-counter/cover",
   "cover_widths": [
@@ -69,10 +70,11 @@
   ]
  },
  {
-  "slug": "run-clubs",
-  "title": "Run clubs",
-  "count": 17,
-  "cover": "/assets/albums/run-clubs/cover",
+  "slug": "she-runs-berkeley",
+  "title": "Layers × She Runs Berkeley",
+  "page": "community",
+  "count": 3,
+  "cover": "/assets/albums/she-runs-berkeley/cover",
   "cover_widths": [
    480,
    720,
@@ -80,120 +82,113 @@
   ],
   "photos": [
    {
-    "src": "/assets/albums/run-clubs/01-1600",
-    "small": "/assets/albums/run-clubs/01-960",
-    "w": 1600,
-    "h": 1067,
-    "alt": "Candid over-the-shoulder view from the INSYNC run club crowd toward the 'Layers SUPERFOOD BAR' wall sign, with friends seated at a bistro table"
-   },
-   {
-    "src": "/assets/albums/run-clubs/02-1600",
-    "small": "/assets/albums/run-clubs/02-960",
-    "w": 1600,
-    "h": 1067,
-    "alt": "The whole INSYNC run club gathers in front of the Layers storefront after the first run of the semester, two men kneeling in front"
-   },
-   {
-    "src": "/assets/albums/run-clubs/03-960",
-    "small": "/assets/albums/run-clubs/03-960",
-    "w": 960,
-    "h": 1440,
-    "alt": "Three run-club members toast with two Layers smoothies - a layered pink-and-blue cup and a solid pink cup - on a sunny Berkeley street corner"
-   },
-   {
-    "src": "/assets/albums/run-clubs/04-960",
-    "small": "/assets/albums/run-clubs/04-960",
-    "w": 960,
-    "h": 1440,
-    "alt": "Candid in-motion shot from the run: a woman in silver over-ear headphones and a blush sports bra jogs toward camera grinning and waving"
-   },
-   {
-    "src": "/assets/albums/run-clubs/05-960",
-    "small": "/assets/albums/run-clubs/05-960",
-    "w": 898,
-    "h": 1600,
-    "alt": "Vertical, sharp shot of the white Layers corner storefront with its round blade sign, black lamps and wordmark"
-   },
-   {
-    "src": "/assets/albums/run-clubs/06-960",
-    "small": "/assets/albums/run-clubs/06-960",
-    "w": 898,
-    "h": 1600,
-    "alt": "Vertical shot of the INSYNC run crowd gathering outside the shop in low golden sun"
-   },
-   {
-    "src": "/assets/albums/run-clubs/07-960",
-    "small": "/assets/albums/run-clubs/07-960",
-    "w": 960,
-    "h": 1279,
-    "alt": "Inside Layers during the INSYNC run club visit: warm late-afternoon light, globe pendants, the acrylic Smoothies/Bowls menu wall"
-   },
-   {
-    "src": "/assets/albums/run-clubs/08-1600",
-    "small": "/assets/albums/run-clubs/08-960",
-    "w": 1600,
-    "h": 1200,
-    "alt": "Faceless close-up of three runners outside the shop holding cups of a pink berry smoothie with lavender-blue swirls"
-   },
-   {
-    "src": "/assets/albums/run-clubs/09-960",
-    "small": "/assets/albums/run-clubs/09-960",
-    "w": 960,
-    "h": 1440,
-    "alt": "Three young women in athleisure smile warmly in front of the Layers storefront after the Project.eee run"
-   },
-   {
-    "src": "/assets/albums/run-clubs/10-960",
-    "small": "/assets/albums/run-clubs/10-960",
-    "w": 960,
-    "h": 1440,
-    "alt": "Two women hug and laugh outside the shop, one in sunglasses and the other in a green zip-up with a big genuine laugh"
-   },
-   {
-    "src": "/assets/albums/run-clubs/11-1600",
-    "small": "/assets/albums/run-clubs/11-960",
-    "w": 1600,
-    "h": 1067,
-    "alt": "Two men stand shoulder to shoulder outside the white stucco Layers storefront after the first Project.eee run club"
-   },
-   {
-    "src": "/assets/albums/run-clubs/12-960",
-    "small": "/assets/albums/run-clubs/12-960",
+    "src": "/assets/albums/she-runs-berkeley/01-960",
+    "small": "/assets/albums/she-runs-berkeley/01-960",
     "w": 960,
     "h": 1280,
     "alt": "Two She Runs Berkeley runners with Layers bowls at a café table outside the shop, on a busy Saturday morning"
    },
    {
-    "src": "/assets/albums/run-clubs/13-960",
-    "small": "/assets/albums/run-clubs/13-960",
+    "src": "/assets/albums/she-runs-berkeley/02-960",
+    "small": "/assets/albums/she-runs-berkeley/02-960",
     "w": 960,
     "h": 1280,
     "alt": "She Runs Berkeley runners holding Layers cups inside the shop, under the globe pendants"
    },
    {
-    "src": "/assets/albums/run-clubs/14-960",
-    "small": "/assets/albums/run-clubs/14-960",
+    "src": "/assets/albums/she-runs-berkeley/03-960",
+    "small": "/assets/albums/she-runs-berkeley/03-960",
     "w": 960,
     "h": 1280,
     "alt": "Three She Runs Berkeley runners smiling with their Layers bowls inside the shop"
+   }
+  ]
+ },
+ {
+  "slug": "insync-running",
+  "title": "Layers × INSYNC Running",
+  "page": "community",
+  "count": 11,
+  "cover": "/assets/albums/insync-running/cover",
+  "cover_widths": [
+   480,
+   720,
+   960
+  ],
+  "photos": [
+   {
+    "src": "/assets/albums/insync-running/01-1600",
+    "small": "/assets/albums/insync-running/01-960",
+    "w": 1600,
+    "h": 1067,
+    "alt": "The whole INSYNC run club gathers in front of the Layers storefront after the first run of the semester, two men kneeling in front"
    },
    {
-    "src": "/assets/albums/run-clubs/15-1600",
-    "small": "/assets/albums/run-clubs/15-960",
+    "src": "/assets/albums/insync-running/02-1600",
+    "small": "/assets/albums/insync-running/02-960",
+    "w": 1600,
+    "h": 1067,
+    "alt": "Candid over-the-shoulder view from the INSYNC run club crowd toward the 'Layers SUPERFOOD BAR' wall sign, with friends seated at a bistro table"
+   },
+   {
+    "src": "/assets/albums/insync-running/03-960",
+    "small": "/assets/albums/insync-running/03-960",
+    "w": 960,
+    "h": 1440,
+    "alt": "Three run-club members toast with two Layers smoothies - a layered pink-and-blue cup and a solid pink cup - on a sunny Berkeley street corner"
+   },
+   {
+    "src": "/assets/albums/insync-running/04-960",
+    "small": "/assets/albums/insync-running/04-960",
+    "w": 960,
+    "h": 1440,
+    "alt": "Candid in-motion shot from the run: a woman in silver over-ear headphones and a blush sports bra jogs toward camera grinning and waving"
+   },
+   {
+    "src": "/assets/albums/insync-running/05-960",
+    "small": "/assets/albums/insync-running/05-960",
+    "w": 898,
+    "h": 1600,
+    "alt": "Vertical, sharp shot of the white Layers corner storefront with its round blade sign, black lamps and wordmark"
+   },
+   {
+    "src": "/assets/albums/insync-running/06-960",
+    "small": "/assets/albums/insync-running/06-960",
+    "w": 898,
+    "h": 1600,
+    "alt": "Vertical shot of the INSYNC run crowd gathering outside the shop in low golden sun"
+   },
+   {
+    "src": "/assets/albums/insync-running/07-960",
+    "small": "/assets/albums/insync-running/07-960",
+    "w": 960,
+    "h": 1279,
+    "alt": "Inside Layers during the INSYNC run club visit: warm late-afternoon light, globe pendants, the acrylic Smoothies/Bowls menu wall"
+   },
+   {
+    "src": "/assets/albums/insync-running/08-1600",
+    "small": "/assets/albums/insync-running/08-960",
+    "w": 1600,
+    "h": 1200,
+    "alt": "Faceless close-up of three runners outside the shop holding cups of a pink berry smoothie with lavender-blue swirls"
+   },
+   {
+    "src": "/assets/albums/insync-running/09-1600",
+    "small": "/assets/albums/insync-running/09-960",
     "w": 1600,
     "h": 1200,
     "alt": "The INSYNC run club gathered outside Layers on Channing Way after an afternoon run"
    },
    {
-    "src": "/assets/albums/run-clubs/16-1600",
-    "small": "/assets/albums/run-clubs/16-960",
+    "src": "/assets/albums/insync-running/10-1600",
+    "small": "/assets/albums/insync-running/10-960",
     "w": 1600,
     "h": 1200,
     "alt": "The run club after an October run, gathered outside Layers with their smoothies and bowls"
    },
    {
-    "src": "/assets/albums/run-clubs/17-960",
-    "small": "/assets/albums/run-clubs/17-960",
+    "src": "/assets/albums/insync-running/11-960",
+    "small": "/assets/albums/insync-running/11-960",
     "w": 960,
     "h": 1280,
     "alt": "Runners crowding the doorway of Layers after an October run"
@@ -202,8 +197,9 @@
  },
  {
   "slug": "community",
-  "title": "Community",
-  "count": 16,
+  "title": "Around Berkeley",
+  "page": "day",
+  "count": 10,
   "cover": "/assets/albums/community/cover",
   "cover_widths": [
    480,
@@ -280,54 +276,90 @@
     "w": 960,
     "h": 1280,
     "alt": "Two young women hug and smile broadly inside the Layers shop, one in a white running tee and maroon shorts and one in a black crop top"
+   }
+  ]
+ },
+ {
+  "slug": "project-eee",
+  "title": "Layers × Project.eee",
+  "page": "community",
+  "count": 3,
+  "cover": "/assets/albums/project-eee/cover",
+  "cover_widths": [
+   480,
+   720,
+   960
+  ],
+  "photos": [
+   {
+    "src": "/assets/albums/project-eee/01-960",
+    "small": "/assets/albums/project-eee/01-960",
+    "w": 960,
+    "h": 1440,
+    "alt": "Three young women in athleisure smile warmly in front of the Layers storefront after the Project.eee run"
    },
    {
-    "src": "/assets/albums/community/11-960",
-    "small": "/assets/albums/community/11-960",
+    "src": "/assets/albums/project-eee/02-960",
+    "small": "/assets/albums/project-eee/02-960",
+    "w": 960,
+    "h": 1440,
+    "alt": "Two women hug and laugh outside the shop, one in sunglasses and the other in a green zip-up with a big genuine laugh"
+   },
+   {
+    "src": "/assets/albums/project-eee/03-1600",
+    "small": "/assets/albums/project-eee/03-960",
+    "w": 1600,
+    "h": 1067,
+    "alt": "Two men stand shoulder to shoulder outside the white stucco Layers storefront after the first Project.eee run club"
+   }
+  ]
+ },
+ {
+  "slug": "cal-tri-delta",
+  "title": "Layers × Cal Tri Delta",
+  "page": "community",
+  "count": 4,
+  "cover": "/assets/albums/cal-tri-delta/cover",
+  "cover_widths": [
+   480,
+   720,
+   960
+  ],
+  "photos": [
+   {
+    "src": "/assets/albums/cal-tri-delta/01-960",
+    "small": "/assets/albums/cal-tri-delta/01-960",
     "w": 960,
     "h": 1200,
     "alt": "Two Tri Delta members sipping Layers smoothies against a plain wall, for the Layers × Tri Delta St. Jude collaboration"
    },
    {
-    "src": "/assets/albums/community/12-960",
-    "small": "/assets/albums/community/12-960",
+    "src": "/assets/albums/cal-tri-delta/02-960",
+    "small": "/assets/albums/cal-tri-delta/02-960",
     "w": 960,
     "h": 1200,
     "alt": "Close-up of two hands holding Layers smoothies, from the Layers × Tri Delta St. Jude collaboration"
    },
    {
-    "src": "/assets/albums/community/13-960",
-    "small": "/assets/albums/community/13-960",
+    "src": "/assets/albums/cal-tri-delta/03-960",
+    "small": "/assets/albums/cal-tri-delta/03-960",
     "w": 960,
     "h": 1280,
     "alt": "Two Tri Delta members hugging beside their Layers smoothies, for the Layers × Tri Delta St. Jude collaboration"
    },
    {
-    "src": "/assets/albums/community/14-960",
-    "small": "/assets/albums/community/14-960",
+    "src": "/assets/albums/cal-tri-delta/04-960",
+    "small": "/assets/albums/cal-tri-delta/04-960",
     "w": 960,
     "h": 1280,
     "alt": "Bananas at the counter wearing “Delta Jude” and “Dude, it’s St. Jude” stickers, from the Layers × Tri Delta St. Jude collaboration"
-   },
-   {
-    "src": "/assets/albums/community/15-960",
-    "small": "/assets/albums/community/15-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Two friends in yellow Alpha Phi shirts toasting with their Layers bowls"
-   },
-   {
-    "src": "/assets/albums/community/16-960",
-    "small": "/assets/albums/community/16-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Three friends, two in Alpha Phi shirts, eating Layers bowls on the bench inside the shop"
    }
   ]
  },
  {
   "slug": "the-regulars",
   "title": "The regulars",
+  "page": "day",
   "count": 5,
   "cover": "/assets/albums/the-regulars/cover",
   "cover_widths": [
@@ -374,8 +406,37 @@
   ]
  },
  {
+  "slug": "cal-alpha-phi",
+  "title": "Layers × Cal Alpha Phi",
+  "page": "community",
+  "count": 2,
+  "cover": "/assets/albums/cal-alpha-phi/cover",
+  "cover_widths": [
+   480,
+   720,
+   960
+  ],
+  "photos": [
+   {
+    "src": "/assets/albums/cal-alpha-phi/01-960",
+    "small": "/assets/albums/cal-alpha-phi/01-960",
+    "w": 960,
+    "h": 1280,
+    "alt": "Two friends in yellow Alpha Phi shirts toasting with their Layers bowls"
+   },
+   {
+    "src": "/assets/albums/cal-alpha-phi/02-960",
+    "small": "/assets/albums/cal-alpha-phi/02-960",
+    "w": 960,
+    "h": 1280,
+    "alt": "Three friends, two in Alpha Phi shirts, eating Layers bowls on the bench inside the shop"
+   }
+  ]
+ },
+ {
   "slug": "in-the-shop",
   "title": "In the shop",
+  "page": "day",
   "count": 6,
   "cover": "/assets/albums/in-the-shop/cover",
   "cover_widths": [
@@ -425,6 +486,27 @@
     "w": 960,
     "h": 1280,
     "alt": "Guests relaxing at the sidewalk tables outside Layers on Channing Way"
+   }
+  ]
+ },
+ {
+  "slug": "pique",
+  "title": "Layers × Pique",
+  "page": "community",
+  "count": 1,
+  "cover": "/assets/albums/pique/cover",
+  "cover_widths": [
+   480,
+   720,
+   960
+  ],
+  "photos": [
+   {
+    "src": "/assets/albums/pique/01-1600",
+    "small": "/assets/albums/pique/01-960",
+    "w": 1200,
+    "h": 1600,
+    "alt": "Four friends with Layers bowls around a table inside the shop"
    }
   ]
  }

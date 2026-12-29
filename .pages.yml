@@ -590,102 +590,6 @@ content:
           - name: image_alt
             component: alt-text
 
-      - name: hours
-        label: Opening hours
-        type: file
-        path: content/hours.json
-        format: json
-        operations:
-          delete: false
-        fields:
-          # Holidays come first: they're changed far more often than the weekly hours.
-          - name: special
-            label: Special hours
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{date} {label}"
-            fields:
-              - name: date
-                label: Date
-                component: calendar-date
-                required: true
-                description: "A holiday or other one-off day: these hours replace the weekly hours on this date."
-              - name: label
-                label: Name
-                type: string
-                description: "For example Thanksgiving."
-              - name: closed
-                label: Closed all day
-                type: boolean
-                default: false
-              - name: open
-                label: Opens
-                component: time-24h
-                description: "24-hour clock, for example 10:00 (or 14:30 for 2:30 pm)."
-              - name: close
-                label: Closes
-                component: time-24h
-          - name: weekly
-            label: Weekly hours
-            type: object
-            description: "Used all over the site and in Google. The times use the 24-hour clock: 18:00 is 6 pm."
-            fields:
-              - name: monday
-                label: Monday
-                type: object
-                fields:
-                  - {name: closed, label: Closed all day, type: boolean, default: false}
-                  - {name: open, label: Opens, component: time-24h}
-                  - {name: close, label: Closes, component: time-24h}
-              - name: tuesday
-                label: Tuesday
-                type: object
-                fields:
-                  - {name: closed, label: Closed all day, type: boolean, default: false}
-                  - {name: open, label: Opens, component: time-24h}
-                  - {name: close, label: Closes, component: time-24h}
-              - name: wednesday
-                label: Wednesday
-                type: object
-                fields:
-                  - {name: closed, label: Closed all day, type: boolean, default: false}
-                  - {name: open, label: Opens, component: time-24h}
-                  - {name: close, label: Closes, component: time-24h}
-              - name: thursday
-                label: Thursday
-                type: object
-                fields:
-                  - {name: closed, label: Closed all day, type: boolean, default: false}
-                  - {name: open, label: Opens, component: time-24h}
-                  - {name: close, label: Closes, component: time-24h}
-              - name: friday
-                label: Friday
-                type: object
-                fields:
-                  - {name: closed, label: Closed all day, type: boolean, default: false}
-                  - {name: open, label: Opens, component: time-24h}
-                  - {name: close, label: Closes, component: time-24h}
-              - name: saturday
-                label: Saturday
-                type: object
-                fields:
-                  - {name: closed, label: Closed all day, type: boolean, default: false}
-                  - {name: open, label: Opens, component: time-24h}
-                  - {name: close, label: Closes, component: time-24h}
-              - name: sunday
-                label: Sunday
-                type: object
-                fields:
-                  - {name: closed, label: Closed all day, type: boolean, default: false}
-                  - {name: open, label: Opens, component: time-24h}
-                  - {name: close, label: Closes, component: time-24h}
-          - name: note
-            label: Note under the hours
-            type: string
-            description: "Optional — a short line under the hours table on the Visit page."
-
   # ======================= Menu =======================
   # The items come first: hiding, renaming and re-photographing items is what
   # this screen is for. The words around the menu follow them.
@@ -790,64 +694,42 @@ content:
         operations:
           delete: false
         fields:
-          - name: photos
-            label: Photos
-            type: object
-            fields:
-              - name: hero
-                label: Top photo
-                component: page-photo
-                description: "The big photo at the top of the homepage on computers: a big landscape photo, at least 1,200 pixels wide."
-              - name: hero_mobile
-                label: Top photo on phones
-                component: page-photo-no-alt
-                description: "Shown instead of the top photo on phones, where the spot is tall: a portrait photo works best. It uses the description above."
-              - name: fresh_1
-                label: Made fresh — photo 1
-                component: page-photo
-                description: "The first of the three tall photos beside “Made fresh at Layers”."
-              - name: fresh_2
-                label: Made fresh — photo 2
-                component: page-photo
-                description: "The second tall photo."
-              - name: fresh_3
-                label: Made fresh — photo 3
-                component: page-photo
-                description: "The third tall photo."
-              - name: bowls
-                label: Bowls photo
-                component: page-photo
-                description: "The square Bowls tile."
-              - name: smoothies
-                label: Smoothies photo
-                component: page-photo
-                description: "The square Smoothies tile."
-              - name: visit
-                label: Visit photo
-                component: page-photo
-                description: "The wide strip in the Visit section near the bottom: a big landscape photo, at least 1,200 pixels wide."
           - name: hero
             label: Top of the page
             type: object
+            description: "The big Layers wordmark, your headline and a slow row of moving photos."
             fields:
               - name: heading
-                label: Big word
+                label: Headline
                 type: string
                 required: true
-                description: "The big word over the top photo. One short word."
+                description: "One short line under the wordmark, for example Real food. Functional fuel."
               - name: line
                 label: Line under it
                 type: string
-                required: true
-              - name: order_label
-                label: Order button text
-                type: string
-                required: true
-                description: "The button opens Layers’ Square store."
+                description: "Optional — a second, smaller line. Fewer words look best."
+              - name: slides
+                label: Moving photos
+                type: object
+                list:
+                  min: 1
+                  max: 12
+                  collapsible:
+                    collapsed: true
+                    summary: "{alt}"
+                fields:
+                  - name: image
+                    label: Photo
+                    component: photo-file
+                    required: true
+                    description: "Cut tall: the team, food, ingredients, shop life. Drag to change the order. Over 3 MB? Shrink it first at layerssuperfoodbar.com/photo-prep."
+                  - {name: alt, component: alt-text, required: true}
+                  - {name: focus, component: photo-focus}
+                  - {name: zoom, component: photo-zoom}
           - name: layout
             label: Page layout
             type: object
-            description: "Drag to change the order of the homepage sections. Remove one to hide it; add it again to bring it back. The top photo always stays first and Visit last."
+            description: "Drag to change the order of the homepage sections. Remove one to hide it; add it again to bring it back. The moving photos always stay first."
             fields:
               - name: sections
                 label: Sections, top to bottom
@@ -856,33 +738,48 @@ content:
                 options:
                   placeholder: "Choose a section"
                   values:
+                    - {name: order, label: "Order ahead"}
+                    - {name: run-club, label: "Layers Run Club"}
+                    - {name: community, label: "Layers in the Community"}
+                    - {name: more, label: "More sections"}
+                    - {name: visit, label: "Visit Layers"}
                     - {name: fresh, label: "Made fresh (photos + line)"}
-                    - {name: film, label: Film}
-                    - {name: products, label: Bowls and smoothies}
-                    - {name: specials, label: Limited-time specials}
-                    - {name: community, label: Community}
-                    - {name: instagram, label: Instagram}
-                    - {name: more, label: More sections}
-          - name: fresh
-            label: Made fresh
+                    - {name: products, label: "Bowls and smoothies"}
+                    - {name: film, label: "Film"}
+                    - {name: specials, label: "Limited-time specials"}
+                    - {name: instagram, label: "Instagram"}
+          - name: order
+            label: Order ahead
             type: object
             fields:
-              - name: statement
-                label: Statement
+              - name: heading
+                label: Heading
                 type: string
                 required: true
-                description: "The sentence beside the three tall photos."
-          - name: products
-            label: Bowls and smoothies
-            type: object
-            fields:
-              - {name: bowls_label, label: Bowls tile text, type: string, required: true}
-              - {name: smoothies_label, label: Smoothies tile text, type: string, required: true}
-              - name: menu_label
-                label: Menu link text
-                type: string
-                required: true
-                description: "The words on the link to the menu."
+              - name: categories
+                label: Categories
+                type: object
+                list:
+                  min: 1
+                  max: 12
+                  collapsible:
+                    collapsed: false
+                    summary: "{name}"
+                fields:
+                  - name: name
+                    label: Name
+                    type: string
+                    required: true
+                    description: "For example Layers Bowls. Drag to change the order."
+                  - name: coming_soon
+                    label: Coming soon
+                    type: boolean
+                    default: false
+                    description: "Switch on to show it as Coming soon, without a link."
+                  - name: link
+                    label: Link
+                    component: web-link
+                    description: "Its page in the Square store, for example https://layerssuperfoodbar.square.site/#… Not used while it says Coming soon."
           - name: community
             label: Community
             type: object
@@ -936,15 +833,61 @@ content:
                 label: Albums link text
                 type: string
                 required: true
-                description: "The words on the link to the photo albums."
+                description: "The words on the button to the community albums page."
           - name: visit
             label: Visit
             type: object
-            description: "The address and hours come from Business details and Opening hours."
+            description: "The locations themselves (address, photo, links) are under Locations."
             fields:
               - {name: heading, label: Heading, type: string, required: true}
+              - {name: hours_label, label: Hours link text, type: string, required: true}
+              - {name: details_label, label: Store details button text, type: string, required: true}
               - {name: directions_label, label: Directions button text, type: string, required: true}
-              - {name: order_label, label: Order button text, type: string, required: true}
+          - name: photos
+            label: Photos
+            type: object
+            description: "For the sections that are off unless you add them in Page layout: Made fresh, and Bowls and smoothies."
+            fields:
+              - name: fresh_1
+                label: Made fresh — photo 1
+                component: page-photo
+                description: "The first of the three tall photos beside “Made fresh at Layers”."
+              - name: fresh_2
+                label: Made fresh — photo 2
+                component: page-photo
+                description: "The second tall photo."
+              - name: fresh_3
+                label: Made fresh — photo 3
+                component: page-photo
+                description: "The third tall photo."
+              - name: bowls
+                label: Bowls photo
+                component: page-photo
+                description: "The square Bowls tile."
+              - name: smoothies
+                label: Smoothies photo
+                component: page-photo
+                description: "The square Smoothies tile."
+          - name: fresh
+            label: Made fresh
+            type: object
+            fields:
+              - name: statement
+                label: Statement
+                type: string
+                required: true
+                description: "The sentence beside the three tall photos."
+          - name: products
+            label: Bowls and smoothies
+            type: object
+            fields:
+              - {name: bowls_label, label: Bowls tile text, type: string, required: true}
+              - {name: smoothies_label, label: Smoothies tile text, type: string, required: true}
+              - name: menu_label
+                label: Menu link text
+                type: string
+                required: true
+                description: "The words on the link to the menu."
           - name: sections
             component: more-sections
           - name: film
@@ -1232,7 +1175,7 @@ content:
             label: Title
             type: string
             required: true
-            description: "The address comes from Business details and the hours from Opening hours."
+            description: "The address and the current hours link come from Business details."
           - name: photos
             label: Photos
             type: object
@@ -1240,7 +1183,8 @@ content:
               - name: hero
                 label: Main photo
                 component: page-photo
-                description: "Tall, beside the address and hours."
+                description: "Tall, beside the address."
+          - {name: hours_label, label: Hours link text, type: string, required: true}
           - {name: directions_label, label: Directions button text, type: string, required: true}
           - {name: order_label, label: Order button text, type: string, required: true}
           - name: pickup_note
@@ -1267,6 +1211,119 @@ content:
             component: more-sections
           - name: seo
             component: seo
+
+      - name: community
+        label: Layers in the Community
+        type: file
+        path: content/pages/community.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: eyebrow
+            label: Small label above the title
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+            description: "The albums under it are under Photo albums: one per partner, with Shown on set to Layers in the Community."
+          - name: intro
+            label: Line under the title
+            type: text
+            description: "Optional — a sentence or two."
+          - name: sections
+            component: more-sections
+          - name: seo
+            component: seo
+
+      - name: run-club
+        label: Layers Run Club
+        type: file
+        path: content/pages/run-club.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: details
+            label: Details
+            type: object
+            list:
+              min: 1
+              max: 8
+              collapsible:
+                collapsed: false
+                summary: "{label}: {value}"
+            fields:
+              - name: label
+                label: Label
+                type: string
+                required: true
+                description: "A word or two, for example When."
+              - name: value
+                label: Text
+                type: text
+                required: true
+                description: "For example Every Wednesday at 4:30 PM."
+          - name: eyebrow
+            label: Small label above the title
+            type: string
+            required: true
+          - name: title
+            label: Title
+            type: string
+            required: true
+            description: "For example The Wednesday Run. Shown on the homepage and on the Run Club page."
+          - name: intro
+            label: Line under the title
+            type: text
+            required: true
+          - name: closing
+            label: Closing line
+            type: string
+            description: "Optional — for example Rain or shine, we move together."
+          - name: home_photos
+            label: Photos on the homepage
+            type: number
+            default: 4
+            description: "How many photos from the latest run the homepage shows, from 0 to 8. The latest run is the first Run Club album under Photo albums."
+            options:
+              min: 0
+              max: 8
+          - name: button_label
+            label: Photos button text
+            type: string
+            required: true
+            description: "The homepage button to the Run Club page, for example See all Run Club photos."
+          - name: sections
+            component: more-sections
+          - name: seo
+            component: seo
+
+      - name: privacy
+        label: Privacy policy (draft, have it reviewed)
+        type: file
+        path: content/pages/privacy.json
+        format: json
+        operations:
+          delete: false
+        fields:
+          - name: body
+            label: Text
+            component: formatted-text
+            required: true
+            description: "A first draft written for this website: have it reviewed before you rely on it. A line in **bold** on its own works as a heading."
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: updated
+            label: Last updated
+            type: string
+            description: "Optional — change it when the policy changes, for example December 29, 2026."
+          - name: seo
+            component: seo-optional-description
 
       - name: faq
         label: FAQ
@@ -1508,7 +1565,7 @@ content:
             required: true
             description: "For example summer-menu, for layerssuperfoodbar.com/summer-menu: lowercase letters, numbers and dashes, and not one your other pages use. Fixed at the first Save."
             pattern:
-              regex: '^(?!(?:menu|story|how-we-make-it|what-you-get|day-in-the-life|catering|faq|visit|gift-cards|loyalty|links|photo-prep|brand|edit|order|404|index|home|api|assets|cdn-cgi|admin|layers|sitemap|robots|favicon)$)[a-z0-9]+(?:-[a-z0-9]+)*$'
+              regex: '^(?!(?:menu|story|how-we-make-it|what-you-get|day-in-the-life|catering|faq|visit|community|run-club|privacy|gift-cards|loyalty|links|photo-prep|brand|edit|order|404|index|home|api|assets|cdn-cgi|admin|layers|sitemap|robots|favicon)$)[a-z0-9]+(?:-[a-z0-9]+)*$'
               message: "Use only lowercase letters, numbers and dashes, with no spaces — for example summer-menu. A few words belong to the site’s own pages (menu, story, visit, catering, faq …): choose another."
           - name: show_in
             label: Show it in
@@ -1559,7 +1616,7 @@ content:
       rename: false                       # the file name is the album's address and photo folder
     view:
       primary: title
-      fields: [title, order, published]
+      fields: [title, page, order, published]
       sort: [order, title]
       default:
         sort: order
@@ -1574,10 +1631,20 @@ content:
         label: Title
         type: string
         required: true
-        description: "For example Summer pop-ups. The albums are on the “A Day at Layers” page."
+        description: "For a community partner: Layers × the partner’s name, for example Layers × She Runs Berkeley."
         pattern:
           regex: '[A-Za-z0-9]'
           message: "Use at least one letter or number (A–Z, 0–9): the name becomes the web address."
+      - name: page
+        label: Shown on
+        type: select
+        default: day
+        description: "The page the album is on. Run Club: the first album is the latest run, and the homepage shows its first photos."
+        options:
+          values:
+            - {name: day, label: "A Day at Layers"}
+            - {name: community, label: "Layers in the Community (one album per partner)"}
+            - {name: run-club, label: "Layers Run Club (the first is the latest run)"}
       - name: photos
         label: Photos
         type: object
@@ -1607,6 +1674,67 @@ content:
         type: number
         default: 99
         description: "Optional — albums are shown smallest number first. New albums start at 99 (last); 0 puts one first."
+        options:
+          min: 0
+          max: 999
+
+  # ======================= Locations =======================
+  # "Visit Layers" on the homepage: one card per shop.
+  - name: locations
+    label: Locations
+    type: collection
+    path: content/locations
+    format: json
+    subfolders: false
+    filename:
+      template: "{fields.name}.json"      # must end in .json (Pages CMS bug #413)
+      field: false
+    operations:
+      rename: false                       # the file name is the location's photo name
+    view:
+      primary: name
+      fields: [name, order, published]
+      sort: [order, name]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: published
+        label: Published
+        type: boolean
+        default: true
+        description: "Switch off to take the location off the website. It stays here as a draft."
+      - name: name
+        label: Name
+        type: string
+        required: true
+        description: "For example Layers Berkeley."
+        pattern:
+          regex: '[A-Za-z0-9]'
+          message: "Use at least one letter or number (A–Z, 0–9): the name becomes the web address."
+      - name: image
+        label: Photo
+        component: photo-file
+        description: "Optional — a big photo of the shop, cut tall, at least 800 pixels wide. Over 3 MB? Shrink it first at layerssuperfoodbar.com/photo-prep."
+      - name: image_alt
+        component: alt-text
+      - {name: street, label: Street address, type: string, required: true}
+      - {name: city, label: City, type: string, required: true}
+      - {name: region, label: State, type: string, required: true}
+      - {name: postal_code, label: ZIP code, type: string, required: true}
+      - name: hours_url
+        label: Current hours link
+        component: web-link
+        description: "Optional — where “See current hours” goes. Empty = the link in Business details."
+      - name: details_url
+        label: Store details link
+        component: site-link
+        description: "Optional — where “View store details” goes. Empty = the Visit page (/visit)."
+      - name: order
+        label: Position
+        type: number
+        default: 99
+        description: "Optional — locations are shown smallest number first."
         options:
           min: 0
           max: 999
@@ -1712,10 +1840,15 @@ content:
           - name: public_email
             label: Public email
             type: string
-            description: "Optional — shown in the footer. A public address only, never the catering inbox."
+            description: "Optional — shown in the footer under Contact. A public address only, never the catering inbox."
             pattern:
               regex: '^$|^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$'
               message: "This doesn’t look like an email address."
+          - name: hours_url
+            label: Current hours link
+            component: web-link
+            required: true
+            description: "Where every “See current hours” link goes: Layers on Google Maps. The site shows no hours of its own."
       - name: ordering
         label: Ordering links
         type: object
@@ -1733,6 +1866,18 @@ content:
             label: Uber Eats link
             component: web-link
             description: "Optional — shown on the Visit page and the link-in-bio page."
+          - name: shop_url
+            label: Shop link
+            component: web-link
+            description: "Optional — the Shop button at the top of every page. Empty = it says Shop (coming soon)."
+          - name: gift_cards_url
+            label: Gift cards link
+            component: web-link
+            description: "Optional — your Square gift card page. Once it’s filled in, Gift cards shows in the menu."
+          - name: loyalty_url
+            label: Loyalty link
+            component: web-link
+            description: "Optional — your Square loyalty page. Once it’s filled in, Loyalty shows in the menu."
       - name: social
         label: Social media
         type: object
@@ -1753,7 +1898,7 @@ content:
         label: Footer tagline
         type: string
         required: true
-        description: "The line beside the logo in the footer of every page."
+        description: "The line at the top of the footer on every page."
       - name: signoff_tagline
         label: Sign-off tagline
         type: string

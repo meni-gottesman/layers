@@ -49,7 +49,7 @@
 </section>
 {% endif %}
 
-<p class="links__visit"><a href="{{ directions_url }}" target="_blank" rel="noopener">{{ site.business.street }}, {{ site.business.city }}<span class="sr-only"> (directions, opens in a new tab)</span></a><br><span data-open-now>{{ hours_line }}</span></p>
+<p class="links__visit"><a href="{{ directions_url }}" target="_blank" rel="noopener">{{ site.business.street }}, {{ site.business.city }}<span class="sr-only"> (directions, opens in a new tab)</span></a>{% if hours_url %}<br><a href="{{ hours_url }}" target="_blank" rel="noopener">See current hours<span class="sr-only"> (opens Google Maps in a new tab)</span></a>{% endif %}</p>
 {% endblock %}
 
 {% block footer %}

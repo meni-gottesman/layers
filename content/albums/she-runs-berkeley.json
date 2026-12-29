@@ -1,0 +1,21 @@
+{
+  "published": true,
+  "title": "Layers × She Runs Berkeley",
+  "page": "community",
+  "photos": [
+    {
+      "image": "src-img/albums/02-run-clubs/13.jpg",
+      "alt": "Two She Runs Berkeley runners with Layers bowls at a café table outside the shop, on a busy Saturday morning"
+    },
+    {
+      "image": "src-img/albums/02-run-clubs/14.jpg",
+      "alt": "She Runs Berkeley runners holding Layers cups inside the shop, under the globe pendants"
+    },
+    {
+      "image": "src-img/albums/02-run-clubs/15.jpg",
+      "alt": "Three She Runs Berkeley runners smiling with their Layers bowls inside the shop"
+    }
+  ],
+  "cover_focus": "auto",
+  "order": 1
+}

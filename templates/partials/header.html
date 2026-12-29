@@ -1,48 +1,55 @@
-{#- Header (desktop nav) and the mobile drawer. Nav items: HEADER_LINKS and
-    DRAWER_LINKS in tools/render.py, then any pages of the manager's own set
-    to "Main menu and footer" (render.Site.nav_links); with those the header
-    gets header--more, which hands over to the phone menu on narrower
-    screens (styles.css). cfg.nav marks the current page. -#}
+{#- The header (Dec 2026, after Common Supply): the menu button on the left,
+    the wordmark in the middle, two pills on the right — "Order ahead" (the
+    Square store, new tab) and "Shop": a link once Business details › Ordering
+    links › Shop link is set, until then a disabled "Shop (coming soon)" pill
+    (a button that does nothing, aria-disabled, so screen readers still find
+    it). Every page is in the menu the menu button opens: DRAWER_LINKS in
+    tools/render.py, then the pages of her own set to "Main menu and footer"
+    (render.Site.nav_links), then Gift cards and Loyalty while their Square
+    links are set. cfg.nav marks the current page. -#}
 {%- import "partials/icons.html" as icons -%}
-{%- set square = site.ordering.square_url -%}
-<header id="site-header" class="{{ 'header header--static' if cfg.header == 'static' else 'header' }}{{ ' ' ~ header_more if header_more }}" data-state="{{ 'solid' if cfg.header == 'static' else 'transparent' }}">
-  <div class="header__inner">
-    <a class="header__brand" href="/" aria-label="{{ site.business.name }} — home">
-      <img class="header__wordmark header__wordmark--cream" src="/assets/img/wordmark-cream.png" alt="{{ site.business.name }}" width="121" height="52">
-      <img class="header__wordmark header__wordmark--ink" src="/assets/img/wordmark-green.png" alt="" aria-hidden="true" width="121" height="52">
-    </a>
-
-    <nav class="header__nav" aria-label="Primary">
-{% for key, href, label in header_links %}
-      <a data-nav href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% endif %}>{{ label }}</a>
-{% endfor %}
-      <a id="header-order" data-headorder class="btn btn--butter btn--sm" href="{{ square }}" target="_blank" rel="noopener">
-        Order on Square
-        {{ icons.arrow_ne() }}
-      </a>
-    </nav>
-
-    <a class="btn btn--butter btn--sm header__m-order" href="{{ square }}" target="_blank" rel="noopener">Order</a>
-    <button id="m-burger" class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="m-drawer">
-      <span></span><span></span><span></span>
+{%- set o = site.ordering -%}
+<header id="site-header" class="hdr header header--static" data-state="solid">
+  <div class="hdr__inner">
+    <button id="m-burger" class="hdr__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="m-drawer">
+      <span class="hdr__menu-icon" aria-hidden="true"><span></span><span></span></span>
+      <span class="hdr__menu-word" aria-hidden="true">Menu</span>
     </button>
+    <a class="hdr__brand" href="/" aria-label="{{ site.business.name }} — home">
+      <img class="hdr__mark" src="/assets/img/face-mark.png" alt="" width="40" height="40">
+      <img class="hdr__wordmark" src="/assets/img/wordmark-green.png" alt="" width="112" height="48">
+    </a>
+    <div class="hdr__pills">
+      <a id="header-order" class="pill pill--solid" href="{{ o.square_url }}" target="_blank" rel="noopener">Order ahead<span class="sr-only"> (opens Square in a new tab)</span></a>
+{% if o.shop_url.strip() %}
+      <a class="pill" href="{{ o.shop_url.strip() }}" target="_blank" rel="noopener">Shop<span class="sr-only"> (opens in a new tab)</span></a>
+{% else %}
+      <button class="pill pill--off" type="button" aria-disabled="true">Shop <span class="pill__soon">(coming soon)</span></button>
+{% endif %}
+    </div>
   </div>
 </header>
 
 <div id="m-scrim" class="drawer-scrim" hidden></div>
-<aside id="m-drawer" class="drawer" aria-label="Mobile menu" aria-hidden="true" hidden>
+<aside id="m-drawer" class="drawer" aria-label="Menu" aria-hidden="true" hidden>
   <div class="drawer__head">
     <img src="/assets/img/wordmark-green.png" alt="{{ site.business.name }}" width="110" height="47">
     <button id="m-close" class="drawer__close" type="button" aria-label="Close menu">
       {{ icons.close() }}
     </button>
   </div>
-  <nav class="drawer__nav" aria-label="Mobile primary">
+  <nav class="drawer__nav" aria-label="Site">
 {% for key, href, label in drawer_links %}
-    <a data-drawer href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% endif %}>{{ label }}</a>
+    <a data-drawer href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% endif %}><span class="drawer__arrow" aria-hidden="true">↳</span>{{ label }}</a>
 {% endfor %}
+{% if o.gift_cards_url.strip() %}
+    <a data-drawer href="{{ o.gift_cards_url.strip() }}" target="_blank" rel="noopener"><span class="drawer__arrow" aria-hidden="true">↳</span>Gift cards<span class="sr-only"> (opens Square in a new tab)</span></a>
+{% endif %}
+{% if o.loyalty_url.strip() %}
+    <a data-drawer href="{{ o.loyalty_url.strip() }}" target="_blank" rel="noopener"><span class="drawer__arrow" aria-hidden="true">↳</span>Loyalty<span class="sr-only"> (opens Square in a new tab)</span></a>
+{% endif %}
   </nav>
   <div class="drawer__foot">
-    <a class="btn btn--sage btn--block" href="{{ square }}" target="_blank" rel="noopener">Order on Square</a>
+    <a class="pill pill--solid pill--block" href="{{ o.square_url }}" target="_blank" rel="noopener">Order ahead<span class="sr-only"> (opens Square in a new tab)</span></a>
   </div>
 </aside>

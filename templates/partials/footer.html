@@ -1,53 +1,49 @@
-{#- Footer: business details from content/site.json, hours from content/hours.json.
-    Phone, public email and social links appear only when they are filled in.
-    "Explore" ends with the pages of her own set to show in the footer. -#}
-{%- import "partials/icons.html" as icons -%}
+{#- The footer (Dec 2026, after Common Supply): one dark rounded card in the
+    brand green — Contact (the public email, and the phone when set), Follow
+    us (the social links that are filled in: Instagram, TikTok …), the
+    Privacy Policy and her pages set to show in the footer, as "↳ Name"
+    rows, then the big wordmark. Business details: content/site.json. -#}
 {%- set b = site.business -%}
-<footer id="visit-footer" class="footer">
-  <div class="wrap footer__grid">
-    <div class="footer__brand"{{ edit_attr(edit_url("site"), "Edit the footer tagline and the business details") }}>
-      <img class="footer__logo" src="/assets/img/wordmark-cream.png" alt="{{ b.name }}" width="140" height="60" loading="lazy">
-      <p class="footer__tagline">{{ site.footer_tagline }}</p>
-      <a class="btn btn--butter" href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">
-        Order on Square
-        {{ icons.arrow_ne() }}
-      </a>
-    </div>
-    <div class="footer__col">
-      <h2 class="footer__head">Visit</h2>
-      <address class="footer__addr"{{ edit_attr(edit_url("site"), "Edit the address (Business details)") }}>{{ b.street }}<br>{{ b.city }}, {{ b.region }} {{ b.postal_code }}</address>
-      <p class="footer__hours"{{ edit_attr(edit_url("hours"), "Edit the opening hours") }}>
-        {%- for days, span in hours_groups %}{{ days }} · {{ span }}{% if not loop.last %}<br>{% endif %}{% endfor -%}
-      </p>
-{% if b.phone or b.public_email %}
-      <p class="footer__hours">
-        {%- if b.phone %}<a href="tel:{{ b.phone | tel }}">{{ b.phone }}</a>{% endif %}
-        {%- if b.phone and b.public_email %}<br>{% endif %}
-        {%- if b.public_email %}<a href="mailto:{{ b.public_email }}">{{ b.public_email }}</a>{% endif -%}
-      </p>
+<footer id="visit-footer" class="foot">
+  <div class="foot__card">
+    <p class="foot__tagline"{{ edit_attr(edit_url("site"), "Edit the footer tagline (Business details)") }}>{{ site.footer_tagline }}</p>
+    <div class="foot__cols">
+{% if b.public_email or b.phone %}
+      <div class="foot__col"{{ edit_attr(edit_url("site"), "Edit the contact email (Business details)") }}>
+        <h2 class="foot__head">Contact</h2>
+        <ul class="foot__links" role="list">
+{% if b.public_email %}
+          <li><a href="mailto:{{ b.public_email }}"><span aria-hidden="true">↳ </span>{{ b.public_email }}</a></li>
 {% endif %}
-    </div>
-    <div class="footer__col">
-      <h2 class="footer__head">Explore</h2>
-      <nav class="footer__links" aria-label="Footer">
-{% for key, href, label in footer_links %}
-        <a href="{{ href }}">{{ label }}</a>
-{% endfor %}
-      </nav>
-    </div>
+{% if b.phone %}
+          <li><a href="tel:{{ b.phone | tel }}"><span aria-hidden="true">↳ </span>{{ b.phone }}</a></li>
+{% endif %}
+        </ul>
+      </div>
+{% endif %}
 {% if social_links %}
-    <div class="footer__col">
-      <h2 class="footer__head">Follow</h2>
-      <nav class="footer__links" aria-label="Social">
+      <div class="foot__col"{{ edit_attr(edit_url("site"), "Edit the social media links (Business details)") }}>
+        <h2 class="foot__head">Follow us</h2>
+        <ul class="foot__links" role="list">
 {% for label, url in social_links %}
-        <a href="{{ url }}" target="_blank" rel="noopener">{{ label }}</a>
+          <li><a href="{{ url }}" target="_blank" rel="noopener"><span aria-hidden="true">↳ </span>{{ label }}<span class="sr-only"> (opens in a new tab)</span></a></li>
 {% endfor %}
-      </nav>
-    </div>
+        </ul>
+      </div>
 {% endif %}
-  </div>
-  <div class="footer__bar">
-    <p>© <span data-year>{{ today.year }}</span> {{ b.name }}</p>
-    <p class="footer__credit">Site by <a href="https://menigottesman.com" target="_blank" rel="noopener">Meni Gottesman’s Web Services</a></p>
+      <div class="foot__col">
+        <h2 class="foot__head">More</h2>
+        <ul class="foot__links" role="list">
+{% for key, href, label in footer_links %}
+          <li><a href="{{ href }}"><span aria-hidden="true">↳ </span>{{ label }}</a></li>
+{% endfor %}
+        </ul>
+      </div>
+    </div>
+    <p class="foot__word"><img src="/assets/img/wordmark-cream.png" alt="{{ b.name }}" width="765" height="328" loading="lazy"></p>
+    <div class="foot__bar">
+      <p>© <span data-year>{{ today.year }}</span> {{ b.name }} · {{ b.street }}, {{ b.city }}</p>
+      <p class="footer__credit">Site by <a href="https://menigottesman.com" target="_blank" rel="noopener">Meni Gottesman’s Web Services</a></p>
+    </div>
   </div>
 </footer>

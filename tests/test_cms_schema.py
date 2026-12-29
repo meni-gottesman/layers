@@ -56,14 +56,16 @@ ACTIONS = {"Publish now": "build-deploy.yml", "Refresh menu from Square": "menu-
 # CMS screen use the same words; a collection is the plural of its entries'
 # "Special: …", "Event: …", "Album: …".
 COLLECTION_LABELS = {"specials": "Specials", "events": "Events", "albums": "Photo albums",
-                     "custom-pages": "Your own pages"}
+                     "locations": "Locations", "custom-pages": "Your own pages"}
 SIDEBAR = [
-    ("This week", [C.WHERE["announcement"], "Specials", "Events", C.WHERE["hours"]]),
+    ("This week", [C.WHERE["announcement"], "Specials", "Events"]),
     (C.WHERE["menu"], None),
-    ("Pages", [C.PAGES[k] for k in ("home", "story", "how", "what", "day", "catering", "visit")]
+    ("Pages", [C.PAGES[k] for k in ("home", "story", "how", "what", "day", "catering", "visit", "community",
+                                    "run-club", "privacy")]
      + [C.WHERE["faq"], C.WHERE["links"]] + [C.PAGES[k] for k in ("gift-cards", "loyalty", "404")]
      + ["Your own pages"]),
     ("Photo albums", None),
+    ("Locations", None),
     (C.WHERE["instagram"], None),
     (C.WHERE["site"], None),
 ]
@@ -173,9 +175,9 @@ def cms_fields(fields):
 def test_config_is_usable_by_the_normaliser():
     """Field types, collection file names, date formats: everything
     tools/cms_normalize.py (and so the save simulation) understands."""
-    assert len(CMS.entries) == 21
+    assert len(CMS.entries) == 24
     assert {e["path"] for e in CMS.entries if e["type"] == "collection"} == {
-        "content/specials", "content/events", "content/albums", "content/custom-pages"}
+        "content/specials", "content/events", "content/albums", "content/locations", "content/custom-pages"}
 
 
 def test_every_content_file_is_managed_and_every_key_declared():
@@ -360,7 +362,7 @@ def _address_error(value):
 
 
 def _time_error(value):
-    v = V.Context(ROOT, "Opening hours", "content/hours.json")
+    v = V.Context(ROOT, "Event: Run club", "content/events/run-club.json")
     C.Time("Opens").check(value, v, ["Opens"])
     return bool(v.problems)
 
@@ -610,17 +612,17 @@ def test_what_a_cms_save_does():
     assert out["order_button"] == "none" and out["availability_note"] == "In store for a limited time."
 
 
-@pytest.mark.parametrize("change,kind", [
-    (lambda d: d.update(colour="red"), "undeclared"),
-    (lambda d: d["weekly"]["monday"].update(note="by appointment"), "undeclared"),
-    (lambda d: d.update(special=[{"date": "11/26/2026", "label": "Thanksgiving", "closed": True}]), "lost"),
-    (lambda d: d["weekly"]["monday"].update(open="9am"), "invalid"),
-    (lambda d: d.update(special=[{"label": "No date", "closed": True}]), "invalid"),
+@pytest.mark.parametrize("file,entry,change,kind", [
+    ("site.json", "site", lambda d: d.update(colour="red"), "undeclared"),
+    ("site.json", "site", lambda d: d["business"].update(note="by appointment"), "undeclared"),
+    ("specials/phi-velvet.json", "specials", lambda d: d.update(starts="11/26/2026"), "lost"),
+    ("site.json", "site", lambda d: d["business"].update(hours_url="maps.google.com"), "invalid"),
+    ("pages/run-club.json", "run-club", lambda d: d.update(details=[{"label": "When"}]), "invalid"),
 ])
-def test_normaliser_refuses_to_lose_data(change, kind):
-    data = seed_content("hours.json")
+def test_normaliser_refuses_to_lose_data(file, entry, change, kind):
+    data = seed_content(file)
     change(data)
-    _, problems = N.save(data, _entry("hours"), CMS)
+    _, problems = N.save(data, _entry(entry), CMS)
     assert problems and problems[0]["kind"] == kind
 
 

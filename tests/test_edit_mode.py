@@ -61,6 +61,17 @@ def built(s, *slots):
     return s
 
 
+def in_menu(href, label, current=False):
+    """A link in the menu panel the menu button opens."""
+    cur = ' aria-current="page"' if current else ""
+    return f'<a data-drawer href="{href}"{cur}><span class="drawer__arrow" aria-hidden="true">↳</span>{label}</a>'
+
+
+def in_footer(href, label):
+    """A "↳ Name" link in the footer card."""
+    return f'<a href="{href}"><span aria-hidden="true">↳ </span>{label}</a>'
+
+
 def section_slots(key, sections):
     return [p["slot"] for p in C.section_photos(C.sections_prefix(key), sections)]
 
@@ -120,7 +131,10 @@ def test_editor_links_follow_the_pages_cms_routes():
     assert e == "https://app.pagescms.org/meni-gottesman/layers/main"
     assert render.editor_link("pages/home") == f"{e}/file/home"
     assert render.editor_link("pages/404") == f"{e}/file/not-found"
-    assert render.editor_link("hours") == f"{e}/file/hours"
+    assert render.editor_link("pages/run-club") == f"{e}/file/run-club"
+    assert render.editor_link("locations") == f"{e}/collection/locations"
+    assert render.editor_link("locations/layers-berkeley") == (
+        f"{e}/collection/locations/edit/content%2Flocations%2Flayers-berkeley%2Ejson")
     assert render.editor_link("albums") == f"{e}/collection/albums"
     assert render.editor_link("specials/phi-velvet") == (
         f"{e}/collection/specials/edit/content%2Fspecials%2Fphi-velvet%2Ejson")
@@ -157,7 +171,8 @@ def test_every_edit_button_opens_a_real_screen(repo):
     """Every link the pages carry (data-edit, the bar's data-edit-page and
     data-edit-root, /edit's shortcuts), seed and with sections, a page of her
     own, a special and an event, resolves to a screen and a file that exist."""
-    edit(repo, "pages/home.json", lambda d: d.update(sections=SECTIONS))
+    # every homepage section, so every Edit button on it is checked
+    edit(repo, "pages/home.json", lambda d: d.update(sections=SECTIONS, layout={"sections": list(C.HOME_SECTIONS)}))
     custom_page(repo, "summer-menu", sections=SECTIONS[:1], show_in="menu")
     (repo / "content" / "events" / "2026-11-07-run.json").write_text(json.dumps(
         {"title": "Run", "date": "2026-11-07", "published": True}))
@@ -196,6 +211,9 @@ def test_visitors_get_no_staff_mode_markup():
             assert word not in html, (key, word)
 
 
+HOME_EDIT_BUTTONS = 9
+
+
 def test_the_pages_differ_only_by_their_data_edit_attributes():
     """Without the attributes the seed's pages are what the site served before
     the Edit buttons: the published pages' HTML holds no element, class or
@@ -203,10 +221,11 @@ def test_the_pages_differ_only_by_their_data_edit_attributes():
     developer notes, docs/dev/CMS.md)."""
     out = site().render_all()
     home = re.sub(r' data-edit(?:-[a-z]+)?="[^"]*"', "", out["home"])
-    assert "<section class=\"ed ed--instagram\" aria-labelledby=\"instagram-title\">" in home
-    assert '<header id="site-header" class="header" data-state="transparent">' in home
+    assert '<section id="who" class="opening" aria-labelledby="opening-title">' in home
+    assert '<header id="site-header" class="hdr header header--static" data-state="solid">' in home
     assert "\n\n\n" not in home        # an empty "More sections" leaves no blank line
-    assert out["home"].count('data-edit="') == 12       # 8 sections, the hours line, 3 in the footer
+    # the opening, Order ahead, Run Club (words + photos), Community, Visit (+ one per location), 3 in the footer
+    assert out["home"].count('data-edit="') == HOME_EDIT_BUTTONS
 
 
 def test_staff_mode_waits_for_the_switch():
@@ -225,7 +244,8 @@ def test_staff_mode_waits_for_the_switch():
     assert "publishStatus(card, false)" in js[js.index("function initPublishStatus()"):js.index("function boot()")]
     assert "var card = $('[data-publish-status]');" in js     # only /edit has one
     boot = js[js.index("function boot()"):]
-    assert boot.index("initOpenNow();") < boot.index("initMotion();") < boot.index("initStaffMode();")
+    assert boot.index("initCarousel();") < boot.index("initMotion();") < boot.index("initStaffMode();")
+    assert "initOpenNow" not in js and "layers-hours" not in js          # the site lists no opening hours
     assert "initPublishStatus();" in boot
     assert "'layers-edit'" in js and "/^(off|0|false|no|hide)$/i" in js
     css = (ROOT / "public" / "assets" / "css" / "styles.css").read_text()
@@ -258,10 +278,11 @@ EDIT_TILES = [      # (what it says, where one tap goes) — in this order, ahea
     ("Post an announcement", render.editor_link("announcement")),
     ("Add a limited-time special", render.editor_link("new:specials")),
     ("Add an event", render.editor_link("new:events")),
-    ("Change opening hours or holiday hours", render.editor_link("hours")),
+    ("Change the Run Club details", render.editor_link("pages/run-club")),
     ("Update the menu", render.EDITOR_URL),
     ("Change a photo", render.editor_link("media:photos")),
     ("Add photos to an album", render.editor_link("albums")),
+    ("Change or add a location", render.editor_link("locations")),
     ("Change words on a page", "/?edit"),
     ("Rearrange the homepage", render.editor_link("pages/home")),
     ("Make a new page", render.editor_link("new:custom-pages")),
@@ -365,8 +386,8 @@ def test_the_manifest_link_follows_the_github_pages_prefix(tmp_path):
 def test_each_kind_of_section_in_the_house_style(repo):
     edit(repo, "pages/home.json", lambda d: d.update(sections=SECTIONS))
     html = built(site(repo), *section_slots("pages/home", SECTIONS)).render("home")
-    # after the Instagram section, before the Visit band
-    assert html.index("ed--instagram") < html.index('<div class="more">') < html.index("ed ed--visit")
+    # after Community, before Visit Layers (the usual layout)
+    assert html.index("ed--community") < html.index('<div class="more">') < html.index('class="visit-locs')
     for want in ('<section class="more__item more-text" aria-labelledby="section-1"',
                  '<p class="eyebrow">New</p>', '<h2 id="section-1" class="chapter__title">A year on Channing Way</h2>',
                  "<p>Some <strong>bold</strong> words.</p>",
@@ -411,8 +432,8 @@ def test_every_main_page_can_have_sections(repo):
         html = s.render(pages[key])
         assert f">Added to {key}</h2>" in html, key
         assert ('<div class="more more--gap">' in html) == (key == "pages/catering"), key   # after the green form
-    assert set(C.SECTION_FILES) == {f"pages/{k}" for k in ("home", "story", "how", "what", "day", "catering", "visit")} | {
-        "faq", "menu"}
+    assert set(C.SECTION_FILES) == {f"pages/{k}" for k in ("home", "story", "how", "what", "day", "catering", "visit",
+                                                           "community", "run-club")} | {"faq", "menu"}
 
 
 def test_section_photos_have_one_name_everywhere(repo):
@@ -421,19 +442,19 @@ def test_section_photos_have_one_name_everywhere(repo):
     assert section_slots("pages/home", SECTIONS) == ["blocks/home_2", "blocks/home_3", "blocks/home_4_1",
                                                      "blocks/home_4_2", "blocks/home_4_3"]
     assert C.sections_prefix("menu") == "blocks/menu"
-    assert C.sections_prefix("custom-pages/run-club") == "custom/run-club"
+    assert C.sections_prefix("custom-pages/group-run") == "custom/group-run"
     edit(repo, "pages/home.json", lambda d: d.update(sections=SECTIONS))
-    custom_page(repo, "run-club", photo={"image": WIDE, "alt": "Top"}, sections=[SECTIONS[1]])
+    custom_page(repo, "group-run", photo={"image": WIDE, "alt": "Top"}, sections=[SECTIONS[1]])
     custom_page(repo, "draft-page", photo={"image": WIDE, "alt": "Top"}, sections=[SECTIONS[1]], published=False)
     content = C.load_all(repo)
     specs = json.loads((repo / "src-img" / "slot-specs.json").read_text())
     jobs = media.section_slots(content, specs)
     assert set(jobs) == {"blocks/home_2", "blocks/home_3", "blocks/home_4_1", "blocks/home_4_2", "blocks/home_4_3",
-                         "custom/run-club_top", "custom/run-club_1"}          # not the draft's
+                         "custom/group-run_top", "custom/group-run_1"}          # not the draft's
     assert (jobs["blocks/home_2"]["aspect"], jobs["blocks/home_2"]["widths"]) == ("21:9", "full")
     assert (jobs["blocks/home_3"]["aspect"], jobs["blocks/home_3"]["widths"]) == ("4:5", "tall")
     assert (jobs["blocks/home_4_1"]["aspect"], jobs["blocks/home_4_1"]["widths"]) == ("1", "half")
-    assert (jobs["custom/run-club_top"]["aspect"], jobs["custom/run-club_top"]["widths"]) == ("21:9", "full")
+    assert (jobs["custom/group-run_top"]["aspect"], jobs["custom/group-run_top"]["widths"]) == ("21:9", "full")
     assert jobs["blocks/home_2"]["edit"] == media.GENTLE_EDIT and "blocks" in media.GROUPS and "custom" in media.GROUPS
     standard = media.section_slots({**content, "pages": {**content["pages"], "home": {
         **content["pages"]["home"], "sections": [{**SECTIONS[1], "size": "standard", "zoom": "more"}]}}}, specs)
@@ -498,26 +519,25 @@ def test_a_page_of_her_own(repo, tmp_path):
     assert '<link rel="canonical" href="https://layerssuperfoodbar.com/summer-menu">' in html
     assert '<h1 class="story-head__title story-head__title--long">Summer menu</h1>' in html
     assert '<p class="story-head__lede">Cold drinks.<br>\nAll summer.</p>' in html
-    assert 'id="site-header"' in html and 'class="footer"' in html and 'class="signoff"' in html
+    assert 'id="site-header"' in html and 'class="foot"' in html and 'class="signoff"' in html
     assert '<body class="page-custom" ' in html
     assert f'data-edit-page="{render.editor_link("custom-pages/summer-menu")}"' in html
     assert html.count(f'data-edit="{render.editor_link("custom-pages/summer-menu")}"') == 3   # title + 2 sections
-    assert '<a data-nav href="/summer-menu" aria-current="page">Summer menu</a>' in html
+    assert in_menu("/summer-menu", "Summer menu", current=True) in html
     for key in ("home", "menu", "faq"):
-        assert '<a data-nav href="/summer-menu">Summer menu</a>' in out[key]
-        assert '<a data-drawer href="/summer-menu">Summer menu</a>' in out[key]
-        assert '<a href="/summer-menu">Summer menu</a>' in out[key]          # footer
+        assert in_menu("/summer-menu", "Summer menu") in out[key]
+        assert in_footer("/summer-menu", "Summer menu") in out[key]
     written, urls = render.write_pages(s, out, tmp_path / "out")
     assert (tmp_path / "out" / "summer-menu" / "index.html").read_text() == html
     assert "https://layerssuperfoodbar.com/summer-menu" in urls
 
 
 def test_google_title_and_a_top_photo(repo):
-    custom_page(repo, "run-club", google_title="Run club | Layers", photo={"image": WIDE, "alt": "Runners"},
+    custom_page(repo, "group-run", google_title="Run club | Layers", photo={"image": WIDE, "alt": "Runners"},
                 sections=[SECTIONS[0]])
-    html = built(site(repo), "custom/run-club_top").render("custom/run-club")
+    html = built(site(repo), "custom/group-run_top").render("custom/group-run")
     assert "<title>Run club | Layers</title>" in html
-    assert 'src="/assets/img/custom/run-club_top-960.jpg"' in html and 'alt="Runners"' in html
+    assert 'src="/assets/img/custom/group-run_top-960.jpg"' in html and 'alt="Runners"' in html
     assert '<div class="more more--gap">' in html                # sections after the photo get the gap
 
 
@@ -529,16 +549,15 @@ def test_where_a_page_is_linked(repo):
     custom_page(repo, "e-menu", title="E menu", show_in="menu")
     custom_page(repo, "f-draft", title="F draft", show_in="menu", published=False)
     home = site(repo).render("home")
-    header = home[home.index('<nav class="header__nav"'):home.index("</nav>", home.index('<nav class="header__nav"'))]
-    footer = home[home.index('aria-label="Footer"'):]
-    footer = footer[:footer.index("</nav>")]
-    assert re.findall(r'data-nav href="/([a-z-]+)"', header)[-2:] == ["a-menu", "d-menu"]   # two, in title order
-    assert "/e-menu" not in header and '<a href="/e-menu">E menu</a>' in footer               # the third: footer
-    assert '<a href="/b-footer">B footer</a>' in footer and "/b-footer" not in header
+    menu = home[home.index('<nav class="drawer__nav"'):home.index("</nav>", home.index('<nav class="drawer__nav"'))]
+    footer = home[home.index('<footer'):]
+    assert re.findall(r'data-drawer href="/([a-z-]+)"', menu)[-2:] == ["a-menu", "d-menu"]   # two, in title order
+    assert "/e-menu" not in menu and in_footer("/e-menu", "E menu") in footer                 # the third: footer
+    assert "/c-nowhere" not in menu and "/c-nowhere" not in footer and "/f-draft" not in home
+    assert in_footer("/b-footer", "B footer") in footer and "/b-footer" not in menu
     assert "/c-nowhere" not in home and "/f-draft" not in home
     assert site(repo).render_all()["custom/c-nowhere"] is not None                            # still at its address
     assert 'name="robots" content="noindex"' in site(repo).render_all()["custom/c-nowhere"]      # unlisted: not in Google
-    assert 'class="header header--more"' in home
     w = _problems(repo, where="Your page: E menu", field="Show it in")
     assert w and w[0]["level"] == "warning" and "“A menu” and “D menu” (the first 2 by page title, A–Z)" in w[0]["message"]
 
@@ -581,20 +600,21 @@ def test_menu_widths_are_estimated_safely():
 def test_a_page_whose_name_doesnt_fit_goes_in_the_footer(repo):
     """Too long a title, a third page, or two names too wide together: the
     page is in the footer only, and the note says why and what to do."""
-    custom_page(repo, "run-club", title="Saturday Morning Run Club Berkeley", show_in="menu")
+    custom_page(repo, "group-run", title="Saturday Morning Run Club Berkeley", show_in="menu")
     home = site(repo).render("home")
-    assert "/run-club" not in home[:home.index("</header>")] and '<a href="/run-club">Saturday Morning' in home
+    assert "/group-run" not in home[home.index('<aside id="m-drawer"'):home.index("</aside>")]
+    assert in_footer("/group-run", "Saturday Morning Run Club Berkeley") in home
     (w,) = _problems(repo, where="Your page: Saturday Morning", field="Name in the menu")
     assert w["level"] == "warning" and "34 characters" in w["message"] and "up to 18" in w["message"]
     assert not [p for p in V.validate(repo, today=TODAY) if p["level"] == "error"]
     # a "Name in the menu" puts it there; the footer keeps the page's title
-    edit(repo, "custom-pages/run-club.json", lambda d: d.update(menu_title="Run Club"))
+    edit(repo, "custom-pages/group-run.json", lambda d: d.update(menu_title="Run Club"))
     home = site(repo).render("home")
-    assert '<a data-nav href="/run-club">Run Club</a>' in home and '<a data-drawer href="/run-club">Run Club</a>' in home
-    assert '<a href="/run-club">Saturday Morning Run Club Berkeley</a>' in home
+    assert in_menu("/group-run", "Run Club") in home
+    assert in_footer("/group-run", "Saturday Morning Run Club Berkeley") in home
     assert not _problems(repo, where="Your page: Saturday Morning")
     # two names too wide together: the second (A–Z) waits in the footer
-    edit(repo, "custom-pages/run-club.json", lambda d: d.update(show_in="footer"))
+    edit(repo, "custom-pages/group-run.json", lambda d: d.update(show_in="footer"))
     custom_page(repo, "gifts", title="ZZ", menu_title="MMMMMMMMMMMMMMMMMM", show_in="menu")
     custom_page(repo, "aa", title="AA", menu_title="WWWWWWWWWWWWWWWWWW", show_in="menu")
     links = C.custom_page_links(C.load_all(repo)["custom-pages"])
@@ -690,11 +710,11 @@ def test_a_cms_save_keeps_sections_and_pages_exactly(repo):
     site before and after."""
     cms = N.Cms(ROOT)
     edit(repo, "pages/home.json", lambda d: d.update(sections=SECTIONS))
-    custom_page(repo, "run-club", photo={"image": WIDE, "alt": "Top"}, sections=SECTIONS, show_in="menu")
-    slots = section_slots("pages/home", SECTIONS) + section_slots("custom-pages/run-club", SECTIONS) + [
-        "custom/run-club_top"]
+    custom_page(repo, "group-run", photo={"image": WIDE, "alt": "Top"}, sections=SECTIONS, show_in="menu")
+    slots = section_slots("pages/home", SECTIONS) + section_slots("custom-pages/group-run", SECTIONS) + [
+        "custom/group-run_top"]
     before = built(site(repo), *slots).render_all()
-    for rel in ("content/pages/home.json", "content/custom-pages/run-club.json"):
+    for rel in ("content/pages/home.json", "content/custom-pages/group-run.json"):
         p = repo / rel
         text, problems = N.save(json.loads(p.read_text()), cms.entry_for(rel), cms)
         assert not problems, problems
@@ -727,8 +747,8 @@ def test_the_cms_section_kinds_match_the_site():
     assert comp["list"]["collapsible"]["summary"] == "Section {index}"       # the validator's "Section 2 (…)"
     users = [e["name"] for e in cms_entries().values()
              if any(f.get("component") == "more-sections" for f in e.get("fields") or [])]
-    assert sorted(users) == sorted(["home", "story", "how", "what", "day", "catering", "visit", "faq", "menu",
-                                    "custom-pages"])
+    assert sorted(users) == sorted(["home", "story", "how", "what", "day", "catering", "visit", "community", "run-club",
+                                    "faq", "menu", "custom-pages"])
     # "More sections" near the end: the page's own fields first, then the
     # sections, then only what is rarely needed (the film's spoken texts),
     # and "Google and shared links" last
@@ -743,9 +763,10 @@ def test_the_cms_section_kinds_match_the_site():
 # The homepage layout: show, hide and reorder the sections
 # ---------------------------------------------------------------------------
 HOME_MARKERS = {          # what each homepage section's own markup starts with
-    "hero": '<section id="who" class="hero', "fresh": 'class="ed ed--fresh', "film": 'class="ed ed--film',
+    "hero": '<section id="who" class="opening', "order": 'class="soft-card order-card',
+    "run-club": '<section class="runclub"', "fresh": 'class="ed ed--fresh', "film": 'class="ed ed--film',
     "products": 'class="ed ed--products', "specials": 'class="ed ed--specials', "community": 'class="ed ed--community',
-    "instagram": 'class="ed ed--instagram', "more": '<div class="more', "visit": 'class="ed ed--visit',
+    "instagram": 'class="ed ed--instagram', "more": '<div class="more', "visit": 'class="visit-locs',
 }
 
 
@@ -766,47 +787,52 @@ def home_with(repo, layout=None, **more):
     return built(site(repo), *section_slots("pages/home", more.get("sections", []))).render("home")
 
 
-DEFAULT_HOME = ["hero", "fresh", "film", "products", "specials", "community", "instagram", "more", "visit"]
+DEFAULT_HOME = ["hero", "order", "run-club", "community", "more", "visit"]     # the client's order (Dec 2026)
 
 
-def test_the_default_homepage_layout_is_todays_page(repo):
-    """No layout at all, the layout the CMS shows, or a layout with the
-    names in today's order: the same page, section for section, byte for byte."""
+def test_the_default_homepage_layout_is_the_clients_order(repo):
+    """No layout at all, the layout the CMS starts with, or a list of nothing
+    usable: the same page, section for section, byte for byte — the opening,
+    Order ahead, Run Club, Community, her sections, Visit."""
     plain = home_with(repo, None, sections=SECTIONS)
     assert home_order(plain) == DEFAULT_HOME
-    assert list(C.HOME_SECTIONS) == DEFAULT_HOME[1:-1]
-    assert home_with(repo, list(C.HOME_SECTIONS), sections=SECTIONS) == plain
+    assert list(C.HOME_DEFAULT) == DEFAULT_HOME[1:]
+    assert home_with(repo, list(C.HOME_DEFAULT), sections=SECTIONS) == plain
     # an emptied list is dropped by a CMS save, which reads as the default: so does a list of nothing usable
     assert home_with(repo, ["nope", ""], sections=SECTIONS) == plain
-    # the seed (no "layout" in its file) and the live content both start at today's order
+    # the film, specials, Instagram, Made fresh and the bowls tiles are off by default, still selectable
+    for off in ("film", "specials", "instagram", "fresh", "products"):
+        assert off in C.HOME_SECTIONS and off not in C.HOME_DEFAULT and HOME_MARKERS[off] not in plain
+    # the seed and the live content both start in the client's order
     assert home_order(site().render("home")) == [x for x in DEFAULT_HOME if x != "more"]
-    assert json.loads((ROOT / "content" / "pages" / "home.json").read_text())["layout"]["sections"] == list(C.HOME_SECTIONS)
+    assert json.loads((ROOT / "content" / "pages" / "home.json").read_text())["layout"]["sections"] == list(C.HOME_DEFAULT)
 
 
 def test_a_reordered_and_shortened_homepage_layout(repo):
-    layout = ["community", "specials", "fresh", "instagram"]
+    layout = ["community", "specials", "fresh", "instagram", "visit"]
     html = home_with(repo, layout, sections=SECTIONS)
-    # the top photo is always first and Visit always last, whatever the list says
+    # the opening is always first, whatever the list says
     assert home_order(html) == ["hero", "community", "specials", "fresh", "instagram", "visit"]
-    for left_out in ("film", "products", "more"):
+    for left_out in ("film", "products", "more", "order", "run-club"):
         assert HOME_MARKERS[left_out] not in html
-    # "More sections" can sit anywhere, and moves as one block
+    # "More sections" can sit anywhere, and moves as one block; Visit can move too
     html = home_with(repo, ["more", "film", "community"], sections=SECTIONS)
-    assert home_order(html) == ["hero", "more", "film", "community", "visit"]
+    assert home_order(html) == ["hero", "more", "film", "community"]
+    assert home_order(home_with(repo, ["visit", "order"])) == ["hero", "visit", "order"]
     # a section left in the list still hides itself when it has nothing: no specials, no Instagram
     edit(repo, "instagram.json", lambda d: d.update(enabled=False))
     (repo / "content" / "specials" / "phi-velvet.json").unlink()
     html = home_with(repo, ["instagram", "specials", "products", "film"])
-    assert home_order(html) == ["hero", "products", "film", "visit"]
+    assert home_order(html) == ["hero", "products", "film"]
 
 
 def test_the_layout_ignores_what_it_doesnt_know_and_keeps_the_first_of_a_repeat(repo):
     html = home_with(repo, ["film", "bogus", "fresh", "film", "fresh", "products"])
-    assert home_order(html) == ["hero", "film", "fresh", "products", "visit"]
+    assert home_order(html) == ["hero", "film", "fresh", "products"]
     assert html.count('class="ed ed--film') == 1 and html.count('class="ed ed--fresh') == 1
     assert C.home_layout({"layout": {"sections": ["community", "community", 7, None, "film"]}}) == ["community", "film"]
-    assert C.home_layout({"layout": {"sections": "film"}}) == list(C.HOME_SECTIONS)       # not a list: the default
-    assert C.home_layout({}) == list(C.HOME_SECTIONS)
+    assert C.home_layout({"layout": {"sections": "film"}}) == list(C.HOME_DEFAULT)       # not a list: the default
+    assert C.home_layout({}) == list(C.HOME_DEFAULT)
 
 
 def test_layout_problems_are_friendly_warnings_never_errors(repo):
@@ -822,7 +848,7 @@ def test_layout_problems_are_friendly_warnings_never_errors(repo):
     unknown = problems(["film", "carousel"])
     assert [p["level"] for p in unknown] == ["warning"] and "“carousel” isn’t one of the homepage’s sections" in unknown[0]["message"]
     nothing = problems(["carousel"])
-    assert len(nothing) == 2 and "every section in its usual order" in nothing[1]["message"]
+    assert len(nothing) == 2 and "usual sections in their usual order" in nothing[1]["message"]
     wrong = problems("film")                                                         # a hand edit: not a list at all
     assert [p["level"] for p in wrong] == ["error"] and "should be a list" in wrong[0]["message"]
 
@@ -836,14 +862,13 @@ def test_the_layout_in_the_cms_matches_the_site():
     assert layout["label"] == "Page layout" and layout["type"] == "object"
     assert "Drag to change the order of the homepage sections" in layout["description"]
     assert "Remove one to hide it; add it again to bring it back" in layout["description"]
-    assert "first" in layout["description"] and "Visit" in layout["description"]
+    assert "always stay first" in layout["description"]
     sections = layout["fields"][0]
     assert sections["name"] == "sections" and sections["type"] == "select" and sections["list"] is True
     assert not sections.get("description"), "a list's help is repeated under every item"
     assert [(v["name"], v["label"]) for v in sections["options"]["values"]] == list(C.HOME_SECTIONS.items())
-    assert [v["label"] for v in sections["options"]["values"]] == [
-        "Made fresh (photos + line)", "Film", "Bowls and smoothies", "Limited-time specials", "Community",
-        "Instagram", "More sections"]
+    assert [v["label"] for v in sections["options"]["values"]][:5] == [
+        "Order ahead", "Layers Run Club", "Layers in the Community", "More sections", "Visit Layers"]
 
 
 def test_a_cms_save_keeps_the_layout_exactly(repo):
@@ -858,7 +883,7 @@ def test_a_cms_save_keeps_the_layout_exactly(repo):
     assert not problems, problems
     saved = json.loads(text)
     assert saved["layout"] == {"sections": ["community", "film", "fresh"]}
-    assert list(saved)[:3] == ["photos", "hero", "layout"]
+    assert list(saved)[:3] == ["hero", "layout", "order"]
     p.write_text(text)
     assert built(site(repo)).render("home") == before
-    assert home_order(before) == ["hero", "community", "film", "fresh", "visit"]
+    assert home_order(before) == ["hero", "community", "film", "fresh"]

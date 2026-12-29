@@ -1,0 +1,18 @@
+{#- Layers Run Club: the text block shared by the homepage section and the
+    /run-club page (content/pages/run-club.json), after Newport Run Club's
+    "The Wednesday Run": a small label, the heading, one line, label/value
+    rows between hairlines (When / Where / Routes / Cost), a closing line.
+    heading: the heading level ("h1" on /run-club, "h2" on the homepage). -#}
+{% macro block(rc, heading="h2", hid="runclub-title") -%}
+<p class="eyebrow">{{ rc.eyebrow }}</p>
+<{{ heading }} id="{{ hid }}" class="runclub__title">{{ rc.title }}</{{ heading }}>
+<p class="runclub__intro">{{ rc.intro|br }}</p>
+<dl class="details">
+{% for d in rc.details %}
+  <div class="details__row"><dt>{{ d.label }}</dt><dd>{{ d.value|br }}</dd></div>
+{% endfor %}
+</dl>
+{% if rc.closing %}
+<p class="runclub__closing">{{ rc.closing }}</p>
+{% endif %}
+{%- endmacro %}

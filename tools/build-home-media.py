@@ -5,7 +5,7 @@ Builds every photograph and the film for the site.
   python3 tools/build-home-media.py            # photos + film
   python3 tools/build-home-media.py --images   # photos only
   python3 tools/build-home-media.py --film     # film only
-  python3 tools/build-home-media.py --only home/hero,menu/strawesome
+  python3 tools/build-home-media.py --only home/slide-1,menu/strawesome
   python3 tools/build-home-media.py --images --force   # rebuild even if unchanged
 
 Each place a photo appears is a "slot". Two files describe a slot:
@@ -15,8 +15,8 @@ Each place a photo appears is a "slot". Two files describe a slot:
                           share image), with a focus and zoom keyword.
   src-img/slot-specs.json HOW it is cut (technical, not in the CMS):
 
-  "home/hero": {
-    "content": "pages/home:photos.hero",         # the content field it reads
+  "story/journey": {
+    "content": "pages/story:photos.journey",     # the content field it reads
     "aspect": "16:10",                           # w:h, or a number
     "widths": "full",                            # a size set below
     "max_width": 1920,                           # optional cap
@@ -44,7 +44,9 @@ Entries with a photo each (content.ENTRY_SLOTS) get their slots here too:
                     retouch, a Behold download is shown as posted (crop and
                     sharpen only), any other photo gets the gentle retouch;
   specials/<slug>   each published special that is on today;
-  events/<slug>     each published upcoming event with a photo.
+  events/<slug>     each published upcoming event with a photo;
+  locations/<slug>  each published location with a photo ("Visit Layers").
+And the homepage's moving photos (slide_slots): home/slide-<n>, cut 4:5.
 And the photos people add under "More sections" (section_slots):
   blocks/<page>_<n> a section photo on one of the site's pages ("_<k>" for
                     each photo of a row);
@@ -112,7 +114,7 @@ WIDTHS = {
 }
 # Folders (slot groups) the stale-file sweep looks after.
 GROUPS = {"home", "menu", "story", "catering", "visit", "what", "gift", "loyalty", "site",
-          "instagram", "specials", "events", "blocks", "custom"}
+          "instagram", "specials", "events", "locations", "blocks", "custom"}
 JPEG_Q, WEBP_Q = 82, 80
 # Bump when the crop/resize/encode code in this file changes its output, so
 # every slot is rebuilt once. (Code changes in photo_edit.py are picked up by
@@ -233,6 +235,26 @@ def entry_slots(content, specs, today=None, root=ROOT):
         if image and e["published"] and day and day >= today:
             slot = f"events/{e['slug']}"
             slots[slot] = _entry_job(specs, slot, "events", image, GENTLE_EDIT)
+    for loc in content.get("locations", []):
+        image = content_mod.image_rel(loc["image"])
+        if image and loc["published"]:
+            slot = f"locations/{loc['slug']}"
+            slots[slot] = _entry_job(specs, slot, "locations", image, GENTLE_EDIT)
+    return slots
+
+
+def slide_slots(content, specs):
+    """The moving photos at the top of the homepage (content.home_slides:
+    home/slide-<n>), cut tall; a slot-specs.json entry under the same name
+    adds hand tuning."""
+    slots = {}
+    aspect, widths = content_mod.HOME_SLIDE
+    for s in content_mod.home_slides(content["pages"]["home"]):
+        photo = s["photo"]
+        image = content_mod.image_rel(photo.get("image"))
+        spec = {"aspect": aspect, "widths": widths, **(specs.get(s["slot"]) or {})}
+        focal, zoom, edit = framing(spec, image, photo.get("focus", "auto"), photo.get("zoom", "auto"))
+        slots[s["slot"]] = _job(spec, image, focal, zoom, edit)
     return slots
 
 
@@ -274,6 +296,7 @@ def all_slots(root=ROOT, today=None):
     slots.update(menu_slots(content, specs, root / "data" / "menu-fallback.json"))
     slots.update(entry_slots(content, specs, today, root))
     slots.update(section_slots(content, specs))
+    slots.update(slide_slots(content, specs))
     return slots
 
 

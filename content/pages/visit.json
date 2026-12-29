@@ -9,6 +9,7 @@
       "zoom": "auto"
     }
   },
+  "hours_label": "See current hours",
   "directions_label": "Get directions",
   "order_label": "Order ahead on Square",
   "pickup_note": "Order ahead on Square and pick up at the front counter.",

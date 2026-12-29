@@ -54,6 +54,11 @@ PAGES = {
     "day": "A Day at Layers",
     "catering": "Catering",
     "visit": "Visit",
+    "community": "Layers in the Community",
+    "run-club": "Layers Run Club",
+    # a first draft written for the site (Dec 2026): the CMS screen says so
+    # until the owner has had it reviewed
+    "privacy": "Privacy policy (draft, have it reviewed)",
     "gift-cards": "Gift Cards",
     "loyalty": "Loyalty",
     "404": "Page not found",
@@ -62,7 +67,6 @@ PAGES = {
 # The "where" labels in validation messages (and the CMS's collection names).
 WHERE = {
     "site": "Business details",
-    "hours": "Opening hours",
     "announcement": "Announcement bar",
     "instagram": "Instagram",
     "links": "Link in bio",
@@ -109,6 +113,7 @@ ENTRY_SLOTS = {
     "instagram": ("instagram", "1", "tile"),     # the homepage Instagram grid
     "specials": ("specials", "4:5", "tall"),     # the "Limited time" band and menu card
     "events": ("events", "1", "thumb"),          # the "Coming up" list
+    "locations": ("locations", "4:5", "half"),   # "Visit Layers": one photo card per location
 }
 
 
@@ -615,7 +620,7 @@ def text_section_has_words(section):
 # The content files whose page has "More sections" (each page's own copy and
 # photos come first; the sections are drawn after them).
 SECTION_FILES = ("pages/home", "pages/story", "pages/how", "pages/what", "pages/day", "pages/catering",
-                 "pages/visit", "faq", "menu")
+                 "pages/visit", "pages/community", "pages/run-club", "faq", "menu")
 
 # How the photos in sections are cut: (crop aspect w:h, the output width set
 # in tools/build-home-media.py, a full-width spot — 1200 px needed, not 800).
@@ -677,7 +682,7 @@ def section_photos(prefix, sections):
 # functions, /assets) and a few that would only confuse. .pages.yml's address
 # pattern lists the same words (address_pattern(); a test checks that too).
 SITE_PATHS = ("menu", "story", "how-we-make-it", "what-you-get", "day-in-the-life", "catering", "faq", "visit",
-              "gift-cards", "loyalty", "links", "photo-prep", "brand", "edit", "order", "404")
+              "community", "run-club", "privacy", "gift-cards", "loyalty", "links", "photo-prep", "brand", "edit", "order", "404")
 RESERVED_ADDRESSES = SITE_PATHS + ("index", "home", "api", "assets", "cdn-cgi", "admin", "layers", "sitemap",
                                    "robots", "favicon")
 ADDRESS = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
@@ -793,20 +798,40 @@ def custom_page_links(pages):
 
 # ---------------------------------------------------------------------------
 # The homepage's layout (content/pages/home.json -> layout.sections): the
-# sections the manager can show, hide and reorder, in today's order. The big
-# top photo is always first and Visit always last (templates/pages/home.html);
-# "specials", "instagram" and "more" still hide themselves when they have
-# nothing to show. {name: the CMS's option label}
+# sections the manager can show, hide and reorder. The moving photos at the
+# top are always first (templates/pages/home.html). HOME_DEFAULT is the
+# client's order (Dec 2026 brief): Order ahead, Run Club, Community, Visit
+# ("more" — her own sections — sits before Visit and shows nothing while
+# there are none). The others stay available but are off by default; each
+# still hides itself when it has nothing to show. {name: the CMS's option label}
 # ---------------------------------------------------------------------------
 HOME_SECTIONS = {
-    "fresh": "Made fresh (photos + line)",
-    "film": "Film",
-    "products": "Bowls and smoothies",
-    "specials": "Limited-time specials",
-    "community": "Community",
-    "instagram": "Instagram",
+    "order": "Order ahead",
+    "run-club": "Layers Run Club",
+    "community": "Layers in the Community",
     "more": "More sections",
+    "visit": "Visit Layers",
+    "fresh": "Made fresh (photos + line)",
+    "products": "Bowls and smoothies",
+    "film": "Film",
+    "specials": "Limited-time specials",
+    "instagram": "Instagram",
 }
+HOME_DEFAULT = ("order", "run-club", "community", "more", "visit")
+HOME_SLIDES_MAX = 12        # moving photos at the top of the homepage
+HOME_SLIDE = ("4:5", "tall")    # their crop and output width set (tools/build-home-media.py)
+
+
+def home_slides(page):
+    """The moving photos at the top of the homepage that have a picture:
+    [{slot ("home/slide-1" …, counted over the whole list so a slot keeps its
+    name when an empty one is left in), photo}]. The build, the validator
+    and the page all name them through this."""
+    hero = page.get("hero") if isinstance(page, dict) else None
+    slides = hero.get("slides") if isinstance(hero, dict) else None
+    return [{"slot": f"home/slide-{i + 1}", "photo": p}
+            for i, p in enumerate(slides if isinstance(slides, list) else [])
+            if isinstance(p, dict) and str(p.get("image") or "").strip()]
 
 
 class SectionOrder(List):
@@ -814,8 +839,8 @@ class SectionOrder(List):
     here is never a reason to hold up an update — the site just ignores it
     (home_layout) — so duplicates and unknown names are warnings."""
 
-    def __init__(self, label, names, help=""):
-        super().__init__(label, Choice("Section", tuple(names)), help=help, default=names)
+    def __init__(self, label, names, default, help=""):
+        super().__init__(label, Choice("Section", tuple(names)), help=help, default=default)
         self.names = tuple(names)
 
     def check(self, value, v, path):
@@ -834,60 +859,59 @@ class SectionOrder(List):
                 usable += 1
             seen.add(name)
         if value and not usable:
-            v.warning(path, "None of these are homepage sections, so the website shows every section in its "
-                            "usual order.")
+            v.warning(path, "None of these are homepage sections, so the website shows the usual sections in "
+                            "their usual order.")
 
 
 def home_layout(page):
     """The homepage sections to draw, in order: the page's layout without
     duplicates (the first one wins) and without names the site doesn't know.
     Nothing usable left (a CMS save drops an emptied list, which reads as the
-    default) -> every section in its usual order."""
+    default) -> the usual sections in their usual order (HOME_DEFAULT)."""
     layout = page.get("layout") if isinstance(page, dict) else None
     names = layout.get("sections") if isinstance(layout, dict) else None
     out = []
     for name in names if isinstance(names, list) else []:
         if isinstance(name, str) and name in HOME_SECTIONS and name not in out:
             out.append(name)
-    return out or list(HOME_SECTIONS)
+    return out or list(HOME_DEFAULT)
 
 
 # ---------------------------------------------------------------------------
 # One schema per page. "photos" keys map 1:1 to the photo slots in
-# src-img/slot-specs.json (home/hero -> photos.hero, home/hero-m ->
-# photos.hero_mobile, home/fresh-1 -> photos.fresh_1 …).
+# src-img/slot-specs.json (home/fresh-1 -> photos.fresh_1, visit/hero ->
+# photos.hero …); the homepage's moving photos are a list (home_slides).
 # ---------------------------------------------------------------------------
 PAGE_SCHEMAS = {
     "home": {
         "seo": _seo(),
         "photos": Obj("Photos", {
-            "hero": Photo("Top photo", full_width=True),
-            "hero_mobile": Photo("Top photo on phones", alt=False),
             "fresh_1": Photo("Made fresh — photo 1"),
             "fresh_2": Photo("Made fresh — photo 2"),
             "fresh_3": Photo("Made fresh — photo 3"),
             "bowls": Photo("Bowls photo"),
             "smoothies": Photo("Smoothies photo"),
-            "visit": Photo("Visit photo", full_width=True),
         }),
+        # the opening: the wordmark, one line and a slow row of photo cards
+        # (slots home/slide-<n>, HOME_SLIDE; the first is also the photo a
+        # shared link shows when Business details has none)
         "hero": Obj("Top of the page", {
-            "heading": _heading("Big word"),
-            "line": _heading("Line under it"),
-            "order_label": _cta("Order button text"),
+            "heading": _heading("Headline"),
+            "line": Text("Line under it", warn_max=90, warn_why="It sits under the headline: keep it short."),
+            "slides": List("Moving photos", Photo("Photo"), min=1, max=HOME_SLIDES_MAX,
+                           item_label=lambda i, x: f"Moving photo {i + 1}"),
         }),
         "layout": Obj("Page layout", {
-            "sections": SectionOrder("Sections, top to bottom", list(HOME_SECTIONS)),
+            "sections": SectionOrder("Sections, top to bottom", list(HOME_SECTIONS), list(HOME_DEFAULT)),
         }),
-        "fresh": Obj("Made fresh", {"statement": _heading("Statement")}),
-        "film": Obj("Film", {
-            "label": Text("Name of the film", required=True, max=80),
-            "description": Text("What the film shows", required=True, max=600,
-                                help="Read aloud by screen readers in place of the film."),
-        }),
-        "products": Obj("Bowls and smoothies", {
-            "bowls_label": _heading("Bowls tile text"),
-            "smoothies_label": _heading("Smoothies tile text"),
-            "menu_label": _cta("Menu link text"),
+        "order": Obj("Order ahead", {
+            "heading": _heading(),
+            "categories": List("Categories", Obj("Category", {
+                "name": _heading("Name"),
+                "coming_soon": Bool("Coming soon"),
+                "link": Url("Link", allow=("https",),
+                            help="Its page in the Square store. Not used while it says Coming soon."),
+            }), min=1, max=12, item_label=summary_label("Category", "name")),
         }),
         "community": Obj("Community", {
             "heading": _heading(),
@@ -904,10 +928,22 @@ PAGE_SCHEMAS = {
         }),
         "visit": Obj("Visit", {
             "heading": _heading(),
+            "hours_label": _cta("Hours link text"),
+            "details_label": _cta("Store details button text"),
             "directions_label": _cta("Directions button text"),
-            "order_label": _cta("Order button text"),
+        }),
+        "fresh": Obj("Made fresh", {"statement": _heading("Statement")}),
+        "products": Obj("Bowls and smoothies", {
+            "bowls_label": _heading("Bowls tile text"),
+            "smoothies_label": _heading("Smoothies tile text"),
+            "menu_label": _cta("Menu link text"),
         }),
         "sections": SECTIONS,
+        "film": Obj("Film", {
+            "label": Text("Name of the film", required=True, max=80),
+            "description": Text("What the film shows", required=True, max=600,
+                                help="Read aloud by screen readers in place of the film."),
+        }),
     },
     "story": {
         "seo": _seo(),
@@ -989,6 +1025,7 @@ PAGE_SCHEMAS = {
         "eyebrow": _heading("Small label above the title"),
         "title": _heading("Title"),
         "photos": Obj("Photos", {"hero": Photo("Main photo")}),
+        "hours_label": _cta("Hours link text"),
         "directions_label": _cta("Directions button text"),
         "order_label": _cta("Order button text"),
         "pickup_note": Text("Pickup note"),
@@ -999,6 +1036,41 @@ PAGE_SCHEMAS = {
                 min=1, item_label=summary_label("Topic", "heading")),
         }),
         "sections": SECTIONS,
+    },
+    # /community: one album per partner (content/albums, "Shown on" = community)
+    "community": {
+        "seo": _seo(),
+        "eyebrow": _heading("Small label above the title"),
+        "title": _heading("Title"),
+        "intro": Text("Line under the title", multiline=True, warn_max=200,
+                      warn_why="It sits under the title in large type: a sentence or two reads best."),
+        "photos": Obj("Photos", {}),
+        "sections": SECTIONS,
+    },
+    # Layers Run Club: the homepage section and /run-club (its albums:
+    # content/albums, "Shown on" = run-club; the first is the latest run)
+    "run-club": {
+        "seo": _seo(),
+        "eyebrow": _heading("Small label above the title"),
+        "title": _heading("Title"),
+        "intro": Text("Line under the title", required=True, multiline=True),
+        "details": List("Details", Obj("Detail", {
+            "label": Text("Label", required=True, warn_max=20, warn_why="It's a small label: one or two words."),
+            "value": Text("Text", required=True, multiline=True),
+        }), min=1, max=8, item_label=summary_label("Detail", "label")),
+        "closing": Text("Closing line"),
+        "home_photos": Int("Photos on the homepage", default=4, min=0, max=8,
+                           help="From the latest run's album."),
+        "button_label": _cta("Photos button text"),
+        "photos": Obj("Photos", {}),
+        "sections": SECTIONS,
+    },
+    "privacy": {
+        "seo": _seo(desc_required=False),
+        "title": _heading("Title"),
+        "updated": Text("Last updated", help="For example December 29, 2026."),
+        "body": Text("Text", required=True, markdown=True),
+        "photos": Obj("Photos", {}),
     },
     "gift-cards": {
         "published": Bool("Published", default=False),
@@ -1034,8 +1106,6 @@ PAGE_SCHEMAS = {
     },
 }
 
-_DAY = lambda name: Obj(name, {"closed": Bool("Closed all day"), "open": Time("Opens"), "close": Time("Closes")})
-
 SCHEMAS = {
     "site": {
         "business": Obj("Address and contact", {
@@ -1047,12 +1117,18 @@ SCHEMAS = {
             "cross_streets": Text("Cross streets"),
             "phone": Text("Phone"),
             "public_email": Text("Public email",
-                                 help="Shown in the footer. Never the catering inbox."),
+                                 help="Shown in the footer under Contact. Never the catering inbox."),
+            "hours_url": Url("Current hours link", required=True, allow=("https",),
+                             help="Where “See current hours” goes: Layers on Google Maps."),
         }),
         "ordering": Obj("Ordering links", {
             "square_url": Url("Square store link", required=True, allow=("https",)),
             "doordash_url": Url("DoorDash link", allow=("https",)),
             "ubereats_url": Url("Uber Eats link", allow=("https",)),
+            "shop_url": Url("Shop link", allow=("https",),
+                            help="Empty = the menu says “Shop (coming soon)”."),
+            "gift_cards_url": Url("Gift cards link", allow=("https",)),
+            "loyalty_url": Url("Loyalty link", allow=("https",)),
         }),
         "social": Obj("Social media", {
             "instagram_handle": Text("Instagram handle"),
@@ -1070,19 +1146,6 @@ SCHEMAS = {
         "footer_tagline": Text("Footer tagline", required=True),
         "signoff_tagline": Text("Sign-off tagline", required=True),
         "analytics": Obj("Analytics", {"cloudflare_web_analytics_token": Text("Cloudflare Web Analytics token")}),
-    },
-    "hours": {
-        "weekly": Obj("Weekly hours", {d: _DAY(d.capitalize()) for d in
-                                        ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")},
-                      in_path=False),
-        "special": List("Special hours", Obj("Special day", {
-            "date": Date("Date", required=True),
-            "label": Text("Name", help="For example Thanksgiving."),
-            "closed": Bool("Closed all day"),
-            "open": Time("Opens"),
-            "close": Time("Closes"),
-        }), item_label=summary_label("Special hours", "date", "label")),
-        "note": Text("Note under the hours"),
     },
     "announcement": {
         "enabled": Bool("Show the bar"),
@@ -1153,6 +1216,14 @@ SCHEMAS = {
     },
 }
 
+# Where an album is shown ("Shown on"), with the CMS's option labels. The
+# first is the default: albums made before Dec 2026 stay on A Day at Layers.
+ALBUM_PAGES = {
+    "day": "A Day at Layers",
+    "community": "Layers in the Community (one album per partner)",
+    "run-club": "Layers Run Club (the first is the latest run)",
+}
+
 # A special's "Order button" choices and the labels the CMS shows for them
 # (.pages.yml options), used in validation messages. The first is the default.
 ORDER_BUTTON_LABELS = {
@@ -1207,6 +1278,8 @@ COLLECTIONS = {
     }),
     "albums": ("Album", {
         "title": Text("Title", required=True, warn_max=40, web_name=True),
+        # which page shows it (ALBUM_PAGES); the title names the partner on /community
+        "page": Choice("Shown on", tuple(ALBUM_PAGES), help="; ".join(ALBUM_PAGES.values())),
         "order": Int("Position", default=99, min=0, max=999),
         "published": Bool("Published", default=True),
         "cover": Image("Cover photo"),
@@ -1215,6 +1288,21 @@ COLLECTIONS = {
             "image": Image("Photo", required=True),
             "alt": Alt(),
         }), item_label=lambda i, x: f"Photo {i + 1}"),
+    }),
+    # "Visit Layers" on the homepage: one photo card per shop, in Position order.
+    "locations": ("Location", {
+        "name": Text("Name", required=True, warn_max=40, web_name=True),
+        "street": Text("Street address", required=True),
+        "city": Text("City", required=True),
+        "region": Text("State", required=True),
+        "postal_code": Text("ZIP code", required=True),
+        "image": Image("Photo"),
+        "image_alt": Text(ALT_LABEL, max=250),
+        "hours_url": Url("Current hours link", allow=("https",),
+                         help="Empty = the link in Business details."),
+        "details_url": Url("Store details link", help="Empty = the Visit page (/visit)."),
+        "order": Int("Position", default=99, min=0, max=999),
+        "published": Bool("Published", default=True),
     }),
     # A whole page of her own, at /<address> (the file is named after the
     # address when the page is made; the CMS can't rename it afterwards).
@@ -1245,7 +1333,8 @@ COLLECTIONS = {
 
 # The field a collection entry's file name — its web address — is made from
 # (.pages.yml filename templates), named in messages about the file name.
-WEB_NAME_FIELDS = {"specials": "name", "events": "title", "albums": "title", "custom-pages": "address"}
+WEB_NAME_FIELDS = {"specials": "name", "events": "title", "albums": "title", "locations": "name",
+                   "custom-pages": "address"}
 
 
 # ---------------------------------------------------------------------------

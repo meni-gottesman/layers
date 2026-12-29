@@ -14,7 +14,7 @@
   <div class="order__bar">
     <div>
       <h1 id="order-title" class="order__title">Order</h1>
-      <p class="order__meta">Pickup at {{ site.business.street }} · {{ hours_line }}</p>
+      <p class="order__meta">Pickup at {{ site.business.street }}{% if hours_url %} · <a href="{{ hours_url }}" target="_blank" rel="noopener">See current hours<span class="sr-only"> (opens Google Maps in a new tab)</span></a>{% endif %}</p>
     </div>
     <a class="order__out" data-order-out href="{{ store }}" target="_blank" rel="noopener">Open in a new tab<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
   </div>

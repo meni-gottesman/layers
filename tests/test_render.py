@@ -15,11 +15,17 @@ def site(root=None, **kw):
     return render.Site(root=root or seed_root(), today=TODAY, **kw)
 
 
+def home_layout(repo, *names):
+    """Show these homepage sections, in this order (Page layout): the
+    Instagram grid, the specials band and the bowls tiles are off by default."""
+    edit(repo, "pages/home.json", lambda d: d.update(layout={"sections": list(names)}))
+
+
 def test_every_published_page_renders():
     out = site().render_all()
     published = [k for k, v in out.items() if v is not None]
     assert set(published) == {"home", "menu", "story", "how", "what", "day", "catering", "faq", "visit", "404",
-                              "links", "photo-prep", "brand", "edit"}
+                              "community", "run-club", "privacy", "links", "photo-prep", "brand", "edit"}
     for k in published:
         assert out[k].startswith("<!DOCTYPE html>") and out[k].rstrip().endswith("</html>"), k
 
@@ -57,11 +63,25 @@ def test_business_details_flow_into_the_chrome(repo):
     assert ld["telephone"] == "(510) 555-0123" and "https://www.tiktok.com/@layers" in ld["sameAs"]
 
 
-def test_hours_change_everywhere(repo):
-    edit(repo, "hours.json", lambda d: d["weekly"]["sunday"].update(closed=True, open="", close=""))
-    s = render.Site(root=repo, today=TODAY)
-    for key in ("home", "visit", "faq"):
-        assert "Sun Closed" in s.render(key) or "Sunday</th><td>Closed" in s.render(key), key
+def test_no_opening_hours_only_the_google_maps_link(repo):
+    """The site lists no opening hours (Dec 2026): no hours table, no "open
+    now" label or its data, no openingHours for search engines — every page
+    that mentions hours links to Google Maps instead."""
+    edit(repo, "site.json", lambda d: d["business"].update(hours_url="https://maps.app.goo.gl/layers"))
+    # an answer written when the site listed hours: "{hours}" becomes the link
+    edit(repo, "faq.json", lambda d: d["items"][-1].update(answer="2436 Channing Way. {hours}."))
+    out = render.Site(root=repo, today=TODAY).render_all()
+    for key, html in out.items():
+        if html is None:
+            continue
+        assert "layers-hours" not in html and "data-open-now" not in html and "data-hours" not in html, key
+        assert "openingHours" not in html and "OpeningHoursSpecification" not in html, key
+    for key in ("visit", "faq", "links"):
+        assert 'href="https://maps.app.goo.gl/layers" target="_blank" rel="noopener">' in out[key], key
+    home = out["home"]
+    assert 'href="https://maps.app.goo.gl/layers" target="_blank" rel="noopener">See current hours' in home
+    ld = json.loads(home.split('<script type="application/ld+json">')[1].split("</script>")[0])
+    assert ld["hasMap"] == "https://maps.app.goo.gl/layers" and "openingHoursSpecification" not in ld
 
 
 def test_square_links_in_text_say_so():
@@ -97,7 +117,7 @@ def test_hostile_text_cannot_change_how_the_page_parses(repo):
     # data/albums.json is what tools/build-albums.py writes from the album's alt texts
     p = repo / "data" / "albums.json"
     albums = json.loads(p.read_text())
-    albums[1]["photos"][0]["alt"] = evil
+    [a for a in albums if a.get("page", "day") == "day"][1]["photos"][0]["alt"] = evil      # A Day at Layers' 2nd
     p.write_text(json.dumps(albums))
     edit(repo, "site.json", lambda d: d["business"].update(name="Layers <!--<script>"))
     s = render.Site(root=repo, today=TODAY)
@@ -131,10 +151,12 @@ def _section(html, cls):
     return html[html.rindex("<section", 0, start):html.index("</section>", start)]
 
 
-def test_instagram_grid_before_the_visit_band():
-    home = site().render("home")
+def test_instagram_grid_before_the_visit_band(repo):
+    assert "ed--instagram" not in site().render("home")                 # off by default (Dec 2026)
+    home_layout(repo, "community", "instagram", "visit")
+    home = render.Site(root=repo, today=TODAY).render("home")
     ig = _section(home, "ed--instagram")
-    assert home.index("ed--instagram") < home.index("ed--visit") and home.index("ed--community") < home.index("ed--instagram")
+    assert home.index("ed--instagram") < home.index("visit-locs") and home.index("ed--community") < home.index("ed--instagram")
     assert '<ul class="ig__grid" role="list"' in ig and ig.count('class="ig__item"') == 4
     assert 'href="https://www.instagram.com/p/DeFwOJmj8zc/" target="_blank" rel="noopener"' in ig
     assert "Follow along" in ig and 'href="https://www.instagram.com/layerssuperfoodbar/"' in ig
@@ -145,6 +167,7 @@ def test_instagram_grid_before_the_visit_band():
 
 def test_instagram_without_posts_shows_only_the_follow_link(repo):
     (repo / "data" / "instagram.json").unlink()
+    home_layout(repo, "instagram")
     edit(repo, "instagram.json", lambda d: d.update(curated=[]))
     ig = _section(render.Site(root=repo, today=TODAY).render("home"), "ed--instagram")
     assert "Follow @layerssuperfoodbar" in ig and "ig__grid" not in ig
@@ -152,6 +175,7 @@ def test_instagram_without_posts_shows_only_the_follow_link(repo):
 
 def test_instagram_switched_off_or_without_handle_and_posts(repo):
     (repo / "data" / "instagram.json").unlink()
+    home_layout(repo, "instagram")
     edit(repo, "instagram.json", lambda d: d.update(enabled=False))
     assert "ed--instagram" not in render.Site(root=repo, today=TODAY).render("home")
     edit(repo, "instagram.json", lambda d: d.update(enabled=True, curated=[]))
@@ -159,8 +183,10 @@ def test_instagram_switched_off_or_without_handle_and_posts(repo):
     assert "ed--instagram" not in render.Site(root=repo, today=TODAY).render("home")
 
 
-def test_specials_band_and_menu_card():
-    s = site()
+def test_specials_band_and_menu_card(repo):
+    assert "ed--specials" not in site().render("home")                  # off by default (Dec 2026)
+    home_layout(repo, "products", "specials", "community")
+    s = render.Site(root=repo, today=TODAY)
     home, menu = s.render("home"), s.render("menu")
     band = _section(home, "ed--specials")
     assert home.index("ed--products") < home.index("ed--specials") < home.index("ed--community")
@@ -171,6 +197,7 @@ def test_specials_band_and_menu_card():
 
 
 def test_specials_follow_their_switches_and_dates(repo):
+    home_layout(repo, "specials")
     edit(repo, "specials/phi-velvet.json", lambda d: d.update(show_on_home=False))
     s = render.Site(root=repo, today=TODAY)
     assert "ed--specials" not in s.render("home") and "Phi Velvet" in s.render("menu")
@@ -189,7 +216,7 @@ def test_events_coming_up(repo):
     (ev / "draft.json").write_text(json.dumps({"title": "Secret", "date": "2026-11-20", "published": False}))
     s = render.Site(root=repo, today=TODAY)
     home = s.render("home")
-    assert "Coming up" in home and home.index("Coming up") < home.index("See every album")
+    assert "Coming up" in home and home.index("Coming up") < home.index("See every community album")
     assert home.index("Run club") < home.index("Pop-up")
     assert '<time datetime="2026-11-07T08:30">Sat, Nov 7 · 8:30am–10am</time>' in home
     assert "Old news" not in home and "Secret" not in home
@@ -219,34 +246,6 @@ def test_no_announcement_no_markup():
     assert 'id="ann"' not in home and "has-ann" not in home
 
 
-def test_special_hours_everywhere(repo):
-    edit(repo, "hours.json", lambda d: d.update(special=[
-        {"date": "2026-11-26", "label": "Thanksgiving", "closed": True},
-        {"date": "2026-12-24", "label": "Christmas Eve", "closed": False, "open": "10:00", "close": "14:00"},
-        {"date": "2027-06-01", "label": "Too far ahead", "closed": True},
-        {"date": "2026-10-01", "label": "Past", "closed": True}]))
-    s = render.Site(root=repo, today=TODAY)
-    home, visit = s.render("home"), s.render("visit")
-    meta = json.loads(re.search(r"<meta name=\"layers-hours\" content='([^']*)'>", home).group(1))
-    assert meta["special"] == {"2026-11-26": None, "2026-12-24": [600, 840]}
-    assert meta["1"] == [540, 1080]                                   # the weekly hours are still there
-    ld = json.loads(home.split('<script type="application/ld+json">')[1].split("</script>")[0])
-    assert ld["specialOpeningHoursSpecification"] == [
-        {"@type": "OpeningHoursSpecification", "validFrom": "2026-11-26", "validThrough": "2026-11-26",
-         "opens": "00:00", "closes": "00:00"},
-        {"@type": "OpeningHoursSpecification", "validFrom": "2026-12-24", "validThrough": "2026-12-24",
-         "opens": "10:00", "closes": "14:00"}]
-    assert "Special hours" in visit and "Thu, Nov 26" in visit and "Thanksgiving" in visit
-    assert "10am–2pm" in visit and "Too far ahead" not in visit and "Past" not in visit
-
-
-def test_without_special_hours_the_payload_is_unchanged():
-    home = site().render("home")
-    assert "<meta name=\"layers-hours\" content='{\"1\":[540,1080],\"2\":[540,1080],\"3\":[540,1080]," in home
-    assert "special" not in re.search(r"<meta name=\"layers-hours\" content='([^']*)'>", home).group(1)
-    assert "specialOpeningHoursSpecification" not in home
-
-
 def test_links_page():
     s = site()
     out = s.render_all()
@@ -254,7 +253,7 @@ def test_links_page():
     assert '<meta name="robots" content="noindex">' in links and 'rel="canonical"' not in links
     assert 'class="btn btn--sage btn--block" href="https://layerssuperfoodbar.square.site" target="_blank"' in links
     assert 'href="/menu">See the menu</a>' in links
-    assert 'id="m-drawer"' not in links and "footer__grid" not in links      # light chrome
+    assert 'id="m-drawer"' not in links and "foot__card" not in links        # light chrome
     assert "Phi Velvet" in links                                                # active specials
     for key, html in out.items():
         if html and key != "links":
@@ -348,6 +347,7 @@ def test_an_event_without_a_photo_keeps_the_column(repo):
                                           (4, 4, "(max-width: 720px) 50vw, 25vw")])
 def test_instagram_tiles_never_blow_up(repo, n, cols, sizes):
     (repo / "data" / "instagram.json").unlink()
+    home_layout(repo, "instagram")
     edit(repo, "instagram.json", lambda d: d.update(count=n))
     s = render.Site(root=repo, today=TODAY)
     s.manifest = {**s.manifest, **{f"instagram/{i}": {"widths": [480, 720, 960], "aspect": 1.0} for i in range(1, 5)}}

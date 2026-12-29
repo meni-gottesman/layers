@@ -9,17 +9,22 @@ Content (what the manager edits) comes from content/ via tools/content.py.
 Technical page settings — output path, header mode, nav item, body class,
 preloads, JSON-LD — live in PAGE_CONFIG below, never in editable content.
 
-Templates get one context with ALL the loaded content (site, hours, menu, faq,
-pages, specials, events, albums, announcement, instagram, links), the
-date-filtered feature views (announcement_active, specials_active,
-events_upcoming, special_hours_upcoming, instagram_posts — "today" is the
-shop's date, or --today) plus a few helpers:
+Templates get one context with ALL the loaded content (site, menu, faq,
+pages, specials, events, albums, locations, announcement, instagram, links),
+the date-filtered feature views (announcement_active, specials_active,
+events_upcoming, instagram_posts — "today" is the shop's date, or --today)
+plus a few helpers:
 
   pic(slot, sizes=…, eager=False, mobile=None, …)  responsive <picture>; the alt
         text comes from the content field the slot is bound to in
         src-img/slot-specs.json (e.g. home/fresh-1 -> pages/home photos.fresh_1)
   md(text) / md_inline(text)    the safe text format (tools/textfmt.py)
-  menu_html(), albums_html(), hours_table()   the menu, albums and hours blocks
+  menu_html()                   the menu block
+  albums_html(page), album_grids_html(page), album_photos(page, n)   the photo
+        albums: cover tiles (A Day at Layers), a grid per album (Community,
+        Run Club) and the latest run's first photos (the homepage)
+  locations, hours_url          "Visit Layers" (content/locations) and the
+        "See current hours" link (Google Maps; the site lists no hours)
   link_target(url), link_hint(url)   new-tab attributes + screen-reader hint
         for links to other sites (none for pages on this site)
   event_when(event), special_rows   dates and times as the site writes them
@@ -76,35 +81,34 @@ SITE_URL = "https://layerssuperfoodbar.com"
 PRODUCTION_HOSTS = (urllib.parse.urlsplit(SITE_URL).hostname, "www." + urllib.parse.urlsplit(SITE_URL).hostname)
 GEO = {"@type": "GeoCoordinates", "latitude": 37.86674, "longitude": -122.25940}
 
-# Desktop header: five links after the wordmark, then the Order button.
-HEADER_LINKS = [
-    ("menu", "/menu", "Menu"),
-    ("story", "/story", "Our Story"),
-    ("how", "/how-we-make-it", "How We Make It"),
-    ("catering", "/catering", "Catering"),
-    ("visit", "/visit", "Visit"),
-]
+# The header (Dec 2026 redesign, after Common Supply): the menu button on the
+# left, the wordmark, and two pills on the right — "Order ahead" (the Square
+# store) and "Shop" (site.json → Shop link; a disabled "Shop (coming soon)"
+# pill while it's empty). No text links in the header itself: every page is
+# in the menu the menu button opens (DRAWER_LINKS, then her pages set to
+# "Main menu and footer", then Gift cards / Loyalty when their Square links
+# are set). HEADER_LINKS stays for the width rules of her pages
+# (content.custom_page_links) and is empty.
+HEADER_LINKS = []
 
-# Mobile drawer, in this order.
+# The menu, in this order.
 DRAWER_LINKS = [
+    ("home", "/", "Home"),
     ("menu", "/menu", "Menu"),
-    ("story", "/story", "Our Story"),
-    ("how", "/how-we-make-it", "How We Make It"),
-    ("what", "/what-you-get", "What We Make"),
-    ("day", "/day-in-the-life", "Day in the Life"),
+    ("story", "/story", "Our story"),
+    ("how", "/how-we-make-it", "How we make it"),
+    ("what", "/what-you-get", "What we make"),
+    ("run-club", "/run-club", "Layers Run Club"),
+    ("community", "/community", "Layers in the Community"),
+    ("day", "/day-in-the-life", "Day in the life"),
     ("catering", "/catering", "Catering"),
     ("faq", "/faq", "FAQ"),
     ("visit", "/visit", "Visit"),
 ]
 
-FOOTER_LINKS = [
-    ("story", "/story", "Our Story"), ("menu", "/menu", "Menu"),
-    ("how", "/how-we-make-it", "How We Make It"),
-    ("what", "/what-you-get", "What We Make"),
-    ("day", "/day-in-the-life", "Day in the Life"),
-    ("catering", "/catering", "Catering"),
-    ("faq", "/faq", "FAQ"), ("visit", "/visit", "Visit"),
-]
+# The footer card: Contact and Follow us come from Business details; these
+# links follow them (then her pages set to show in the footer).
+FOOTER_LINKS = [("privacy", "/privacy", "Privacy policy")]
 
 HERO_MEDIA_WIDE = "(min-width: 721px) and (orientation: landscape), (min-width: 1101px)"
 HERO_MEDIA_NARROW = "(max-width: 720px), (orientation: portrait) and (max-width: 1100px)"
@@ -117,9 +121,8 @@ HERO_MEDIA_NARROW = "(max-width: 720px), (orientation: portrait) and (max-width:
 #   signoff  False omits the brand sign-off band above the footer (Home)
 #   preload  [(slot, target width, sizes, media)] hero images to preload
 PAGE_CONFIG = {
-    "home": {"content": "pages/home", "out": "index", "template": "home", "nav": "", "header": "hero",
-             "body": "page-home", "signoff": False, "jsonld": True,
-             "preload": [("home/hero", 1920, "100vw", HERO_MEDIA_WIDE), ("home/hero-m", 960, "100vw", HERO_MEDIA_NARROW)]},
+    "home": {"content": "pages/home", "out": "index", "template": "home", "nav": "home",
+             "body": "page-home", "signoff": False, "jsonld": True},
     "menu": {"content": "menu", "out": "menu", "template": "menu", "nav": "menu", "body": "page-menu"},
     "story": {"content": "pages/story", "out": "story", "template": "story", "nav": "story", "body": "page-story"},
     "how": {"content": "pages/how", "out": "how-we-make-it", "template": "how", "nav": "how",
@@ -130,6 +133,12 @@ PAGE_CONFIG = {
                  "body": "page-catering"},
     "faq": {"content": "faq", "out": "faq", "template": "faq", "nav": "faq", "body": "page-faq"},
     "visit": {"content": "pages/visit", "out": "visit", "template": "visit", "nav": "visit", "body": "page-visit"},
+    "community": {"content": "pages/community", "out": "community", "template": "community", "nav": "community",
+                  "body": "page-community"},
+    "run-club": {"content": "pages/run-club", "out": "run-club", "template": "run-club", "nav": "run-club",
+                 "body": "page-run-club"},
+    "privacy": {"content": "pages/privacy", "out": "privacy", "template": "privacy", "nav": "privacy",
+                "body": "page-privacy"},
     "404": {"content": "pages/404", "out": "404", "template": "404", "nav": "", "body": "page-404", "noindex": True},
     # Unpublished until their "published" switch is turned on in the CMS. They
     # are not in the navigation; adding a nav link is a developer change.
@@ -221,11 +230,12 @@ EDITOR_URL = f"https://app.pagescms.org/{REPO}/{BRANCH}"
 HANDBOOK_URL = f"https://github.com/{REPO}/blob/{BRANCH}/docs/HANDBOOK.md"     # the manager's guide, on /edit
 
 # The .pages.yml entry for each single content file: {content key: name}.
-CMS_FILES = {"site": "site", "hours": "hours", "announcement": "announcement", "instagram": "instagram",
+CMS_FILES = {"site": "site", "announcement": "announcement", "instagram": "instagram",
              "links": "links", "menu": "menu", "faq": "faq",
              **{f"pages/{k}": ("not-found" if k == "404" else k) for k in content_mod.PAGES}}
 # The .pages.yml collections: {content folder: name}.
-CMS_COLLECTIONS = {"specials": "specials", "events": "events", "albums": "albums", "custom-pages": "custom-pages"}
+CMS_COLLECTIONS = {"specials": "specials", "events": "events", "albums": "albums", "locations": "locations",
+                   "custom-pages": "custom-pages"}
 # The .pages.yml media libraries: {key: name}. "media:photos" opens the photo library.
 CMS_MEDIA = {"photos": "photos"}
 
@@ -237,7 +247,7 @@ def uri_component(s):
 
 def editor_link(target):
     """The editor's address for a content key:
-         "pages/home", "hours", "menu" …   the file             …/file/home
+         "pages/home", "site", "menu" …   the file             …/file/home
          "albums", "custom-pages" …        the collection list  …/collection/albums
          "specials/phi-velvet" …           one entry            …/collection/specials/edit/content%2Fspecials%2Fphi-velvet.json
          "new:custom-pages"                a new entry          …/collection/custom-pages/new
@@ -336,7 +346,7 @@ class Site:
         self.manifest = json.loads(man.read_text()) if man.is_file() else {}
         self.specs = json.loads((self.root / "src-img" / "slot-specs.json").read_text())
         self.square = self.c["site"]["ordering"]["square_url"]
-        self.weekly = self.c["hours"]["weekly"]
+        self.hours_url = self.c["site"]["business"]["hours_url"].strip()
         self.env = jinja2.Environment(
             loader=jinja2.FileSystemLoader(str(self.root / "templates")),
             autoescape=True, undefined=jinja2.StrictUndefined,
@@ -345,7 +355,8 @@ class Site:
         self.env.filters["br"] = line_breaks
         self.env.globals.update(pic=self.pic, md=self.md, md_inline=self.md_inline, faq_answer=self.faq_answer,
                                 menu_html=self.menu_html, albums_html=self.albums_html,
-                                hours_table=self.hours_table, link_target=self.link_target,
+                                album_grids_html=self.album_grids_html, album_photos=self.album_photos,
+                                link_target=self.link_target,
                                 link_hint=self.link_hint, event_when=self.event_when,
                                 brand_colours=self.brand_colours, png_size=self.png_size,
                                 edit_url=editor_link, edit_attr=edit_attr, editor_url=EDITOR_URL,
@@ -419,9 +430,14 @@ class Site:
         return stamp, words
 
     def faq_answer(self, text):
-        """An answer paragraph; "{hours}" becomes the current hours line."""
-        html = self.md(text, p_class="body")
-        return Markup(str(html).replace("{hours}", str(escape(hours.line(self.weekly)))))
+        """An answer paragraph. "{hours}" (from when the site listed opening
+        hours) becomes a "See current hours" link to Google Maps."""
+        html = str(self.md(text, p_class="body"))
+        if "{hours}" in html:
+            link = (f'<a href="{escape(self.hours_url)}" target="_blank" rel="noopener">See current hours'
+                    f'<span class="sr-only"> (opens Google Maps in a new tab)</span></a>')
+            html = html.replace("{hours}", link)
+        return Markup(html)
 
     # ------------------------------------------------------------------ photos
     def photo_for(self, slot):
@@ -476,13 +492,6 @@ class Site:
 
     def _closest(self, slot, target):
         return min(self._need(slot)["widths"], key=lambda w: abs(w - target))
-
-    # ------------------------------------------------------------------ hours
-    def hours_table(self):
-        rows = "".join(f'<tr data-dow="{d}"><th scope="row">{name}</th><td>{span}</td></tr>'
-                       for d, name, span in hours.table_rows(self.weekly))
-        return Markup(f'<table class="hours hours--editorial" data-hours><caption class="sr-only">Opening hours'
-                      f'</caption><tbody>{rows}</tbody></table>')
 
     # ------------------------------------------------------------------ menu
     # The menu, from data/menu-fallback.json (written by
@@ -544,13 +553,48 @@ class Site:
         return Markup("\n".join(out))
 
     # ------------------------------------------------------------------ albums
-    # Cover tiles + an accessible lightbox viewer, from data/albums.json
-    # (written by tools/build-albums.py from content/albums/).
-    def albums_html(self):
+    # From data/albums.json (written by tools/build-albums.py from
+    # content/albums/): each album says which page shows it ("page": day,
+    # community or run-club). A Day at Layers shows cover tiles; Layers in
+    # the Community and Layers Run Club show every photo of each album in a
+    # grid (4 across, 2 on phones). Both open the same accessible viewer
+    # (main.js initAlbums): arrows, keyboard, swipe, focus kept inside.
+    def _albums(self, page):
         path = self.root / "data" / "albums.json"
-        if not path.exists():
+        albums = json.loads(path.read_text()) if path.exists() else []
+        return [a for a in albums if a.get("page", "day") == page]
+
+    def album_photos(self, page, n):
+        """The first n photos of the first album shown on a page (the latest
+        run, for the homepage's Run Club section): [{src, small, w, h, alt}]."""
+        albums = self._albums(page)
+        return albums[0]["photos"][:n] if albums and n > 0 else []
+
+    def _viewer(self, albums):
+        data = [{"slug": a["slug"], "title": a["title"],
+                 "photos": [{"src": p["src"], "small": p["small"], "w": p["w"], "h": p["h"], "alt": p["alt"]}
+                            for p in a["photos"]]}
+                for a in albums]
+        return (
+            f'<script type="application/json" id="albums-data">{script_json(data)}</script>\n'
+            '<div id="album-viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>'
+            '<div class="viewer__top"><p id="viewer-title" class="viewer__title"></p>'
+            '<p class="viewer__count" aria-live="polite"></p>'
+            '<button class="viewer__close" type="button" data-viewer-close aria-label="Close album">'
+            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>'
+            '<figure class="viewer__stage"><picture><source type="image/webp"><img class="viewer__img" alt=""></picture>'
+            '<figcaption class="sr-only" data-viewer-alt></figcaption></figure>'
+            '<button class="viewer__nav viewer__nav--prev" type="button" data-viewer-prev aria-label="Previous photo">'
+            '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>'
+            '<button class="viewer__nav viewer__nav--next" type="button" data-viewer-next aria-label="Next photo">'
+            '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>'
+            '</div>')
+
+    def albums_html(self, page="day"):
+        """Cover tiles (A Day at Layers); a tile opens its album in the viewer."""
+        albums = self._albums(page)
+        if not albums:
             return ""
-        albums = json.loads(path.read_text())
         tiles = []
         for a in albums:
             ws = a["cover_widths"]
@@ -567,28 +611,37 @@ class Site:
                 f'alt="" loading="lazy" decoding="async"></picture></span>'
                 f'<span class="ed-label"><span class="ed-label__name">{_esc(a["title"])}</span>'
                 f'<span class="album-tile__count">{a["count"]} photos</span></span></button>')
-        data = [{"slug": a["slug"], "title": a["title"],
-                 "photos": [{"src": p["src"], "small": p["small"], "w": p["w"], "h": p["h"], "alt": p["alt"]} for p in a["photos"]]}
-                for a in albums]
-        payload = script_json(data)
         # balanced rows: 5 albums -> 3 + 2, 6 -> 3 + 3, 7 -> 4 + 3 (short rows are centred)
         n = len(albums)
         cols = n if n <= 4 else 3 if n in (5, 6, 9) else 4
-        return Markup(
-            f'<div class="albums__grid" style="--album-cols:{cols}">{"".join(tiles)}</div>\n'
-            f'<script type="application/json" id="albums-data">{payload}</script>\n'
-            '<div id="album-viewer" class="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title" hidden>'
-            '<div class="viewer__top"><p id="viewer-title" class="viewer__title"></p>'
-            '<p class="viewer__count" aria-live="polite"></p>'
-            '<button class="viewer__close" type="button" data-viewer-close aria-label="Close album">'
-            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>'
-            '<figure class="viewer__stage"><picture><source type="image/webp"><img class="viewer__img" alt=""></picture>'
-            '<figcaption class="sr-only" data-viewer-alt></figcaption></figure>'
-            '<button class="viewer__nav viewer__nav--prev" type="button" data-viewer-prev aria-label="Previous photo">'
-            '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 5 8 12 15 19"/></svg></button>'
-            '<button class="viewer__nav viewer__nav--next" type="button" data-viewer-next aria-label="Next photo">'
-            '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>'
-            '</div>')
+        return Markup(f'<div class="albums__grid" style="--album-cols:{cols}">{"".join(tiles)}</div>\n'
+                      + self._viewer(albums))
+
+    def album_grids_html(self, page, heading="h2"):
+        """Every album shown on a page, each a heading and a grid of all its
+        photos; a photo opens the viewer at that photo."""
+        albums = self._albums(page)
+        if not albums:
+            return ""
+        sizes = "(max-width: 720px) 50vw, 25vw"
+        out = []
+        for a in albums:
+            edit = edit_attr(editor_link(f"albums/{a['slug']}"), f"Edit the album “{a['title']}”")
+            hid = f"album-{a['slug']}"
+            cells = []
+            for i, p in enumerate(a["photos"]):
+                cells.append(
+                    f'<li><button class="album-grid__photo" type="button" data-album="{_esc(a["slug"])}" '
+                    f'data-album-index="{i}" aria-label="Open photo {i + 1} of {a["count"]}: {_esc(p["alt"])}">'
+                    f'<picture><source type="image/webp" srcset="{p["small"]}.webp 960w, {p["src"]}.webp {p["w"]}w" sizes="{sizes}">'
+                    f'<img src="{p["small"]}.jpg" srcset="{p["small"]}.jpg 960w, {p["src"]}.jpg {p["w"]}w" sizes="{sizes}" '
+                    f'width="{p["w"]}" height="{p["h"]}" alt="" loading="lazy" decoding="async"></picture></button></li>')
+            out.append(
+                f'<section class="album-grid" id="{_esc(hid)}" aria-labelledby="{_esc(hid)}-h"{edit}>'
+                f'<div class="album-grid__head"><{heading} class="album-grid__title" id="{_esc(hid)}-h">{_esc(a["title"])}</{heading}>'
+                f'<p class="album-grid__count">{a["count"]} photo{"s" if a["count"] != 1 else ""}</p></div>'
+                f'<ul class="album-grid__photos" role="list">{"".join(cells)}</ul></section>')
+        return Markup("\n".join(out) + "\n" + self._viewer(albums))
 
     # ------------------------------------------------------------------ pages
     def page_content(self, key):
@@ -664,7 +717,11 @@ class Site:
         return out
 
     def _hero_image(self):
-        return f"{SITE_URL}/assets/img/home/hero-{self._closest('home/hero', 1440)}.jpg"
+        """The homepage's first moving photo (the photo that stands for the site)."""
+        slides = [s["slot"] for s in content_mod.home_slides(self.c["pages"]["home"]) if s["slot"] in self.manifest]
+        if not slides:
+            return f"{SITE_URL}/assets/img/face-mark.png"
+        return f"{SITE_URL}/assets/img/{slides[0]}-{self._closest(slides[0], 1280)}.jpg"
 
     def _share_image(self, top_slot=""):
         """The photo a shared link shows: a page of her own's top photo, else
@@ -685,11 +742,10 @@ class Site:
               "url": f"{SITE_URL}/", "menu": f"{SITE_URL}/menu",
               "image": self._hero_image(),
               "sameAs": [url for _, url in self._social_links()],
-              "potentialAction": {"@type": "OrderAction", "target": self.square},
-              "openingHoursSpecification": hours.jsonld(self.weekly)}
-        special = hours.jsonld_special(hours.upcoming_special(self.c["hours"], self.today))
-        if special:
-            ld["specialOpeningHoursSpecification"] = special
+              "potentialAction": {"@type": "OrderAction", "target": self.square}}
+        # no openingHours: the site doesn't publish hours (Google Maps has them)
+        if self.hours_url:
+            ld["hasMap"] = self.hours_url
         if b["phone"].strip():
             ld["telephone"] = b["phone"].strip()
         return Markup(script_json(ld))
@@ -747,13 +803,28 @@ class Site:
             "events_upcoming": sorted((e for e in c["events"] if e["published"] and e["title"].strip()
                                        and (d := hours.parse_date(e["date"])) and d >= t),
                                       key=lambda e: (e["date"], e["start_time"])),
-            "special_hours_upcoming": hours.upcoming_special(c["hours"], t),
-            "special_rows": hours.special_rows(hours.upcoming_special(c["hours"], t)),
             "instagram_on": ig["enabled"] is True,
             "instagram_posts": self.instagram_doc()["posts"] if ig["enabled"] else [],
             "instagram_handle": handle,
             "instagram_url": f"https://www.instagram.com/{handle}/" if handle else "",
         }
+
+    def locations(self):
+        """"Visit Layers": the published locations in Position order (then by
+        name), each with its address line, Google Maps links and photo slot."""
+        out = []
+        for loc in sorted(self.c.get("locations", []), key=lambda x: (x["order"], x["name"].strip().casefold())):
+            if not loc["published"] or not loc["name"].strip():
+                continue
+            address = f"{loc['street']}, {loc['city']}, {loc['region']} {loc['postal_code']}"
+            slot = f"locations/{loc['slug']}"
+            out.append({**loc, "address": address,
+                        "slot": slot if loc["image"].strip() and slot in self.manifest else "",
+                        "hours_link": loc["hours_url"].strip() or self.hours_url,
+                        "details_link": loc["details_url"].strip() or "/visit",
+                        "directions": "https://www.google.com/maps/dir/?api=1&destination="
+                                      + urllib.parse.quote_plus(address, safe=",")})
+        return out
 
     def context(self, key):
         cfg = {**CONFIG_DEFAULTS, **self.pages[key]}
@@ -772,11 +843,9 @@ class Site:
             page=page, seo=page["seo"], cfg=cfg, today=self.today,
             canonical=f"{SITE_URL}{self.path_of(key)}",
             share_image=self._share_image(top_slot),
-            # single-quoted attribute (as main.js has always read it): only & ' < need escaping
-            hours_meta=Markup(hours.meta(self.weekly, hours.upcoming_special(self.c["hours"], self.today))
-                              .replace("&", "&amp;").replace("'", "&#39;").replace("<", "&lt;")),
-            hours_line=hours.line(self.weekly),
-            hours_groups=hours.groups(self.weekly),
+            hours_url=self.hours_url,
+            locations=self.locations(),
+            run_club=self.c["pages"]["run-club"],
             preloads=[{"href": f"/assets/img/{slot}-{self._closest(slot, w)}.webp",
                        "srcset": self._srcset(slot, "webp"), "sizes": sizes, "media": media}
                       for slot, w, sizes, media in cfg["preload"]],
@@ -793,6 +862,8 @@ class Site:
             edit_page=editor_link(src) if src else "",
             more_sections=self.sections_view(src, page) if "sections" in page else [],
             home_layout=content_mod.home_layout(page) if key == "home" else [],
+            # the moving photos at the top of the homepage that have been built
+            home_slides=[x for x in content_mod.home_slides(page) if x["slot"] in self.manifest] if key == "home" else [],
             top_slot=top_slot,
             # /edit's "Worth a look": [{where, field, message, edit (its screen in the editor, or "")}]
             notes=[{**n, "edit": self.note_link(n)} for n in self.notes] if key == "edit" else [],

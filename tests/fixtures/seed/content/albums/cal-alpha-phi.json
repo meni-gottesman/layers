@@ -1,0 +1,17 @@
+{
+  "published": true,
+  "title": "Layers × Cal Alpha Phi",
+  "page": "community",
+  "photos": [
+    {
+      "image": "src-img/albums/03-community/15.jpg",
+      "alt": "Two friends in yellow Alpha Phi shirts toasting with their Layers bowls"
+    },
+    {
+      "image": "src-img/albums/03-community/16.jpg",
+      "alt": "Three friends, two in Alpha Phi shirts, eating Layers bowls on the bench inside the shop"
+    }
+  ],
+  "cover_focus": "auto",
+  "order": 5
+}

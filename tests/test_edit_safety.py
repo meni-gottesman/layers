@@ -73,9 +73,9 @@ def test_site_page_reads_a_link_as_the_page_it_goes_to():
 
 
 def test_a_typo_in_a_link_is_an_error_that_suggests_the_page(repo):
-    page(repo, "run-club", sections=[{"type": "text", "heading": "Hi"}])
+    page(repo, "group-run", sections=[{"type": "text", "heading": "Hi"}])
     edit(repo, "pages/home.json", lambda d: d.update(sections=[
-        {"type": "button", "label": "Join us", "link": "/run-clubb"},
+        {"type": "button", "label": "Join us", "link": "/group-runb"},
         {"type": "button", "label": "Menu", "link": "/Menu"},
         {"type": "button", "label": "Visit", "link": "/layers/visit"},
         {"type": "text", "text": "See [our menu](/menus) and [the story](/story)."},
@@ -83,8 +83,8 @@ def test_a_typo_in_a_link_is_an_error_that_suggests_the_page(repo):
     edit(repo, "announcement.json", lambda d: d.update(enabled=True, message="Hi", link_label="Go",
                                                         link_url="/nowhere-at-all"))
     errs = {p["field"]: p["message"] for p in errors(repo)}
-    assert "/run-clubb isn’t a page on the website" in errs["More sections → Section 1 (Button) → Link"]
-    assert "Did you mean /run-club?" in errs["More sections → Section 1 (Button) → Link"]
+    assert "/group-runb isn’t a page on the website" in errs["More sections → Section 1 (Button) → Link"]
+    assert "Did you mean /group-run?" in errs["More sections → Section 1 (Button) → Link"]
     assert "write /menu" in errs["More sections → Section 2 (Button) → Link"]
     assert "Leave out /layers" in errs["More sections → Section 3 (Button) → Link"]
     assert "Did you mean /menu?" in errs["More sections → Section 4 (Text) → Text"]
@@ -93,16 +93,16 @@ def test_a_typo_in_a_link_is_an_error_that_suggests_the_page(repo):
 
 
 def test_a_link_to_a_switched_off_page_is_a_note_and_isnt_drawn(repo):
-    page(repo, "run-club", sections=[{"type": "text", "heading": "Hi"}], published=False)
+    page(repo, "group-run", sections=[{"type": "text", "heading": "Hi"}], published=False)
     edit(repo, "pages/home.json", lambda d: d.update(sections=[
-        {"type": "button", "label": "Join the run club", "link": "/run-club"},
-        {"type": "photo-text", "image": TALL, "alt": "A", "heading": "Saturdays", "text": "[Join](/run-club/) us.",
-         "button_label": "Join", "button_link": "/run-club#when"},
+        {"type": "button", "label": "Join the run club", "link": "/group-run"},
+        {"type": "photo-text", "image": TALL, "alt": "A", "heading": "Saturdays", "text": "[Join](/group-run/) us.",
+         "button_label": "Join", "button_link": "/group-run#when"},
         {"type": "button", "label": "Gift cards", "link": "/gift-cards"},       # the site's own draft
     ]))
     edit(repo, "announcement.json", lambda d: d.update(enabled=True, message="Run with us", link_label="Join",
-                                                        link_url="/run-club"))
-    edit(repo, "links.json", lambda d: d["buttons"].append({"label": "Run club", "url": "/run-club"}))
+                                                        link_url="/group-run"))
+    edit(repo, "links.json", lambda d: d["buttons"].append({"label": "Run club", "url": "/group-run"}))
     assert not errors(repo)
     notes = problems(repo, message="which is switched off")
     assert {p["field"] for p in notes} >= {"More sections → Section 1 (Button) → Link",
@@ -110,20 +110,20 @@ def test_a_link_to_a_switched_off_page_is_a_note_and_isnt_drawn(repo):
                                            "More sections → Section 2 (Photo and text) → Button link",
                                            "More sections → Section 3 (Button) → Link", "Link",
                                            "Button 5 (“Run club”) → Link"}
-    assert any("your page “Run club”" in p["message"] for p in notes)
+    assert any("your page “Group run”" in p["message"] for p in notes)
     assert any("the Gift Cards page" in p["message"] for p in notes)
     s = built(site(repo), "blocks/home_2")
     out = s.render_all()
     for key in ("home", "links"):
-        assert 'href="/run-club' not in out[key], key
+        assert 'href="/group-run' not in out[key], key
     assert "Join the run club" not in out["home"] and ">Gift cards<" not in out["home"]
     assert "<p>Join us.</p>" in out["home"]                         # the link's words stay, as text
     assert 'class="ann__msg">Run with us</p>' in out["home"]
     # switched back on: everything comes back by itself
-    edit(repo, "custom-pages/run-club.json", lambda d: d.update(published=True))
+    edit(repo, "custom-pages/group-run.json", lambda d: d.update(published=True))
     out = built(site(repo), "blocks/home_2").render_all()
-    assert '<a class="btn btn--sage" href="/run-club">Join the run club</a>' in out["home"]
-    assert 'href="/run-club/">Join</a>' in out["home"] and 'href="/run-club">Run club</a>' in out["links"]
+    assert '<a class="btn btn--sage" href="/group-run">Join the run club</a>' in out["home"]
+    assert 'href="/group-run/">Join</a>' in out["home"] and 'href="/group-run">Run club</a>' in out["links"]
 
 
 def test_links_in_drafts_are_only_notes(repo):
@@ -170,19 +170,19 @@ def test_extra_posts_are_fine_when_the_grid_doesnt_show_them(repo, change):
 # ---------------------------------------------------------------------------
 def test_a_page_saved_under_a_taken_address(repo):
     """Pages CMS doesn't refuse a file name that exists: it saves the new
-    page as run-club-1.json. The page is there, and the note says so."""
-    page(repo, "run-club", title="Run Club", published=False)
+    page as group-run-1.json. The page is there, and the note says so."""
+    page(repo, "group-run", title="Run Club", published=False)
     d = repo / "content" / "custom-pages"
-    (d / "run-club-1.json").write_text(json.dumps({"title": "Run Club (spring)", "address": "run-club",
+    (d / "group-run-1.json").write_text(json.dumps({"title": "Run Club (spring)", "address": "group-run",
                                                    "intro": "Back for spring."}))
     assert not errors(repo)
     (w,) = problems(repo, where="Your page: Run Club (spring)", field="Web address")
     assert w["level"] == "warning"
-    assert ("Another of your pages (“Run Club”, switched off) already has the web address /run-club, so the editor "
-            "saved this one at /run-club-1") in w["message"]
-    assert "change “Web address” to run-club-1" in w["message"]
+    assert ("Another of your pages (“Run Club”, switched off) already has the web address /group-run, so the editor "
+            "saved this one at /group-run-1") in w["message"]
+    assert "change “Web address” to group-run-1" in w["message"]
     out = site(repo).render_all()
-    assert out["custom/run-club-1"] is not None and out["custom/run-club"] is None
+    assert out["custom/group-run-1"] is not None and out["custom/group-run"] is None
 
 
 def cms_entry(name):
@@ -221,17 +221,19 @@ def test_sections_come_before_the_closing_words(repo, key):
 
 
 def test_a_page_of_her_own_shares_its_own_photo(repo):
-    page(repo, "run-club", photo={"image": WIDE, "alt": "Runners"})
+    page(repo, "group-run", photo={"image": WIDE, "alt": "Runners"})
     page(repo, "plain")
-    s = built(site(repo), "custom/run-club_top")
-    assert ('<meta property="og:image" content="https://layerssuperfoodbar.com/assets/img/custom/run-club_top-1200.jpg">'
-            in s.render("custom/run-club"))
-    assert 'content="https://layerssuperfoodbar.com/assets/img/home/hero-' in s.render("custom/plain")
+    s = built(site(repo), "custom/group-run_top", "home/slide-1")
+    assert ('<meta property="og:image" content="https://layerssuperfoodbar.com/assets/img/custom/group-run_top-1200.jpg">'
+            in s.render("custom/group-run"))
+    # without one: the homepage's first moving photo
+    assert 'content="https://layerssuperfoodbar.com/assets/img/home/slide-1-' in s.render("custom/plain")
 
 
 def test_a_new_special_keeps_the_limited_time_label(repo):
     (repo / "content" / "specials" / "golden-hour.json").write_text(json.dumps({"name": "Golden Hour"}))
     edit(repo, "specials/phi-velvet.json", lambda d: d.update(published=False))
+    edit(repo, "pages/home.json", lambda d: d.update(layout={"sections": ["specials"]}))
     html = site(repo).render("home")
     assert '<p class="eyebrow special__badge">Limited time</p>' in html and "Golden Hour" in html
     edit(repo, "specials/golden-hour.json", lambda d: d.update(badge="New"))
@@ -242,10 +244,11 @@ def test_a_new_special_keeps_the_limited_time_label(repo):
 # Times
 # ---------------------------------------------------------------------------
 def test_a_time_with_a_stray_space_is_fine(repo):
-    edit(repo, "hours.json", lambda d: d["weekly"]["saturday"].update(close="17:00 "))
+    ev = repo / "content" / "events"
+    ev.mkdir(exist_ok=True)
+    (ev / "run.json").write_text(json.dumps({"title": "Run", "date": "2026-11-07", "start_time": "08:30 "}))
     assert not errors(repo)
-    s = site(repo)
-    assert s.weekly["saturday"]["close"] == "17:00" and "Sat" in s.render("visit")
+    assert "Sat, Nov 7 · 8:30am" in site(repo).render("home")
 
 
 # ---------------------------------------------------------------------------
@@ -255,8 +258,8 @@ def test_entry_links_have_no_file_extension():
     """Pages CMS's proxy skips any address ending in ".<letters>" (it takes
     it for a file), so after signing in she'd land on the Projects page.
     Every editor link avoids that; the app still opens the same file."""
-    for target in ("specials/phi-velvet", "events/2026-11-07-run", "albums/community", "custom-pages/run-club",
-                   "pages/home", "hours", "albums", "new:custom-pages"):
+    for target in ("specials/phi-velvet", "events/2026-11-07-run", "albums/community", "custom-pages/group-run",
+                   "pages/home", "site", "albums", "locations/layers-berkeley", "new:custom-pages"):
         url = render.editor_link(target)
         path = urllib.parse.urlsplit(url).path
         assert not re.search(r"\.[^/]+$", path), url             # Pages CMS v2.1.8 proxy.ts isStaticAsset
@@ -265,13 +268,13 @@ def test_entry_links_have_no_file_extension():
 
 
 def test_edit_lists_what_is_worth_a_look(repo):
-    page(repo, "run-club", title="Saturday Morning Run Club Berkeley", show_in="menu")
+    page(repo, "group-run", title="Saturday Morning Run Club Berkeley", show_in="menu")
     s = site(repo)
     s.notes = V.split_problems(V.validate(repo, today=TODAY))[1]
     html = s.render("edit")
     assert "Worth a look</h2>" in html and "stop the website updating" in html
     assert "<strong>Your page: Saturday Morning Run Club Berkeley</strong> › Name in the menu" in html
-    assert f'href="{render.editor_link("custom-pages/run-club")}" target="_blank" rel="noopener">Open it in the editor' in html
+    assert f'href="{render.editor_link("custom-pages/group-run")}" target="_blank" rel="noopener">Open it in the editor' in html
     assert "<strong>Page: Catering</strong> › Google and shared links → Google description" in html   # the seed's own
     assert html.index("What would you like to change?") < html.index("Worth a look") < html.index(">Help<")
     # only on /edit, and never a note on a draft

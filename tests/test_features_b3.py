@@ -26,8 +26,9 @@ def add_special(repo, slug, **fields):
 # ---------------------------------------------------------------------------
 # Specials: order button none | square | link
 # ---------------------------------------------------------------------------
-def test_phi_velvet_has_no_button_and_says_in_store():
-    s = site()
+def test_phi_velvet_has_no_button_and_says_in_store(repo):
+    edit(repo, "pages/home.json", lambda d: d.update(layout={"sections": ["specials"]}))
+    s = render.Site(root=repo, today=TODAY)
     for key in ("home", "menu", "links"):
         (card,) = [c for c in special_html(s.render(key)) if "Phi Velvet" in c]
         assert '<p class="special__note">In store for a limited time.</p>' in card, key
@@ -128,7 +129,7 @@ def test_staff_pages_are_noindex_and_unlinked(tmp_path):
         html = out[key]
         assert '<meta name="robots" content="noindex">' in html and 'rel="canonical"' not in html
         assert (tmp_path / "out" / key / "index.html").exists() and not any(u.endswith(path) for u in urls)
-        assert 'id="m-drawer"' not in html and "footer__grid" not in html        # light chrome
+        assert 'id="m-drawer"' not in html and "foot__card" not in html          # light chrome
         for other, page in out.items():
             if page and other not in TOOLS:
                 assert f'href="{path}"' not in page, (other, path)               # not in any navigation
@@ -175,7 +176,8 @@ def test_brand_page_downloads_exist():
         assert f'href="/assets/qr/{name}.svg" download="layers-qr-{name}.svg"' in html
         assert f'href="/assets/qr/{name}.png" download="layers-qr-{name}.png"' in html
     assert 'href="/assets/img/wordmark-green.png" download="layers-wordmark-green.png"' in html
-    assert "300 × 129 px" in html and "fonts.google.com/specimen/Archivo" in html
+    assert "300 × 129 px" in html and "fonts.google.com/specimen/Spectral" in html
+    assert "fonts.google.com/specimen/Hanken+Grotesk" in html and "Archivo" not in html
     assert 'href="/photo-prep"' in html
 
 
@@ -190,8 +192,9 @@ def test_event_partner_on_its_own_line(repo):
     assert '<p class="event__name">Run club</p>' in home and '<p class="event__partner">With She Runs Berkeley</p>' in home
 
 
-def test_instagram_list_is_named():
-    assert '<ul class="ig__grid" role="list" aria-label="Instagram posts"' in site().render("home")
+def test_instagram_list_is_named(repo):
+    edit(repo, "pages/home.json", lambda d: d.update(layout={"sections": ["instagram"]}))
+    assert '<ul class="ig__grid" role="list" aria-label="Instagram posts"' in render.Site(root=repo, today=TODAY).render("home")
 
 
 def test_dated_entries_really_hide():

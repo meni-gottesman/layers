@@ -1,8 +1,11 @@
-{#- One shop. "Get directions" opens the device's maps app. Getting-here facts
-    (content/pages/visit.json) were checked against BART, AC Transit (current
-    GTFS feed), the City of Berkeley and Lyft's Bay Wheels feed in October 2026;
-    hours (weekly + special days) come from content/hours.json. Delivery links
-    (DoorDash, Uber Eats) show under the buttons only when they are set. -#}
+{#- The store page ("View store details" from Visit Layers on the homepage).
+    "Get directions" opens the device's maps app; "See current hours" opens
+    Layers on Google Maps (Business details › Current hours link) — the site
+    lists no hours, so they can never disagree with Google. Getting-here
+    facts (content/pages/visit.json) were checked against BART, AC Transit
+    (current GTFS feed), the City of Berkeley and Lyft's Bay Wheels feed in
+    October 2026. Delivery links (DoorDash, Uber Eats) show under the buttons
+    only when they are set. -#}
 {% extends "base.html" %}
 {% import "partials/icons.html" as icons %}
 {% import "partials/sections.html" as sections with context %}
@@ -15,26 +18,12 @@
     <p class="eyebrow">{{ page.eyebrow }}</p>
     <h1 id="visit-title" class="ed-split__title">{{ page.title }}</h1>
     <p{{ edit_attr(edit_url("site"), "Edit the address (Business details)") }}><a class="visit__addr" href="{{ directions_url }}" target="_blank" rel="noopener">{{ b.street }}<br>{{ b.city }}, {{ b.region }} {{ b.postal_code }}</a>{% if b.cross_streets %}<br><span class="visit__cross">{{ b.cross_streets }}</span>{% endif %}</p>
-    <p class="visit__open" data-open-now data-open-now-only{{ edit_attr(edit_url("hours"), "Edit the opening hours") }}></p>
-    {{ hours_table() }}
-{% if special_rows %}
-    {#- the next 60 days of special/holiday hours (content/hours.json); main.js
-        hides a past one and marks today's before the next build #}
-    <table class="hours hours--editorial hours--special" data-special-hours>
-      <caption class="hours__special-cap">Special hours</caption>
-      <tbody>
-{% for date, day, label, span in special_rows %}
-        <tr data-date="{{ date }}" data-until="{{ date }}"><th scope="row">{{ day }}{% if label %}<span class="hours__label">{{ label }}</span>{% endif %}</th><td>{{ span }}</td></tr>
-{% endfor %}
-      </tbody>
-    </table>
-{% endif %}
-{% if hours.note %}
-    <p class="ed-split__fine">{{ hours.note }}</p>
+{% if hours_url %}
+    <p class="visit__hours"{{ edit_attr(edit_url("site"), "Edit the current hours link (Business details)") }}><a href="{{ hours_url }}" target="_blank" rel="noopener">{{ page.hours_label }}{{ icons.arrow_ne() }}<span class="sr-only"> (opens Google Maps in a new tab)</span></a></p>
 {% endif %}
     <div class="ed-ctas">
-      <a class="btn btn--sage" href="{{ directions_url }}" target="_blank" rel="noopener">{{ page.directions_label }}</a>
-      <a class="btn btn--line" href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">{{ page.order_label }}{{ icons.sq_hint() }}</a>
+      <a class="pill pill--solid pill--lg" href="{{ directions_url }}" target="_blank" rel="noopener">{{ page.directions_label }}<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
+      <a class="pill pill--lg" href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">{{ page.order_label }}{{ icons.sq_hint() }}</a>
     </div>
 {% if delivery_links %}
     {#- delivery services, only those with a link (content/site.json → Ordering) #}

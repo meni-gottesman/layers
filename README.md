@@ -18,11 +18,33 @@ output. Every save in the CMS is a commit to `main`; GitHub Actions checks it,
 builds the site and publishes it — see [Publishing](#publishing) and
 [docs/SETUP.md](docs/SETUP.md).
 
-Design system: **Archivo** (one family, semi-condensed for display, labels and
-navigation), the shop's limewash wall **#E5E0D8** as the ground, **Birds of
-Paradise green #3A4A2C** as the brand colour, and square corners. Tokens live at
-the top of `public/assets/css/styles.css`. Editorial components are in its "V3"
-(Home and Story) and "V4" (inner pages and menu) blocks; later rules win.
+Design system (Dec 2026 redesign, after Common Supply, to the client's brand
+rules): headlines in **Spectral** regular (400); body text, navigation and
+buttons in **Hanken Grotesk**; sentence case everywhere, capitals only for
+small labels; the shop's limewash wall **#E5E0D8** as the ground, soft cards a
+lighter tone of it (`--card`), **Birds of Paradise green #3A4A2C** for the
+brand colour and the footer card; 16 px corners, pill buttons, 16–20 px gutters
+on phones. Mobile first. Tokens live at the top of
+`public/assets/css/styles.css`; the redesign is its last block ("V9"), which
+re-skins everything above it (later rules win).
+
+**The homepage** (client's order, `content.HOME_DEFAULT`; the manager can
+reorder it under Home › Page layout): the **opening** (big wordmark, one line,
+a slow auto-drifting row of rounded photo cards, `home/slide-<n>` from Home ›
+Top of the page › Moving photos; pause button; static and swipeable with
+`prefers-reduced-motion`) → **Order ahead** (a soft card of "↳ Name" rows:
+Square store categories, `<store>/#<category id>`, or "Coming soon") →
+**Layers Run Club** (`content/pages/run-club.json`: label/value rows between
+hairlines, the latest run's first photos, a button to /run-club) → **Layers in
+the Community** (the photo story; button to /community) → her **More
+sections** → **Visit Layers** (`content/locations/`, a photo card per shop with
+city/state pills, the address, "See current hours", "View store details" and
+"Get directions"). Still selectable but off by default: Made fresh, Bowls and
+smoothies, the film, limited-time specials, Instagram. The header is the menu
+button (every page is in the menu panel), the wordmark, and two pills: "Order
+ahead" (Square, new tab) and "Shop" — a disabled "Shop (coming soon)" button
+while `site.json` › Shop link is empty. The footer is one green rounded card:
+Contact, Follow us, Privacy Policy, the big wordmark.
 
 ```bash
 pip3 install -r requirements.txt  # CI installs the exact versions in requirements.lock
@@ -31,7 +53,11 @@ python3 -m pytest -q              # tests (against frozen seed content, never co
 ```
 
 **Published pages:** Home, Menu, The Layers Story, How We Make It, What We
-Make, A Day at Layers, Catering, FAQ, Visit and 404 — plus **/links**, the
+Make, A Day at Layers, Catering, FAQ, Visit (the store page), **Layers Run
+Club** (/run-club: the Wednesday run + the Run Club albums), **Layers in the
+Community** (/community: one album per partner, each a 4-across / 2-on-phones
+grid that opens the album viewer), **Privacy Policy** (/privacy, a first draft
+labelled "draft, have it reviewed" in the CMS) and 404 — plus **/links**, the
 Instagram "link in bio" page (light chrome, never indexed, not in the
 navigation or sitemap; `content/links.json`, on while "enabled"; the build
 warns when it's switched off, because the printed QR codes point at it).
@@ -44,7 +70,7 @@ website (turns on the Edit buttons, links straight into the editor);
 browser — nothing is uploaded — to a JPEG of at most 2,400 px and under 3 MB,
 the hosted CMS's upload limit (`public/assets/js/staff.js`); **/brand** is the
 brand kit: logo downloads, the colour tokens (read from `styles.css` at build
-time), Archivo, the print QR codes and photo do's and don'ts.
+time), the type (Spectral + Hanken Grotesk), the print QR codes and photo do's and don'ts.
 
 **Unpublished (built only when switched on):** Gift Cards and Loyalty — each
 has `"published": false` in its `content/pages/*.json`. Gift Cards waits on
@@ -60,13 +86,14 @@ supply]") can't be published.
 .pages.yml                   Pages CMS configuration (docs/dev/CMS.md)
 .github/workflows/           publish, menu refresh, backups, restore, undo, keep-alive (docs/SETUP.md)
 content/                     ← the ONLY thing the manager edits (Pages CMS)
-  site.json                    business details, ordering + social links, SEO default, analytics
-  hours.json                   weekly hours + special/holiday hours
+  site.json                    business details (+ the "See current hours" Google Maps link), ordering,
+                               Shop / gift cards / loyalty links, social links, SEO default, analytics
   menu.json                    menu page copy + how each Square item is shown
   faq.json                     FAQ page copy + questions and answers
   pages/<page>.json            copy + photos per page (home, story, how, what, day,
-                               catering, visit, gift-cards, loyalty, 404)
-  albums/<slug>.json           photo albums
+                               catering, visit, community, run-club, privacy, gift-cards, loyalty, 404)
+  albums/<slug>.json           photo albums; "page" says where: day, community (one per partner), run-club
+  locations/<slug>.json        "Visit Layers" on the homepage: one card per shop
   announcement.json            the thin bar above the header (dates, dismissible)
   instagram.json               the homepage Instagram grid: hand-picked posts or a Behold feed
   links.json                   the /links page
@@ -156,7 +183,7 @@ technical values stay out of content (`src-img/slot-specs.json`,
 `PAGE_CONFIG` in `tools/render.py`).
 
 Validation problems are `{level, where, field, message, file}` with the CMS's
-labels, e.g. `Opening hours › Saturday → Opens: “9am” isn’t a time. Use the
+labels, e.g. `Event: Saturday run club › Start time: “9am” isn’t a time. Use the
 24-hour format HH:MM …`; a list item is named by its number and the text the
 CMS shows on it (`Question 3 (“How late are you open?”)`, `Bowls · Mango
 Coco`). Errors block publishing, warnings don't. Content that isn't shown — an
@@ -179,7 +206,7 @@ ones — they are the owner's approved copy.)
 Copy vs. developer text: everything a visitor reads is in `content/`. Screen-
 reader landmark names on sections ("Bowls and smoothies", "Photo albums", "Catering
 inquiry" …), button-chrome labels ("Order on Square", "Follow @handle",
-"Coming up", "Special hours") and form fields stay in the templates as
+"Coming up") and form fields stay in the templates as
 developer copy; the film's own name and description are content
 (`pages/home.json` → `film.label`, `film.description`).
 
@@ -188,12 +215,12 @@ notes) use a tiny safe format, `tools/textfmt.py`: blank line = paragraph, line
 break = `<br>`, `**bold**`, `*italic*`, `[text](https://… | /page | #id |
 mailto: | tel:)`. The input is escaped first; there is no way to write HTML.
 External links open in a new tab with a screen-reader hint. `{hours}` in an
-FAQ answer becomes the current hours line.
+FAQ answer becomes a "See current hours" link to Google Maps.
 
 ## Editing: Edit buttons, sections and pages of her own
 
 - **Edit buttons (staff mode).** Every region of every page carries
-  `data-edit="<editor link>" data-edit-label="Edit the opening hours"`
+  `data-edit="<editor link>" data-edit-label="Edit the Run Club words"`
   (`render.edit_attr`); `<body>` carries `data-edit-root` (the editor) and
   `data-edit-page` (this page's own screen). With `?edit` in the address
   (the /edit page's "Show Edit buttons on the website"; remembered in this
@@ -234,8 +261,8 @@ FAQ answer becomes the current hours line.
   a page that's switched off isn't drawn until the page is back.
 
 - **Written for a non-technical editor.** Every CMS screen starts with what
-  is changed most (Published first in a collection, holidays before the
-  weekly hours, the menu items before the menu's headings) and ends with
+  is changed most (Published first in a collection, the Run Club details before
+  its headings, the menu items before the menu's headings) and ends with
   what's rarely needed (a photo's Focus/Zoom, the film's spoken texts,
   “Google and shared links”); labels are everyday words (“Photo
   description”, “Google title”, “Order button text”), and a box that can be
@@ -247,18 +274,17 @@ is added, the form order and wording rules): [docs/dev/CMS.md](docs/dev/CMS.md#s
 
 ## Hours, address, ordering
 
-Opening hours live in **one place**, `content/hours.json` (24h `HH:MM`, a day
-can be `"closed": true`). They are rendered into the footer, the Visit table,
-the homepage line, the FAQ, schema.org data and a `<meta name="layers-hours">`
-tag that drives the "Open now" label. **Special hours** (holidays: a date, a
-name, closed or other times) win over the weekly hours on their date: the next
-60 days are listed under the Visit table, sent to search engines as
-`specialOpeningHoursSpecification`, and added to the meta payload as a
-`"special"` map, so "Open now" says "Closed today" on Thanksgiving. The
-optional hours note shows under the table. The current values come from Layers'
-Square business hours, which Google and Yelp match. Address, cross streets,
-the Square store link (https://layerssuperfoodbar.square.site) and social
-links are in `content/site.json`.
+The site publishes **no opening hours** (Dec 2026): no hours table, open-now
+label, homepage line or `openingHoursSpecification`. Every "See current hours"
+link — homepage location card, Visit, the FAQ answer (`{hours}` in an answer
+still becomes that link), /links, the order page — goes to `site.json` ›
+business › `hours_url` (Layers on Google Maps), so the hours can never disagree
+with Google. JSON-LD carries `hasMap` instead. A location may have its own
+`hours_url`. Address, cross streets, the Square store link
+(https://layerssuperfoodbar.square.site), the optional Shop / gift cards /
+loyalty links (shown in the header and the menu once set) and social links are
+in `content/site.json`; `tools/hours.py` keeps only the shop's date and time
+helpers.
 
 ## Menu
 
@@ -306,7 +332,8 @@ never published) in case it's wanted later.
 ## Instagram, specials, events, the announcement bar
 
 - **Instagram** (`content/instagram.json`): a grid of posts on the homepage,
-  before the Visit band, each linking to its post. *Hand-picked* mode uses
+  each linking to its post — switched off since the Dec 2026 redesign (and not
+  in the default layout), kept ready. *Hand-picked* mode uses
   photos already in `src-img/`; *auto* mode reads a Behold JSON feed
   (`https://feeds.behold.so/<id>`) **at build time only** — Behold's free plan
   counts every feed request and pauses at 1,200 a month, so visitors' browsers
@@ -315,8 +342,8 @@ never published) in case it's wanted later.
   like every other photo (slots `instagram/1…`). Any feed problem, or fewer
   than 3 usable posts, falls back to the hand-picked posts and the report says
   why. No posts at all → just the "Follow @handle" link.
-- **Specials** (`content/specials/`): a "Limited time" band after the products
-  on the homepage, cards at the top of /menu and on /links (one special: photo
+- **Specials** (`content/specials/`): a "Limited time" band on the homepage
+  (not in the default layout since Dec 2026; Phi Velvet is unpublished), cards at the top of /menu and on /links (one special: photo
   beside text; several: a row). **Order button** (`order_button`): `none`
   (the default) shows the availability note instead ("In store for a limited
   time."), `square` → "Order on Square" to the store, `link` → "Order" to the
@@ -324,7 +351,7 @@ never published) in case it's wanted later.
   date, by main.js between builds (a row left with one card is laid out as a
   single special).
 - **Events** (`content/events/`): "Coming up" in the homepage community
-  section (above "See every album") and on /links, soonest first; past events
+  section (above its albums button) and on /links, soonest first; past events
   drop out.
 - **Announcement bar** (`content/announcement.json`): above the header on
   every page while switched on and between its dates (checked again in the
@@ -342,9 +369,16 @@ A daily scheduled build keeps all of these current.
 
 ## Albums
 
-The photo albums on "A Day at Layers" are `content/albums/<slug>.json`: title,
+The photo albums are `content/albums/<slug>.json`: title, **page** ("Shown
+on": `day` = A Day at Layers, cover tiles; `community` = /community, one album
+per partner titled "Layers × …", every photo in a grid; `run-club` = /run-club,
+the first album is the latest run and the homepage shows its first photos),
 position (`order`), `published`, cover photo + focus, and the photos with their
-alt texts, in order. Photos can live anywhere under `src-img/` (the originals
+alt texts, in order. The community albums were regrouped by partner (Dec 2026)
+from the old "Run clubs" and "Community" albums by their alt texts,
+`src-img/PROVENANCE.json` and the Drive folder names; what wasn't a partner's
+stayed on A Day at Layers as "Around Berkeley". Grid photos and cover tiles
+open the same viewer, a grid photo at its own position. Photos can live anywhere under `src-img/` (the originals
 are in `src-img/albums/<NN-slug>/`, CMS uploads in `src-img/uploads/`). Each
 photo gets a light retouch and is saved at 960 and 1600 px, plus a 4:5 cover;
 `data/albums.json` (same shape as always) feeds the page. Tiles open an

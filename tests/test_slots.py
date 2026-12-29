@@ -11,19 +11,19 @@ media = load_tool(ROOT / "tools" / "build-home-media.py", "media_for_tests")
 
 
 def test_tuned_photo_with_auto_framing_uses_the_tuned_values():
-    spec = SPECS["home/hero"]
+    spec = SPECS["story/journey"]
     focal, zoom, edit_ = C.framing(spec["tuned"], spec["tuned"]["image"], "auto", "auto", media.GENTLE_EDIT)
     assert (focal, zoom, edit_) == (spec["tuned"]["focal"], spec["tuned"]["zoom"], spec["tuned"]["edit"])
 
 
 def test_changing_the_framing_drops_the_tuning():
-    spec = SPECS["home/hero"]
+    spec = SPECS["story/journey"]
     focal, zoom, edit_ = C.framing(spec["tuned"], spec["tuned"]["image"], "top", "auto", media.GENTLE_EDIT)
     assert focal == [0.5, 0.0] and zoom == 1.0 and edit_ == media.GENTLE_EDIT
 
 
 def test_a_new_photo_gets_keywords_and_the_gentle_retouch():
-    spec = SPECS["home/hero"]
+    spec = SPECS["story/journey"]
     for focus, zoom, want in (("auto", "auto", ([0.5, 0.5], 1.0)), ("bottom-right", "a-little", ([1.0, 1.0], 1.15)),
                               ("left", "more", ([0.0, 0.5], 1.35)), ("top", "none", ([0.5, 0.0], 1.0))):
         f, z, e = C.framing(spec["tuned"], "src-img/uploads/new.jpg", focus, zoom, media.GENTLE_EDIT)
@@ -44,9 +44,22 @@ def test_every_page_slot_is_tuned_for_its_seed_photo():
 
 
 def test_leading_slash_paths_still_match_the_tuning(repo):
-    edit(repo, "pages/home.json", lambda d: d["photos"]["hero"].update(image="/src-img/originals/prep-cap-topdown.jpg"))
+    edit(repo, "pages/home.json", lambda d: d["photos"]["fresh_1"].update(image="/src-img/originals/slicing-bananas.jpg"))
     slots = media.page_slots(C.load_all(repo), SPECS)
-    assert slots["home/hero"]["focal"] == SPECS["home/hero"]["tuned"]["focal"]
+    assert slots["home/fresh-1"]["focal"] == SPECS["home/fresh-1"]["tuned"]["focal"]
+
+
+def test_the_moving_photos_and_locations_get_their_own_slots(repo):
+    """The homepage's moving photos are home/slide-<n>, cut 4:5; each
+    published location with a photo is locations/<slug>."""
+    content = C.load_all(repo)
+    slides = media.slide_slots(content, SPECS)
+    n = len(content["pages"]["home"]["hero"]["slides"])
+    assert list(slides) == [f"home/slide-{i}" for i in range(1, n + 1)]
+    assert all(j["aspect"] == "4:5" and j["widths"] == "tall" for j in slides.values())
+    assert media.entry_slots(content, SPECS, TODAY, repo)["locations/layers-berkeley"]["aspect"] == "4:5"
+    edit(repo, "locations/layers-berkeley.json", lambda d: d.update(published=False))
+    assert "locations/layers-berkeley" not in media.entry_slots(C.load_all(repo), SPECS, TODAY, repo)
 
 
 def test_unpublished_pages_and_empty_photos_make_no_slot(repo):
@@ -67,7 +80,7 @@ def test_menu_photos_keep_their_tuning_and_studio_retouch():
 
 def test_fingerprint_changes_with_the_recipe():
     content = C.load_all(seed_root())
-    job = media.page_slots(content, SPECS)["home/visit"]
+    job = media.page_slots(content, SPECS)["story/journey"]
     src = seed_root() / job["src"]
     a = media.fingerprint(job, src)
     assert a == media.fingerprint(dict(job), src)

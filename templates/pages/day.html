@@ -1,4 +1,4 @@
-{#- A Day at Layers: the photo albums (content/albums/*.json, built by
+{#- A Day at Layers: its photo albums (content/albums/*.json with "Shown on" = A Day at Layers, built by
     tools/build-albums.py); tiles open a full-screen viewer. -#}
 {% extends "base.html" %}
 {% import "partials/sections.html" as sections with context %}
@@ -10,7 +10,7 @@
 </header>
 
 <section id="albums" class="albums ed-block--last" aria-label="Photo albums"{{ edit_attr(edit_url("albums"), "Edit the photo albums: add photos, a new album, covers") }}>
-  {{ albums_html() }}
+  {{ albums_html("day") }}
 </section>
 {% if more_sections %}
 {{ sections.render(more_sections) }}

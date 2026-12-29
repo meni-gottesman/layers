@@ -151,12 +151,38 @@
       else if (e.key === 'Tab') trapFocus(drawer, e);
     });
 
-    if (window.matchMedia) {
-      var mq = window.matchMedia('(min-width:1101px)');
-      var onChange = function (e) { if (e.matches) setOpen(false); };
-      if (mq.addEventListener) mq.addEventListener('change', onChange);
-      else if (mq.addListener) mq.addListener(onChange);
-    }
+  }
+
+  /* --------------------------------------------------------------------- */
+  /* 2b · Home: the slow row of photo cards at the top. It moves by CSS     */
+  /*      (a long, linear drift, styles.css .reel); this adds the pause     */
+  /*      button (WCAG 2.2.2) and stops it while it is off screen. With     */
+  /*      prefers-reduced-motion it never moves: a row you can swipe.        */
+  /* --------------------------------------------------------------------- */
+  function initCarousel() {
+    $$('[data-reel]').forEach(function (reel) {
+      var btn = $('[data-reel-toggle]', reel);
+      var paused = false;
+      function set(next) {
+        paused = next;
+        reel.classList.toggle('is-paused', paused);
+        if (btn) {
+          btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          btn.textContent = paused ? 'Play' : 'Pause';
+        }
+      }
+      if (reduceMotion) { if (btn) btn.hidden = true; return; }
+      reel.classList.add('is-moving');
+      if (btn) {
+        btn.hidden = false;
+        btn.addEventListener('click', function () { set(!paused); });
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          reel.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+        }).observe(reel);
+      }
+    });
   }
 
   /* --------------------------------------------------------------------- */
@@ -450,8 +476,8 @@
   }
 
   /* --------------------------------------------------------------------- */
-  /* 6 · Open-now line + hours table                                        */
-  /*     Hours: from <meta name="layers-hours">, America/Los_Angeles.        */
+  /* 6 · The shop's clock (America/Los_Angeles), for the dated content.     */
+  /*     The site lists no opening hours: "See current hours" is a link.     */
   /* --------------------------------------------------------------------- */
   function shopClock() {
     try {
@@ -576,12 +602,12 @@
       var next = photos[(index + 1) % photos.length];      // warm the next one
       if (next) { var pre = new Image(); pre.src = next.src + '.jpg'; }
     }
-    function open(slug, from) {
+    function open(slug, from, at) {
       current = albums[slug];
       if (!current) return;
       lastFocus = from || document.activeElement;
       title.textContent = current.title;
-      show(0);
+      show(at || 0);
       viewer.hidden = false;
       void viewer.offsetWidth;
       viewer.setAttribute('data-open', '');
@@ -595,8 +621,12 @@
       unlockScroll();
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
+    // a cover tile opens its album at the first photo; a photo in an album
+    // grid (Community, Run Club) opens it at that photo
     $$('[data-album]').forEach(function (tile) {
-      tile.addEventListener('click', function () { open(tile.getAttribute('data-album'), tile); });
+      tile.addEventListener('click', function () {
+        open(tile.getAttribute('data-album'), tile, parseInt(tile.getAttribute('data-album-index') || '0', 10) || 0);
+      });
     });
     $('[data-viewer-close]', viewer).addEventListener('click', close);
     $('[data-viewer-prev]', viewer).addEventListener('click', function () { show(index - 1); });
@@ -615,63 +645,6 @@
       var dx = e.changedTouches[0].clientX - touchX; touchX = null;
       if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
     });
-  }
-
-  function initOpenNow() {
-    var els = $$('[data-open-now]');
-    var table = $('[data-hours]');
-    if (!els.length && !table) return;
-
-    var now = shopClock();
-    if (!now) return;
-
-    // Hours come from the build (content/hours.json), so they live in
-    // one place: {"0":[openMins, closeMins], …} with 0 = Sunday, plus
-    // "special": {"2026-11-26": null | [openMins, closeMins]} for holiday
-    // hours, which win over the weekly hours on their date (null = closed).
-    var hours = {};
-    try { hours = JSON.parse(($('meta[name="layers-hours"]') || {}).content || '{}'); } catch (e) {}
-    var special = (hours && typeof hours.special === 'object' && hours.special) || {};
-    function hoursOn(dow, ymd) {
-      if (ymd && Object.prototype.hasOwnProperty.call(special, ymd)) return special[ymd];
-      return hours[String(dow)] || null;
-    }
-    var today = hoursOn(now.dow, now.ymd);
-    var next = hoursOn((now.dow + 1) % 7, now.ymd ? addDays(now.ymd, 1) : null);
-    // today is a special day: mark its row instead of the weekday's
-    var srow = now.ymd ? $('[data-special-hours] tr[data-date="' + now.ymd + '"]') : null;
-    if (srow) srow.setAttribute('data-today', '');
-    function label(m) {
-      var h = Math.floor(m / 60), mm = m % 60, suf = h < 12 ? 'am' : 'pm';
-      h = h % 12 || 12;
-      return h + (mm ? ':' + (mm < 10 ? '0' : '') + mm : '') + suf;
-    }
-    var line;
-    if (!today) {
-      // closed all day (a holiday, or a weekly closed day)
-      line = next ? 'Closed today · opens ' + label(next[0]) + ' tomorrow' : 'Closed today';
-    } else if (now.mins >= today[0] && now.mins < today[1]) {
-      line = 'Open now · until ' + label(today[1]);
-    } else if (now.mins < today[0]) {
-      line = 'Closed · opens ' + label(today[0]);
-    } else {
-      line = next ? 'Closed · opens ' + label(next[0]) + ' tomorrow' : 'Closed now';
-    }
-
-    els.forEach(function (el) {
-      // The home visit band keeps its full hours line and appends the state;
-      // the visit page element is dedicated to it.
-      if (el.hasAttribute('data-open-now-only') || !el.textContent.trim()) {
-        el.textContent = line;
-      } else {
-        el.textContent = line + '  ·  ' + el.textContent;
-      }
-    });
-
-    if (table && !srow) {
-      var row = $('tr[data-dow="' + now.dow + '"]', table);
-      if (row) row.setAttribute('data-today', '');
-    }
   }
 
   /* --------------------------------------------------------------------- */
@@ -1166,9 +1139,13 @@
     a.hidden = true;
     a.innerHTML = '<span aria-hidden="true">✎</span> Edit this album<span class="sr-only"> (opens the editor in a new tab)</span>';
     top.insertBefore(a, $('[data-viewer-close]', top));
-    $$('[data-album][data-edit]').forEach(function (tile) {
+    // a cover tile carries its album's link; a photo in an album grid takes
+    // it from the grid around it
+    $$('[data-album]').forEach(function (tile) {
+      var host = tile.hasAttribute('data-edit') ? tile : tile.closest('.album-grid[data-edit]');
+      if (!host) return;
       tile.addEventListener('click', function () {
-        a.href = tile.getAttribute('data-edit');
+        a.href = host.getAttribute('data-edit');
         a.hidden = !/^https:\/\//.test(a.href);
       });
     });
@@ -1244,7 +1221,7 @@
     initDrawer();
     initSheet();
     initMenu();
-    initOpenNow();
+    initCarousel();
     initOrderFrame();
     initAlbums();
     initFilm();

@@ -1,0 +1,19 @@
+{#- Privacy Policy (content/pages/privacy.json): a plain, short policy for
+    what the site actually does. A first draft (Dec 2026): the CMS screen is
+    labelled "draft, have it reviewed" until the owner has had it reviewed. -#}
+{% extends "base.html" %}
+{% block main %}
+
+<header class="story-head story-head--inner"{{ edit_attr(edit_page, "Edit the privacy policy") }}>
+  <h1 class="story-head__title">{{ page.title }}</h1>
+{% if page.updated.strip() %}
+  <p class="story-head__lede">Last updated {{ page.updated }}</p>
+{% endif %}
+</header>
+
+<article class="chapter legal ed-block--last" aria-label="{{ page.title }}"{{ edit_attr(edit_page, "Edit the privacy policy") }}>
+  <div class="prose">
+    {{ md(page.body) }}
+  </div>
+</article>
+{% endblock %}

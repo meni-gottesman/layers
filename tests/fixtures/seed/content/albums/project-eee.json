@@ -1,0 +1,21 @@
+{
+  "published": true,
+  "title": "Layers × Project.eee",
+  "page": "community",
+  "photos": [
+    {
+      "image": "src-img/albums/02-run-clubs/10.jpg",
+      "alt": "Three young women in athleisure smile warmly in front of the Layers storefront after the Project.eee run"
+    },
+    {
+      "image": "src-img/albums/02-run-clubs/11.jpg",
+      "alt": "Two women hug and laugh outside the shop, one in sunglasses and the other in a green zip-up with a big genuine laugh"
+    },
+    {
+      "image": "src-img/albums/02-run-clubs/12.jpg",
+      "alt": "Two men stand shoulder to shoulder outside the white stucco Layers storefront after the first Project.eee run club"
+    }
+  ],
+  "cover_focus": "auto",
+  "order": 3
+}

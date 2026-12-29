@@ -99,24 +99,114 @@
    1280
   ]
  },
- "home/hero": {
-  "aspect": 1.6,
-  "fp": "74287066c09cf19b7d19",
+ "home/slide-1": {
+  "aspect": 0.8,
+  "fp": "b1a89d5c8c24d34afc1b",
   "widths": [
+   480,
+   720,
    960,
-   1440,
-   1920,
-   2560
+   1280
   ]
  },
- "home/hero-m": {
-  "aspect": 0.75,
-  "fp": "e4cbc29fd48e2b6a58ad",
+ "home/slide-10": {
+  "aspect": 0.8,
+  "fp": "da7e682b56d8478115bb",
   "widths": [
-   640,
+   480,
+   720,
    960,
-   1280,
-   1440
+   1280
+  ]
+ },
+ "home/slide-11": {
+  "aspect": 0.8,
+  "fp": "d1792ccbfc2d94d9d5c1",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
+ "home/slide-2": {
+  "aspect": 0.8,
+  "fp": "370c3b4b765fb824d1b1",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
+ "home/slide-3": {
+  "aspect": 0.8,
+  "fp": "c594e9fdbdd315fe2ab6",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
+ "home/slide-4": {
+  "aspect": 0.8,
+  "fp": "459c77fbd3d12cb92b6a",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
+ "home/slide-5": {
+  "aspect": 0.8,
+  "fp": "8d90ba52bf7e766f3e18",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
+ "home/slide-6": {
+  "aspect": 0.8,
+  "fp": "acc177e584ecbd739ec3",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
+ "home/slide-7": {
+  "aspect": 0.8,
+  "fp": "38dd80d169ded137a096",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
+ "home/slide-8": {
+  "aspect": 0.8,
+  "fp": "37ffe4f895a18d57b0ef",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
+ "home/slide-9": {
+  "aspect": 0.8,
+  "fp": "b01d3cd5de8963eba690",
+  "widths": [
+   480,
+   720,
+   960,
+   1176
   ]
  },
  "home/smoothies": {
@@ -129,59 +219,14 @@
    1920
   ]
  },
- "home/visit": {
-  "aspect": 2.333,
-  "fp": "2f76ad96dc5ca054b335",
+ "locations/layers-berkeley": {
+  "aspect": 0.8,
+  "fp": "7458ce7dd93708eae0a5",
   "widths": [
+   640,
    960,
    1440,
-   1920,
-   2560
-  ]
- },
- "instagram/1": {
-  "aspect": 1.0,
-  "fp": "b28af753e63a1d09aa04",
-  "widths": [
-   480,
-   720,
-   960
-  ]
- },
- "instagram/2": {
-  "aspect": 1.0,
-  "fp": "75ec82737026ec6d5aff",
-  "widths": [
-   480,
-   720,
-   960
-  ]
- },
- "instagram/3": {
-  "aspect": 1.0,
-  "fp": "629ea6ebfd7e09662226",
-  "widths": [
-   480,
-   720,
-   960
-  ]
- },
- "instagram/4": {
-  "aspect": 1.0,
-  "fp": "0abd7c768a3fc13e7ba3",
-  "widths": [
-   480,
-   720,
-   960
-  ]
- },
- "menu/balance-bowl": {
-  "aspect": 1.0,
-  "fp": "00066964b97e098a52d6",
-  "widths": [
-   480,
-   720,
-   960
+   1920
   ]
  },
  "menu/benys-blendy": {
@@ -212,7 +257,16 @@
    1440
   ]
  },
- "menu/build-your-bowl": {
+ "menu/build-balance-greek-yogurt-bowl-17g-protein": {
+  "aspect": 1.0,
+  "fp": "00066964b97e098a52d6",
+  "widths": [
+   480,
+   720,
+   960
+  ]
+ },
+ "menu/build-your-layers-bowl": {
   "aspect": 1.0,
   "fp": "60feaf28300dcd5e290e",
   "widths": [
@@ -249,13 +303,6 @@
    687
   ]
  },
- "menu/mango-coco": {
-  "aspect": 1.0,
-  "fp": "2907498d1e2d15bfc722",
-  "widths": [
-   337
-  ]
- },
  "menu/mango-mellow": {
   "aspect": 1.0,
   "fp": "be234521be979a1dc80b",
@@ -264,6 +311,13 @@
    720,
    960,
    1440
+  ]
+ },
+ "menu/nam-hom-mango-coco": {
+  "aspect": 1.0,
+  "fp": "2907498d1e2d15bfc722",
+  "widths": [
+   337
   ]
  },
  "menu/pink-pink-pink": {
@@ -304,14 +358,6 @@
    720,
    960,
    1440
-  ]
- },
- "specials/phi-velvet": {
-  "aspect": 0.8,
-  "fp": "a2510e11acfa3a9b6a75",
-  "widths": [
-   480,
-   608
   ]
  },
  "story/journey": {

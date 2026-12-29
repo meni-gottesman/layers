@@ -1,0 +1,30 @@
+{
+  "details": [
+    {
+      "label": "When",
+      "value": "Every Wednesday at 4:30 PM"
+    },
+    {
+      "label": "Where",
+      "value": "Layers Superfood Bar, Berkeley"
+    },
+    {
+      "label": "Routes",
+      "value": "3 mile, 5 mile & Walk Crew"
+    },
+    {
+      "label": "Cost",
+      "value": "Free to join. No sign up required. Just show up."
+    }
+  ],
+  "eyebrow": "Layers Run Club",
+  "title": "The Wednesday Run",
+  "intro": "Come as you are, move at your own pace, and meet the community.",
+  "closing": "Rain or shine, we move together.",
+  "home_photos": 4,
+  "button_label": "See all Run Club photos",
+  "seo": {
+    "title": "Layers Run Club | The Wednesday Run in Berkeley",
+    "description": "Every Wednesday at 4:30 PM from Layers Superfood Bar, Berkeley: 3 mile, 5 mile and Walk Crew. Free to join, no sign up. Just show up."
+  }
+}

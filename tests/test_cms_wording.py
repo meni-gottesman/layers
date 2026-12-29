@@ -40,7 +40,7 @@ OPTIONAL = "Optional — "
 RETIRED = ["Description (alt text)", "Photo description (alt text)", "Hero photo", "Link label", "Availability note",
            "Small heading line", "Albums link label", "Share image", "Default description", "Name of the film (for "
            "screen readers)", "Text description of the film", "Cloudflare Web Analytics token", "→ **SEO**",
-           "**Highlight**"]
+           "**Highlight**", "Opening hours", "Special hours", "Top photo on phones", "Big word"]
 
 
 def visible(fields, where=""):
@@ -154,7 +154,8 @@ def test_the_most_used_comes_first():
     first = {name: [f["name"] for f in e["fields"]][:2] for name, e in ENTRIES.items()}
     assert first["announcement"] == ["enabled", "message"]
     assert first["specials"] == ["published", "name"] and first["events"] == ["published", "title"]
-    assert first["hours"] == ["special", "weekly"]                # holidays change far more often
+    assert first["run-club"] == ["details", "eyebrow"]             # when, where, routes and cost change most
+    assert first["privacy"][0] == "body"
     assert first["menu"][0] == "items" and first["links"][0] == "buttons" and first["instagram"][0] == "curated"
     assert [f["name"] for f in ENTRIES["links"]["fields"]][-1] == "enabled"         # take-down switches last
     assert [f["name"] for f in ENTRIES["instagram"]["fields"]][-1] == "enabled"
@@ -192,6 +193,8 @@ NEW = {      # each collection's Required boxes, and a file name the CMS would m
     "specials": ({"name": "Pumpkin Bowl"}, "pumpkin-bowl"),
     "events": ({"title": "Saturday run club", "date": "2026-11-07"}, "2026-11-07-saturday-run-club"),
     "albums": ({"title": "Summer pop-ups"}, "summer-pop-ups"),
+    "locations": ({"name": "Layers Oakland", "street": "1 Broadway", "city": "Oakland", "region": "California",
+                   "postal_code": "94607"}, "layers-oakland"),
     "custom-pages": ({"title": "Gift ideas", "address": "gift-ideas"}, "gift-ideas"),
 }
 
@@ -238,6 +241,6 @@ def test_the_handbook_uses_the_editors_words():
     text = (ROOT / "docs" / "HANDBOOK.md").read_text(encoding="utf-8")
     assert not [w for w in RETIRED if w in text], [w for w in RETIRED if w in text]
     for label in (C.ALT_LABEL, C.SEO_LABEL, "Google title", "Google description", "First day shown",
-                  "Last day shown", "Start time", "Order button text", "Note instead of a button", "Top photo",
+                  "Last day shown", "Start time", "Order button text", "Note instead of a button", "Moving photos",
                   "Green button", "Menu items", "Name in the menu"):
         assert f"**{label}**" in text, f"the handbook should name “{label}”"

@@ -8,8 +8,8 @@ problem in plain English.
 
 Each problem is a dict:
 
-  {"level": "error" | "warning", "where": "Opening hours",
-   "field": "Saturday → Opens", "message": "…how to fix it…", "file": "content/hours.json"}
+  {"level": "error" | "warning", "where": "Event: Wednesday run",
+   "field": "Start time", "message": "…how to fix it…", "file": "content/events/wednesday-run.json"}
 
 "where" and "field" use the labels the CMS shows (they come from the schemas in
 tools/content.py, which .pages.yml mirrors). Files are checked as the build
@@ -295,46 +295,6 @@ def label_of(schema, key):
 # ---------------------------------------------------------------------------
 # Checks that look at more than one field
 # ---------------------------------------------------------------------------
-def check_hours(d, v):
-    weekly = d.get("weekly")
-    if isinstance(weekly, dict):
-        for day in hours.DAYS:
-            x = weekly.get(day)
-            if not isinstance(x, dict) or x.get("closed") is True:
-                continue
-            label = day.capitalize()
-            o, c = x.get("open", ""), x.get("close", "")
-            if not (isinstance(o, str) and o.strip()):
-                v.error([label, "Opens"], f"{label} needs an opening time — or switch on "
-                                                         "“Closed all day”.")
-            if not (isinstance(c, str) and c.strip()):
-                v.error([label, "Closes"], f"{label} needs a closing time — or switch on "
-                                                          "“Closed all day”.")
-            if _mins(o) is not None and _mins(c) is not None and _mins(c) <= _mins(o):
-                v.error([label, "Opens"],
-                        f"{label}’s opening time ({o}) is not before its closing time ({c}). Check the times "
-                        "— they use the 24-hour clock, so 6pm is 18:00.")
-    seen = {}
-    for i, s in enumerate(d.get("special") or [] if isinstance(d.get("special"), list) else []):
-        if not isinstance(s, dict):
-            continue
-        label = C.SCHEMAS["hours"]["special"].item_label(i, s)     # as the schema names it: number + summary
-        date = _date(s.get("date"))
-        if date and date in seen:
-            v.error([label, "Date"], f"{s['date']} is listed twice in special hours (also as special hours "
-                                     f"{seen[date]}). Keep one.")
-        if date:
-            seen[date] = i + 1
-        if s.get("closed") is True:
-            continue
-        o, c = s.get("open", ""), s.get("close", "")
-        if not (isinstance(o, str) and o.strip()) or not (isinstance(c, str) and c.strip()):
-            v.error([label, "Opens"], "Give both an opening and a closing time — or switch on “Closed all day”.")
-        elif _mins(o) is not None and _mins(c) is not None and _mins(c) <= _mins(o):
-            v.error([label, "Opens"], f"The opening time ({o}) is not before the closing time ({c}). Check the "
-                                      "times — they use the 24-hour clock, so 6pm is 18:00.")
-
-
 def check_window(d, v, schema, start_key="starts", end_key="ends", today=None):
     """A start date and an end date (the announcement's, a special's), named
     with the schema's labels ("First day shown", "Last day shown")."""
@@ -589,6 +549,29 @@ def check_page_photos(key, data, schema, v, specs):
                         full_width=spec.get("widths") == "full", spot=spec["content"])
 
 
+def check_home_slides(data, schema, v):
+    """The moving photos at the top of the homepage, against their tall crop."""
+    node = schema["hero"].fields["slides"]
+    for i, s in enumerate(data["hero"]["slides"] if isinstance(data.get("hero"), dict)
+                          and isinstance(data["hero"].get("slides"), list) else []):
+        if not isinstance(s, dict) or not (isinstance(s.get("image"), str) and s["image"].strip()):
+            continue
+        zoom = s.get("zoom", "auto")
+        v.check_fit([schema["hero"].label, node.item_label(i, s), "Photo"], s["image"], C.HOME_SLIDE[0],
+                    zoom if isinstance(zoom, str) else "auto", spot=f"pages/home:hero.slides.{i}")
+
+
+def check_home_order(data, schema, v):
+    """"Order ahead": a category that isn't Coming soon needs its link."""
+    node = schema["order"].fields["categories"]
+    cats = data["order"]["categories"] if isinstance(data.get("order"), dict) else []
+    for i, c in enumerate(cats if isinstance(cats, list) else []):
+        if isinstance(c, dict) and c.get("coming_soon") is not True and not _str(c, "link"):
+            v.warning([schema["order"].label, node.item_label(i, c), "Link"],
+                      "This category has no link, so it’s shown without one. Paste its page in the Square store, "
+                      "or switch on “Coming soon”.")
+
+
 def check_sections(key, data, schema, v):
     """A page's "More sections" (and the sections of a page of her own): a
     text section with nothing in it, a button's words without its link (or
@@ -828,7 +811,7 @@ def validate(root=ROOT, today=None):
         by_key[key] = data
         coll = key.split("/", 1)[0] if "/" in key and not key.startswith("pages/") else None
         shown, note = True, DRAFT_NOTE
-        if key.startswith("pages/") or coll in ("specials", "events", "albums", "custom-pages"):
+        if key.startswith("pages/") or coll in ("specials", "events", "albums", "locations", "custom-pages"):
             shown = data.get("published", True) is not False
         elif key in ("announcement", "instagram"):
             shown = data.get("enabled") is True
@@ -850,11 +833,12 @@ def validate(root=ROOT, today=None):
             f.check(data[k], v, [f.label] if getattr(f, "in_path", True) else [])
         v.at = []
         check_page_photos(key, data, schema, v, specs)
+        if key == "pages/home":
+            check_home_slides(data, schema, v)
+            check_home_order(data, schema, v)
         check_sections(key, data, schema, v)
         if key == "site":
             check_site(data, v)
-        elif key == "hours":
-            check_hours(data, v)
         elif key == "announcement":
             check_announcement(data, v, today)
         elif key == "instagram":

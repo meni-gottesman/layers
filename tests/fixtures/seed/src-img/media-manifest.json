@@ -99,24 +99,64 @@
    1280
   ]
  },
- "home/hero": {
-  "aspect": 1.6,
-  "fp": "74287066c09cf19b7d19",
+ "home/slide-1": {
+  "aspect": 0.8,
+  "fp": "370c3b4b765fb824d1b1",
   "widths": [
+   480,
+   720,
    960,
-   1440,
-   1920,
-   2560
+   1280
   ]
  },
- "home/hero-m": {
-  "aspect": 0.75,
-  "fp": "e4cbc29fd48e2b6a58ad",
+ "home/slide-2": {
+  "aspect": 0.8,
+  "fp": "c594e9fdbdd315fe2ab6",
   "widths": [
-   640,
+   480,
+   720,
    960,
-   1280,
-   1440
+   1280
+  ]
+ },
+ "home/slide-3": {
+  "aspect": 0.8,
+  "fp": "8d90ba52bf7e766f3e18",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
+ "home/slide-4": {
+  "aspect": 0.8,
+  "fp": "38dd80d169ded137a096",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
+ "home/slide-5": {
+  "aspect": 0.8,
+  "fp": "b01d3cd5de8963eba690",
+  "widths": [
+   480,
+   720,
+   960,
+   1176
+  ]
+ },
+ "home/slide-6": {
+  "aspect": 0.8,
+  "fp": "d1792ccbfc2d94d9d5c1",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
   ]
  },
  "home/smoothies": {
@@ -127,16 +167,6 @@
    960,
    1440,
    1920
-  ]
- },
- "home/visit": {
-  "aspect": 2.333,
-  "fp": "2f76ad96dc5ca054b335",
-  "widths": [
-   960,
-   1440,
-   1920,
-   2560
   ]
  },
  "instagram/1": {
@@ -173,6 +203,16 @@
    480,
    720,
    960
+  ]
+ },
+ "locations/layers-berkeley": {
+  "aspect": 0.8,
+  "fp": "42fcf3f06a8de7235fa2",
+  "widths": [
+   640,
+   960,
+   1440,
+   1920
   ]
  },
  "menu/balance-bowl": {
