@@ -1166,6 +1166,10 @@ section.menu-group{scroll-margin-top:calc(var(--header-h) + 64px)}
 .essay .ed-label small{display:block;margin-top:4px;font:400 14px/1.5 var(--display);letter-spacing:0;text-transform:none;color:var(--stone)}
 
 /* ---- Menu ---------------------------------------------------------------- */
+.menu-rules{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;list-style:none;padding:0;margin:22px auto 0;max-width:760px;font-size:14px;letter-spacing:.02em}
+.menu-rules li+li::before{content:"·";margin:0 10px;opacity:.5}
+.menu-rules a{color:var(--sage);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .2s}
+.menu-rules a:hover,.menu-rules a:focus-visible{border-bottom-color:currentColor}
 .menu-head .menu__note{justify-content:center;margin:18px auto 0}
 .chiprail{background:rgba(229,224,216,.94);border-bottom:1px solid var(--sand)}
 .chip{border-radius:0;font:500 13px var(--display);font-stretch:var(--narrow);letter-spacing:.1em;text-transform:uppercase}

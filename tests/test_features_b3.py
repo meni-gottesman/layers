@@ -176,7 +176,7 @@ def test_brand_page_downloads_exist():
         assert f'href="/assets/qr/{name}.svg" download="layers-qr-{name}.svg"' in html
         assert f'href="/assets/qr/{name}.png" download="layers-qr-{name}.png"' in html
     assert 'href="/assets/img/wordmark-green.png" download="layers-wordmark-green.png"' in html
-    assert "300 × 129 px" in html and "fonts.google.com/specimen/Spectral" in html
+    assert "1512 × 640 px" in html and "fonts.google.com/specimen/Spectral" in html
     assert "fonts.google.com/specimen/Hanken+Grotesk" in html and "Archivo" not in html
     assert 'href="/photo-prep"' in html
 

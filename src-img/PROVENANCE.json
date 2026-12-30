@@ -437,5 +437,10 @@
   "06-partners/pique-03.jpg": "Google Drive folder 'Layers x Piqueberkeley', IMG_3997 2.JPG",
   "06-partners/pique-04.jpg": "Google Drive folder 'Layers x Piqueberkeley', IMG_4002 2.JPG",
   "06-partners/sigma-kappa-rooftop.jpg": "Crop (sky trimmed) of albums/03-community/06.jpg, Sigma Kappa rooftop yoga"
+ },
+ "restored": {
+  "incoming-2026-12/team/IMG_6448-restored.jpg": "Clean-up of incoming-2026-12/team/IMG_6448.jpg (blur, noise, exposure) with an AI image editor; same moment, people and objects, nothing added or removed",
+  "incoming-2026-12/runclub/use-this-first-storefront-dusk-restored.jpg": "Clean-up of incoming-2026-12/runclub/use-this-first-storefront-dusk.jpg (blur, noise, exposure) with an AI image editor; same moment, people and objects, nothing added or removed",
+  "albums/01-behind-the-counter/04-restored.jpg": "Clean-up of albums/01-behind-the-counter/04.jpg (blur, noise, exposure) with an AI image editor; same moment, people and objects, nothing added or removed"
  }
 }

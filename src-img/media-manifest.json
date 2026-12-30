@@ -101,12 +101,11 @@
  },
  "home/slide-1": {
   "aspect": 0.8,
-  "fp": "b1a89d5c8c24d34afc1b",
+  "fp": "1b07095b6e0f7671aafc",
   "widths": [
    480,
    720,
-   960,
-   1280
+   960
   ]
  },
  "home/slide-2": {
@@ -338,6 +337,13 @@
    720,
    960,
    1440
+  ]
+ },
+ "site/share": {
+  "aspect": 1.9048,
+  "fp": "da0677681e5f5dae693e",
+  "widths": [
+   1200
   ]
  },
  "story/journey": {

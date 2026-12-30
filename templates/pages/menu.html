@@ -20,6 +20,14 @@
   <div class="ed-ctas">
     <a class="btn btn--sage" href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">{{ page.order_label }}{{ icons.sq_hint() }}</a>
   </div>
+{#- The house rules from How We Make It, where people choose what to buy.
+    Edited there (How We Make It › principles), so both pages always agree. #}
+{%- set rules = pages.how.pillars | selectattr("name") | list %}
+{%- if rules %}
+  <ul class="menu-rules" aria-label="How every Layers recipe is made">
+{%- for p in rules %}<li><a href="/how-we-make-it" title="{{ p.description }}">{{ p.name }}</a></li>{% endfor %}
+  </ul>
+{%- endif %}
 </header>
 {% if specials_menu %}
 {# Limited-time specials ("Show on the menu"), above the Square menu #}

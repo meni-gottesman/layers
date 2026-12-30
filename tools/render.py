@@ -751,7 +751,7 @@ class Site:
               "areaServed": {"@type": "City", "name": b["city"]},
               "url": f"{SITE_URL}/", "menu": f"{SITE_URL}/menu", "hasMenu": {"@id": f"{SITE_URL}/menu#menu"},
               "logo": f"{SITE_URL}/assets/img/face-mark.png",
-              "image": self._hero_image(),
+              "image": list(dict.fromkeys([self._share_image(), self._hero_image()])),
               "acceptsReservations": False,
               "sameAs": [url for _, url in self._social_links()],
               "potentialAction": {"@type": "OrderAction",
