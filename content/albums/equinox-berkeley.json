@@ -1,7 +1,37 @@
 {
-  "published": false,
+  "published": true,
   "title": "Layers × Equinox Berkeley",
   "page": "community",
+  "photos": [
+    {
+      "image": "src-img/albums/06-partners/equinox-01.jpg",
+      "alt": "The brushed-steel Equinox sign above the club entrance on a sunny day, framed by fresh spring leaves"
+    },
+    {
+      "image": "src-img/albums/06-partners/equinox-02.jpg",
+      "alt": "Two Layers team members set up the sampling table inside Equinox Berkeley, with Recovery Bowl and Her Power posters beside it"
+    },
+    {
+      "image": "src-img/albums/06-partners/equinox-03.jpg",
+      "alt": "Members in workout clothes line up, smiling, at the Layers table under the open staircase at Equinox"
+    },
+    {
+      "image": "src-img/albums/06-partners/equinox-04.jpg",
+      "alt": "A Layers team member points out the energy bites to a member holding a camera, treadmills behind them"
+    },
+    {
+      "image": "src-img/albums/06-partners/equinox-05.jpg",
+      "alt": "Two Layers posters on easels: 40 g plant-protein Recovery Bowl and the Her Power smoothie made with Cal Women’s Rugby"
+    },
+    {
+      "image": "src-img/albums/06-partners/equinox-06.jpg",
+      "alt": "The Layers pop-up in the bright Equinox atrium, a team member serving energy bites with tongs"
+    },
+    {
+      "image": "src-img/albums/06-partners/equinox-07.jpg",
+      "alt": "Close-up of tongs lifting a matcha energy bite from a wooden board of chocolate and matcha bites"
+    }
+  ],
   "cover_focus": "auto",
   "order": 6
 }

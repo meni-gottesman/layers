@@ -262,7 +262,7 @@
   "slug": "community",
   "title": "Around Berkeley",
   "page": "day",
-  "count": 10,
+  "count": 8,
   "cover": "/assets/albums/community/cover",
   "cover_widths": [
    480,
@@ -303,39 +303,25 @@
     "small": "/assets/albums/community/05-960",
     "w": 960,
     "h": 1280,
-    "alt": "Sigma Kappa rooftop yoga class mid-flow in Warrior II: rows of women with arms extended on colorful mats"
+    "alt": "Four young women sit around a small black table inside Layers, smiling at camera and holding layered açaí-style bowls in clear cups"
    },
    {
     "src": "/assets/albums/community/06-960",
     "small": "/assets/albums/community/06-960",
     "w": 960,
     "h": 1280,
-    "alt": "Rooftop yoga session with the Sigma Kappa sorority: about 20 women lie prone on mats while an instructor in an orange beanie walks between them"
+    "alt": "Four women from the Layers team stand arm-in-arm on the sidewalk in front of the white stucco Layers storefront"
    },
    {
     "src": "/assets/albums/community/07-960",
     "small": "/assets/albums/community/07-960",
     "w": 960,
     "h": 1280,
-    "alt": "Four young women sit around a small black table inside Layers, smiling at camera and holding layered açaí-style bowls in clear cups"
+    "alt": "Two smiling young women in white tank tops and denim stand arm in arm in front of the white Layers storefront"
    },
    {
     "src": "/assets/albums/community/08-960",
     "small": "/assets/albums/community/08-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Four women from the Layers team stand arm-in-arm on the sidewalk in front of the white stucco Layers storefront"
-   },
-   {
-    "src": "/assets/albums/community/09-960",
-    "small": "/assets/albums/community/09-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Two smiling young women in white tank tops and denim stand arm in arm in front of the white Layers storefront"
-   },
-   {
-    "src": "/assets/albums/community/10-960",
-    "small": "/assets/albums/community/10-960",
     "w": 960,
     "h": 1280,
     "alt": "Two young women hug and smile broadly inside the Layers shop, one in a white running tee and maroon shorts and one in a black crop top"
@@ -553,10 +539,73 @@
   ]
  },
  {
+  "slug": "equinox-berkeley",
+  "title": "Layers × Equinox Berkeley",
+  "page": "community",
+  "count": 7,
+  "cover": "/assets/albums/equinox-berkeley/cover",
+  "cover_widths": [
+   480,
+   720,
+   960
+  ],
+  "photos": [
+   {
+    "src": "/assets/albums/equinox-berkeley/01-1600",
+    "small": "/assets/albums/equinox-berkeley/01-960",
+    "w": 1600,
+    "h": 1200,
+    "alt": "The brushed-steel Equinox sign above the club entrance on a sunny day, framed by fresh spring leaves"
+   },
+   {
+    "src": "/assets/albums/equinox-berkeley/02-1600",
+    "small": "/assets/albums/equinox-berkeley/02-960",
+    "w": 1600,
+    "h": 1200,
+    "alt": "Two Layers team members set up the sampling table inside Equinox Berkeley, with Recovery Bowl and Her Power posters beside it"
+   },
+   {
+    "src": "/assets/albums/equinox-berkeley/03-1600",
+    "small": "/assets/albums/equinox-berkeley/03-960",
+    "w": 1600,
+    "h": 1200,
+    "alt": "Members in workout clothes line up, smiling, at the Layers table under the open staircase at Equinox"
+   },
+   {
+    "src": "/assets/albums/equinox-berkeley/04-1600",
+    "small": "/assets/albums/equinox-berkeley/04-960",
+    "w": 1600,
+    "h": 1200,
+    "alt": "A Layers team member points out the energy bites to a member holding a camera, treadmills behind them"
+   },
+   {
+    "src": "/assets/albums/equinox-berkeley/05-1600",
+    "small": "/assets/albums/equinox-berkeley/05-960",
+    "w": 1600,
+    "h": 1200,
+    "alt": "Two Layers posters on easels: 40 g plant-protein Recovery Bowl and the Her Power smoothie made with Cal Women’s Rugby"
+   },
+   {
+    "src": "/assets/albums/equinox-berkeley/06-960",
+    "small": "/assets/albums/equinox-berkeley/06-960",
+    "w": 960,
+    "h": 1280,
+    "alt": "The Layers pop-up in the bright Equinox atrium, a team member serving energy bites with tongs"
+   },
+   {
+    "src": "/assets/albums/equinox-berkeley/07-960",
+    "small": "/assets/albums/equinox-berkeley/07-960",
+    "w": 960,
+    "h": 1280,
+    "alt": "Close-up of tongs lifting a matcha energy bite from a wooden board of chocolate and matcha bites"
+   }
+  ]
+ },
+ {
   "slug": "pique",
   "title": "Layers × Pique",
   "page": "community",
-  "count": 1,
+  "count": 4,
   "cover": "/assets/albums/pique/cover",
   "cover_widths": [
    480,
@@ -570,6 +619,55 @@
     "w": 960,
     "h": 1280,
     "alt": "Four friends with Layers bowls around a table inside the shop"
+   },
+   {
+    "src": "/assets/albums/pique/02-960",
+    "small": "/assets/albums/pique/02-960",
+    "w": 960,
+    "h": 1280,
+    "alt": "Two friends hold up their Layers açaí bowls inside the shop under the draped ceiling and globe lights"
+   },
+   {
+    "src": "/assets/albums/pique/03-960",
+    "small": "/assets/albums/pique/03-960",
+    "w": 960,
+    "h": 1280,
+    "alt": "Two students in the open doorway of Layers holding a blue smoothie and a berry bowl"
+   },
+   {
+    "src": "/assets/albums/pique/04-960",
+    "small": "/assets/albums/pique/04-960",
+    "w": 960,
+    "h": 1280,
+    "alt": "Two friends smile in the Layers doorway with a strawberry smoothie and an açaí bowl, the shop busy behind them"
+   }
+  ]
+ },
+ {
+  "slug": "sigma-kappa",
+  "title": "Layers × Sigma Kappa",
+  "page": "community",
+  "count": 2,
+  "cover": "/assets/albums/sigma-kappa/cover",
+  "cover_widths": [
+   480,
+   720,
+   960
+  ],
+  "photos": [
+   {
+    "src": "/assets/albums/sigma-kappa/01-960",
+    "small": "/assets/albums/sigma-kappa/01-960",
+    "w": 960,
+    "h": 1280,
+    "alt": "Sigma Kappa rooftop yoga class mid-flow in Warrior II: rows of women with arms extended on colorful mats"
+   },
+   {
+    "src": "/assets/albums/sigma-kappa/02-960",
+    "small": "/assets/albums/sigma-kappa/02-960",
+    "w": 960,
+    "h": 730,
+    "alt": "Rooftop yoga session with the Sigma Kappa sorority: about 20 women lie prone on mats while an instructor in an orange beanie walks between them"
    }
   ]
  }

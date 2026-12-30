@@ -7,10 +7,12 @@
     "postal_code": "94704",
     "cross_streets": "Between Telegraph Ave and Dana St",
     "public_email": "layersjuicebar@gmail.com",
-    "hours_url": "https://www.google.com/maps/search/?api=1&query=2436+Channing+Way,+Berkeley,+CA+94704"
+    "hours_url": "https://maps.google.com/?cid=6451835998707145637"
   },
   "ordering": {
-    "square_url": "https://layerssuperfoodbar.square.site"
+    "square_url": "https://layerssuperfoodbar.square.site",
+    "gift_cards_url": "https://app.squareup.com/gift/MLEWKHPC5TX03/order",
+    "loyalty_url": "https://profile.squareup.com/merchantportal/MLEWKHPC5TX03/loyalty"
   },
   "social": {
     "instagram_handle": "layerssuperfoodbar"
