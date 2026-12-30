@@ -1146,6 +1146,7 @@ SCHEMAS = {
         "footer_tagline": Text("Footer tagline", required=True),
         "signoff_tagline": Text("Sign-off tagline", required=True),
         "analytics": Obj("Analytics", {"cloudflare_web_analytics_token": Text("Cloudflare Web Analytics token")}),
+        "spam_check": Obj("Spam check", {"turnstile_site_key": Text("Cloudflare Turnstile site key")}),
     },
     "announcement": {
         "enabled": Bool("Show the bar"),

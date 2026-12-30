@@ -354,3 +354,15 @@ def test_instagram_tiles_never_blow_up(repo, n, cols, sizes):
     ig = _section(s.render("home"), "ed--instagram")
     assert f"--ig-cols:{cols};" in ig and ig.count('class="ig__item"') == n
     assert f'sizes="{sizes}"' in ig
+
+
+def test_turnstile_widget_only_with_a_site_key(repo):
+    """The server refuses forms without a token once TURNSTILE_SECRET is set,
+    so the page must show the widget whenever the site key is set — and load
+    nothing from Cloudflare while it isn't."""
+    page = render.Site(root=repo, today=TODAY).render("catering")
+    assert "challenges.cloudflare.com" not in page and 'class="form__turnstile' not in page
+    edit(repo, "site.json", lambda d: d.setdefault("spam_check", {}).update(turnstile_site_key="0x4AAAAAAABkMYinukE8nzY"))
+    page = render.Site(root=repo, today=TODAY).render("catering")
+    assert 'data-sitekey="0x4AAAAAAABkMYinukE8nzY"' in page
+    assert 'src="https://challenges.cloudflare.com/turnstile/v0/api.js"' in page

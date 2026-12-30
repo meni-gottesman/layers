@@ -165,16 +165,19 @@ def test_the_most_used_comes_first():
     assert item[:2] == ["square_name", "display_name"] and item[-1] == "square_id"
 
 
-def test_analytics_is_hidden_but_kept():
-    """The manager never needs it, so it's out of sight — but still declared,
-    so a save keeps the developer's token."""
+def test_developer_settings_are_hidden_but_kept():
+    """The manager never needs them (analytics token, spam-check site key), so
+    they're out of sight at the end — but still declared, so a save keeps the
+    developer's values."""
     site = ENTRIES["site"]
-    (an,) = [f for f in site["fields"] if f["name"] == "analytics"]
-    assert an.get("hidden") is True and site["fields"][-1] is an
+    assert [f["name"] for f in site["fields"][-2:]] == ["analytics", "spam_check"]
+    assert all(f.get("hidden") is True for f in site["fields"][-2:])
     data = json.loads((ROOT / "tests" / "fixtures" / "seed" / "content" / "site.json").read_text())
     data["analytics"] = {"cloudflare_web_analytics_token": "0123456789abcdef0123456789abcdef"}
+    data["spam_check"] = {"turnstile_site_key": "0x4AAAAAAABkMYinukE8nzY"}
     text, problems = N.save(data, site, CMS, TODAY)
-    assert not problems and json.loads(text)["analytics"] == data["analytics"]
+    out = json.loads(text)
+    assert not problems and out["analytics"] == data["analytics"] and out["spam_check"] == data["spam_check"]
 
 
 # ---------------------------------------------------------------------------

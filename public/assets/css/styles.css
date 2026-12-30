@@ -2151,3 +2151,9 @@ a.arrow-row:hover .icon-arrow{transform:translate(2px,-2px)}
 .album-grids .album-grid + .album-grid{margin-top:clamp(40px,6vw,80px)}
 .ed-section-title{font-size:clamp(28px,3.4vw,44px);line-height:1.1}
 .visit-facts h3{font-size:22px;line-height:1.2}
+
+/* Client rules (Dec 29): navigation in Hanken Grotesk; sentence case, with
+   uppercase only for small labels. */
+.drawer__nav a{font:500 22px/1.2 var(--sans);letter-spacing:-.005em}
+.chapter__line{font:400 clamp(24px,2.6vw,34px)/1.2 var(--serif);font-stretch:normal;
+  text-transform:none;letter-spacing:-.01em}

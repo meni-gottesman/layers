@@ -379,6 +379,9 @@ SPECIAL_PATTERNS = {
                                       "https://instagram.com/x", "a" * 31, "a b", "@"]),
     r"^$|^[0-9a-fA-F]{32}$": (lambda s: _site_error("analytics", "cloudflare_web_analytics_token", s),
                                ["0123456789abcdef0123456789ABCDEF", "0123456789abcdef", "g" * 32, "a" * 33]),
+    r"^$|^0x[0-9A-Za-z_-]{8,64}$": (lambda s: _site_error("spam_check", "turnstile_site_key", s),
+                                     ["0x4AAAAAAABkMYinukE8nzY", "0x4AAA", "4AAAAAAABkMYinukE8nzY", "0x" + "a" * 65,
+                                      "0x4AAAAAAA BkMY", "0x" + "a" * 64]),
     r"^$|^\$?[0-9]{1,3}(\.[0-9]{2})?$": (_price_error, ["9.50", "$9.50", "12", "1234", "9.5", "$", "nine",
                                                         "9.505", "$100.00"]),
     # the validator checks these stripped (a pasted link's spaces don't count)

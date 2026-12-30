@@ -242,7 +242,7 @@ then add yourself under Members.
    | `CATERING_TO` | Secret | the inbox catering inquiries go to |
    | `CATERING_FROM` | Text | the verified sender address at the email provider |
    | `RESEND_API_KEY` | Secret | the email provider's key |
-   | `TURNSTILE_SECRET` | Secret | recommended: blocks bots on the form |
+   | `TURNSTILE_SECRET` | Secret | recommended: blocks bots on the form. Set it **together with** the site key in `content/site.json` → `"spam_check": {"turnstile_site_key": "0x…"}` (Cloudflare → Turnstile → add the site's hostname). With the secret but no site key, every form is refused. |
    | `SQUARE_ACCESS_TOKEN` | Secret | optional: live sold-out labels (§5) |
    | `RATE_LIMIT` | KV binding | optional: per-visitor throttling of the form |
    | `MENU_TTL` | Text | optional: seconds the live menu is cached (default 300) |

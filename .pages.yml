@@ -1930,6 +1930,20 @@ content:
             pattern:
               regex: '^$|^[0-9a-fA-F]{32}$'
               message: "A Cloudflare Web Analytics token is 32 letters and numbers (0–9, a–f)."
+      # The catering form's spam check (docs/SETUP.md §4). Set together with the
+      # TURNSTILE_SECRET binding: the server refuses forms without a token
+      # once the secret is set.
+      - name: spam_check
+        label: Spam check
+        type: object
+        hidden: true
+        fields:
+          - name: turnstile_site_key
+            label: Cloudflare Turnstile site key
+            type: string
+            pattern:
+              regex: '^$|^0x[0-9A-Za-z_-]{8,64}$'
+              message: "A Turnstile site key starts with 0x, then letters and numbers. Copy it again from Cloudflare → Turnstile."
 
 # ---------------------------------------------------------------------------
 # Buttons in the CMS sidebar. Each starts a workflow in .github/workflows/ on

@@ -350,6 +350,12 @@ def check_site(d, v):
         v.error(path_of(site, "analytics.cloudflare_web_analytics_token"),
                 "This doesn’t look like a Cloudflare Web Analytics token, which is 32 letters and numbers "
                 "(0–9, a–f). Copy it again from Cloudflare → Web Analytics → your site.")
+    sc = d.get("spam_check") if isinstance(d.get("spam_check"), dict) else {}
+    key = _str(sc, "turnstile_site_key")
+    if key and not re.fullmatch(r"0x[0-9A-Za-z_-]{8,64}", key):
+        v.error(path_of(site, "spam_check.turnstile_site_key"),
+                "This doesn’t look like a Turnstile site key, which starts with 0x, then letters and numbers. "
+                "Copy it again from Cloudflare → Turnstile → your site.")
 
 
 def check_announcement(d, v, today):

@@ -697,7 +697,8 @@
           event_date:  form.elements.event_date.value,
           guest_count: form.elements.guest_count.value,
           message:     form.elements.message.value.trim(),
-          company:     form.elements.company.value   // honeypot
+          company:     form.elements.company.value,  // honeypot
+          'cf-turnstile-response': (form.querySelector('[name="cf-turnstile-response"]') || {}).value || ''
         })
       })
         .then(function (r) {
@@ -706,6 +707,8 @@
         })
         .then(function (res) {
           submit.removeAttribute('data-busy');
+          // a Turnstile token works once: get a fresh one for the next send
+          if (window.turnstile && $('.cf-turnstile', form)) window.turnstile.reset($('.cf-turnstile', form));
           if (res.ok) {
             form.reset();
             say('Thank you — your inquiry is on its way. We’ll reply within 1–2 business days.', 'ok');
@@ -716,6 +719,7 @@
         })
         .catch(function () {
           submit.removeAttribute('data-busy');
+          if (window.turnstile && $('.cf-turnstile', form)) window.turnstile.reset($('.cf-turnstile', form));
           say('Network error — please try again, or reach us on Instagram.', 'err');
         });
     });

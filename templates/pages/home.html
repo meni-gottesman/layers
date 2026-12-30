@@ -76,7 +76,7 @@
 {% if photos %}
   <ul class="runclub__photos runclub__photos--{{ photos|length }}" role="list"{{ edit_attr(edit_url("albums"), "Edit the Run Club photos (Photo albums: the first Run Club album is the latest run)") }}>
 {% for p in photos %}
-    <li><picture><source type="image/webp" srcset="{{ p.small }}.webp 960w, {{ p.src }}.webp {{ p.w }}w" sizes="(max-width: 720px) 50vw, 25vw"><img src="{{ p.small }}.jpg" srcset="{{ p.small }}.jpg 960w, {{ p.src }}.jpg {{ p.w }}w" sizes="(max-width: 720px) 50vw, 25vw" width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.alt }}" loading="lazy" decoding="async"></picture></li>
+    <li><picture><source type="image/webp" srcset="{% if p.src != p.small %}{{ p.small }}.webp 960w, {% endif %}{{ p.src }}.webp {{ p.w }}w" sizes="(max-width: 720px) 50vw, 25vw"><img src="{{ p.small }}.jpg" srcset="{% if p.src != p.small %}{{ p.small }}.jpg 960w, {% endif %}{{ p.src }}.jpg {{ p.w }}w" sizes="(max-width: 720px) 50vw, 25vw" width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.alt }}" loading="lazy" decoding="async"></picture></li>
 {% endfor %}
   </ul>
 {% endif %}
