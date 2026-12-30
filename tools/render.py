@@ -132,7 +132,7 @@ HERO_MEDIA_NARROW = "(max-width: 720px), (orientation: portrait) and (max-width:
 # root, every other page is <out>/index.html so clean URLs work on any host).
 #   header   "hero" = transparent over a full-bleed hero, solid on scroll (Home);
 #            "static" = solid from the top (every other page)
-#   signoff  False omits the brand sign-off band above the footer (Home)
+#   signoff  True adds the brand sign-off band above the footer (off: the footer closes every page)
 #   preload  [(slot, target width, sizes, media)] hero images to preload
 PAGE_CONFIG = {
     "home": {"content": "pages/home", "out": "index", "template": "home", "nav": "home",
@@ -188,7 +188,7 @@ PAGE_CONFIG = {
                       "description": "Order Layers smoothies and bowls online for pickup at 2436 Channing Way, "
                                      "Berkeley. Ordering and payment run securely through Square."}},
 }
-CONFIG_DEFAULTS = {"header": "static", "signoff": True, "noindex": False, "preload": [],
+CONFIG_DEFAULTS = {"header": "static", "signoff": False, "noindex": False, "preload": [],
                    "analytics": True, "tool": False}
 # A page of the manager's own (content/custom-pages/<address>.json) is added
 # to the site's pages as "custom/<address>" with these settings

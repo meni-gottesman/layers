@@ -798,7 +798,7 @@ files. The ones on this page are sized for screens and social posts.
 - **Ordering links**: **Square store link** (every Order button opens it), **DoorDash link** and **Uber Eats link** (when filled in, they show on the Visit page as "Delivery: DoorDash · Uber Eats" and as buttons on Link in bio).
   **Shop link**: the Shop button at the top of every page; while it's empty the button says *Shop (coming soon)* and does nothing. **Gift cards link** and **Loyalty link**: your Square pages; once filled in, *Gift cards* and *Loyalty* appear in the menu.
 - **Social media**: the Instagram handle (just the name, without @) and links to TikTok, Facebook, Yelp and Google. Each shows in the footer under *Follow us* once it's filled in (TikTok is empty for now, so it's hidden).
-- **Footer tagline**: the line at the top of the green footer card. **Sign-off tagline**: the line in the small card above the footer on the inner pages.
+- **Footer tagline**: the line at the top of the green footer card.
 - **Google and shared links**: the **Default Google description** (see [How a page shows up in Google](#how-a-page-shows-up-in-google)) and **Photo for shared links**, the photo shown when someone shares a link to the site. Empty means the homepage's first moving photo; a wide photo works best.
 
 Visitor statistics are set up by your website developer, so they aren't on

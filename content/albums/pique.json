@@ -4,20 +4,20 @@
   "page": "community",
   "photos": [
     {
-      "image": "src-img/originals/pique-table-bowls.jpg",
-      "alt": "Four friends with Layers bowls around a table inside the shop"
-    },
-    {
-      "image": "src-img/albums/06-partners/pique-02.jpg",
-      "alt": "Two friends hold up their Layers açaí bowls inside the shop under the draped ceiling and globe lights"
-    },
-    {
       "image": "src-img/albums/06-partners/pique-03.jpg",
       "alt": "Two students in the open doorway of Layers holding a blue smoothie and a berry bowl"
     },
     {
+      "image": "src-img/originals/pique-table-bowls.jpg",
+      "alt": "Four friends with Layers bowls around a table inside the shop"
+    },
+    {
       "image": "src-img/albums/06-partners/pique-04.jpg",
       "alt": "Two friends smile in the Layers doorway with a strawberry smoothie and an açaí bowl, the shop busy behind them"
+    },
+    {
+      "image": "src-img/albums/06-partners/pique-02.jpg",
+      "alt": "Two friends hold up their Layers açaí bowls inside the shop under the draped ceiling and globe lights"
     }
   ],
   "cover_focus": "auto",

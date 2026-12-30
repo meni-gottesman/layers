@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css?v=6ca8b84f26">
+<link rel="stylesheet" href="/assets/css/styles.css?v=4745624173">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Restaurant", "@id": "https://layerssuperfoodbar.com/#business", "name": "Layers Superfood Bar", "description": "Layers Superfood Bar — real food, functional fuel. Smoothies and bowls made fresh at 2436 Channing Way, Berkeley.", "servesCuisine": ["Smoothies", "Açaí bowls", "Superfood bowls", "Healthy food"], "address": {"@type": "PostalAddress", "streetAddress": "2436 Channing Way", "addressLocality": "Berkeley", "addressRegion": "CA", "postalCode": "94704", "addressCountry": "US"}, "geo": {"@type": "GeoCoordinates", "latitude": 37.86674, "longitude": -122.2594}, "areaServed": {"@type": "City", "name": "Berkeley"}, "url": "https://layerssuperfoodbar.com/", "menu": "https://layerssuperfoodbar.com/menu", "hasMenu": {"@id": "https://layerssuperfoodbar.com/menu#menu"}, "logo": "https://layerssuperfoodbar.com/assets/img/face-mark.png", "image": ["https://layerssuperfoodbar.com/assets/img/site/share-1200.jpg", "https://layerssuperfoodbar.com/assets/img/home/slide-1-960.jpg"], "acceptsReservations": false, "sameAs": ["https://www.instagram.com/layerssuperfoodbar/"], "potentialAction": {"@type": "OrderAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://layerssuperfoodbar.square.site", "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"]}, "deliveryMethod": "https://schema.org/OnSitePickup"}, "priceRange": "$2–$16", "hasMap": "https://maps.google.com/?cid=6451835998707145637", "email": "layersjuicebar@gmail.com"}, {"@type": "WebSite", "@id": "https://layerssuperfoodbar.com/#website", "url": "https://layerssuperfoodbar.com/", "name": "Layers Superfood Bar", "inLanguage": "en-US", "publisher": {"@id": "https://layerssuperfoodbar.com/#business"}}, {"@type": "AboutPage", "@id": "https://layerssuperfoodbar.com/story#webpage", "url": "https://layerssuperfoodbar.com/story", "name": "Our Story | Layers Superfood Bar, Berkeley", "isPartOf": {"@id": "https://layerssuperfoodbar.com/#website"}, "about": {"@id": "https://layerssuperfoodbar.com/#business"}, "inLanguage": "en-US", "primaryImageOfPage": "https://layerssuperfoodbar.com/assets/img/site/share-1200.jpg", "description": "How Layers began and how every smoothie and bowl is made: whole ingredients, no ice, no added water, no refined sugar or syrups, house-made bases.", "breadcrumb": {"@id": "https://layerssuperfoodbar.com/story#breadcrumb"}}, {"@type": "BreadcrumbList", "@id": "https://layerssuperfoodbar.com/story#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://layerssuperfoodbar.com/"}, {"@type": "ListItem", "position": 2, "name": "Our Story", "item": "https://layerssuperfoodbar.com/story"}]}]}</script>
 </head>
 <body class="page-story" data-edit-root="https://app.pagescms.org/meni-gottesman/layers/main" data-edit-page="https://app.pagescms.org/meni-gottesman/layers/main/file/story">
@@ -31,7 +31,7 @@
 
 <header id="site-header" class="hdr header header--static" data-state="solid">
   <div class="hdr__inner">
-    <button id="m-burger" class="hdr__menu" type="button" aria-label="Open menu" popovertarget="m-drawer" aria-controls="m-drawer">
+    <button id="m-burger" class="hdr__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="m-drawer">
       <span class="hdr__menu-icon" aria-hidden="true"><span></span><span></span></span>
       <span class="hdr__menu-word" aria-hidden="true">Menu</span>
     </button>
@@ -47,10 +47,10 @@
 </header>
 
 <div id="m-scrim" class="drawer-scrim" hidden></div>
-<aside id="m-drawer" class="drawer" aria-label="Menu" popover>
+<aside id="m-drawer" class="drawer" aria-label="Menu" aria-hidden="true" hidden>
   <div class="drawer__head">
     <a class="drawer__home" href="/"><img src="/assets/img/wordmark-green.png" alt="Layers Superfood Bar, home" width="110" height="47"></a>
-    <button id="m-close" class="drawer__close" type="button" aria-label="Close menu" popovertarget="m-drawer" popovertargetaction="hide">
+    <button id="m-close" class="drawer__close" type="button" aria-label="Close menu">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
   </div>
@@ -81,7 +81,7 @@
 
 <header class="story-head" data-edit="https://app.pagescms.org/meni-gottesman/layers/main/file/story" data-edit-label="Edit the title">
   <p class="eyebrow">Our Story</p>
-  <h1 class="story-head__title">The Layers Story</h1>
+  <h1 class="story-head__title">The Layers story</h1>
 </header>
 
 <div class="ed-row ed-row--2" data-edit="https://app.pagescms.org/meni-gottesman/layers/main/file/story" data-edit-label="Edit the opening photos (in the editor: Photos)">
@@ -91,7 +91,7 @@
 
 <article class="chapter" aria-labelledby="ch-1" data-edit="https://app.pagescms.org/meni-gottesman/layers/main/file/story" data-edit-label="Edit chapter 1">
   <span class="chapter__num">01</span>
-  <h2 id="ch-1" class="chapter__title">Founder’s Story</h2>
+  <h2 id="ch-1" class="chapter__title">Founder’s story</h2>
   <div class="prose">
     <p class="prose__lead">Layers began with Nanno’s personal journey of learning what health really means.</p>
     <p>What started as an interest in fitness gradually became a deeper understanding of how food, movement, sleep, recovery, and everyday habits work together. Living in New York introduced her to a broader wellness culture, but also made her question what “healthy” really meant when products could look healthy while still containing ingredients she would not choose for herself.</p>
@@ -104,7 +104,7 @@
 
 <article class="chapter" aria-labelledby="ch-2" data-edit="https://app.pagescms.org/meni-gottesman/layers/main/file/story" data-edit-label="Edit chapter 2">
   <span class="chapter__num">02</span>
-  <h2 id="ch-2" class="chapter__title">Why Layers Was Created</h2>
+  <h2 id="ch-2" class="chapter__title">Why Layers was created</h2>
   <div class="prose">
     <p class="prose__lead">Layers was created from a simple belief: healthy food should feel honest.</p>
     <p>We wanted smoothies to taste like real fruit, not fruit diluted with water or ice, or sweetness hidden behind syrups and processed sweeteners. What we say is in the cup should truly be what is in the cup.</p>
@@ -120,7 +120,7 @@
 
 <article class="chapter" aria-labelledby="ch-3" data-edit="https://app.pagescms.org/meni-gottesman/layers/main/file/story" data-edit-label="Edit chapter 3">
   <span class="chapter__num">03</span>
-  <h2 id="ch-3" class="chapter__title">Brand Philosophy</h2>
+  <h2 id="ch-3" class="chapter__title">Brand philosophy</h2>
   <div class="prose">
     <p class="prose__lead">At Layers, we believe wellness is a whole system.</p>
     <p>Food is one part of it, alongside movement, recovery, sleep, connection, and the habits that shape everyday life. That is why Layers is more than a place to eat.</p>
@@ -133,7 +133,7 @@
 
 <article class="chapter" aria-labelledby="ch-4" data-edit="https://app.pagescms.org/meni-gottesman/layers/main/file/story" data-edit-label="Edit chapter 4">
   <span class="chapter__num">04</span>
-  <h2 id="ch-4" class="chapter__title">Our Journey</h2>
+  <h2 id="ch-4" class="chapter__title">Our journey</h2>
   <div class="prose">
     <p class="prose__lead">Layers opened its first location in 2022, built through hands on learning, recipe development, customer conversations, and constant refinement.</p>
     <p>In 2024, the vision for Berkeley began. Instead of simply recreating the original shop, we used the opportunity to evolve Layers by refining the products, curating the space, strengthening the team, and creating a more complete wellness experience.</p>
@@ -149,7 +149,7 @@
 
 <article class="chapter" aria-labelledby="ch-5" data-edit="https://app.pagescms.org/meni-gottesman/layers/main/file/story" data-edit-label="Edit chapter 5">
   <span class="chapter__num">05</span>
-  <h2 id="ch-5" class="chapter__title">How We Make It</h2>
+  <h2 id="ch-5" class="chapter__title">How we make it</h2>
   <div class="prose">
     <p class="prose__lead">At Layers, good food starts with intention.</p>
     <p>We begin with whole ingredients and think carefully about what each one contributes, from flavor and texture to natural sweetness, fiber, nourishment, and function.</p>
@@ -173,18 +173,13 @@
 </div>
 
 <section class="story-close" aria-label="Order" data-edit="https://app.pagescms.org/meni-gottesman/layers/main/file/story" data-edit-label="Edit the closing words and buttons">
-  <h2 class="ed-statement">Real Food. Functional Fuel.</h2>
+  <h2 class="ed-statement">Real food. Functional fuel.</h2>
   <div class="ed-ctas">
     <a class="btn btn--sage" href="https://layerssuperfoodbar.square.site" target="_blank" rel="noopener">Order on Square<span class="sr-only"> (opens Square in a new tab)</span></a>
     <a class="btn btn--line" href="/menu">Explore the menu</a>
   </div>
 </section>
 </main>
-<section class="signoff" aria-label="Layers Superfood Bar" data-edit="https://app.pagescms.org/meni-gottesman/layers/main/file/site" data-edit-label="Edit the sign-off line (Business details)">
-  <img class="signoff__mark" src="/assets/img/face.png" alt="" width="88" height="88" loading="lazy">
-  <p class="signoff__eyebrow">Superfood Bar · 2436 Channing Way, Berkeley</p>
-  <p class="signoff__tagline">Always pure, never watered down.</p>
-</section>
 <footer id="visit-footer" class="foot">
   <div class="foot__card">
     <p class="foot__tagline" data-edit="https://app.pagescms.org/meni-gottesman/layers/main/file/site" data-edit-label="Edit the footer tagline (Business details)">A Berkeley superfood bar. Clean smoothies and bowls, made fresh.</p>
@@ -216,6 +211,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js?v=3a956cebfe" defer></script>
+<script src="/assets/js/main.js?v=66936f9661" defer></script>
 </body>
 </html>

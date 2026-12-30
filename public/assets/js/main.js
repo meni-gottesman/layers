@@ -1,7 +1,13 @@
 /* ============================================================================
    Layers Superfood Bar — site runtime (v2, multi-page)
-   Page content is visible by default. Keep scroll locks and modal cleanup
-   independent of animation frames, which can stall in background tabs.
+   Progressive enhancement throughout: every page is readable and every link
+   works with JS disabled. GSAP is optional; if it fails to load nothing hides.
+
+   Hard-won resilience notes — do not "simplify" these away:
+   - requestAnimationFrame is throttled to ZERO in background tabs, on bfcache
+     restore and in low-power mode, which silently stops GSAP, ScrollTrigger
+     AND IntersectionObserver. Anything that hides content must be recoverable
+     by a plain timer, and anything that locks scroll must not depend on rAF.
    ========================================================================== */
 (function () {
   'use strict';
@@ -47,7 +53,7 @@
       document.body.style.position = '';
       document.body.style.top = '';
       document.body.style.width = '';
-      window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+      window.scrollTo(0, savedScrollY);
     }
   }
 
@@ -93,22 +99,6 @@
   }
 
   /* --------------------------------------------------------------------- */
-  /* A single, deliberate horizontal swipe. Leave vertical scrolling and
-     two-finger zoom to the browser. */
-  function onSwipe(el, action) {
-    var start;
-    el.addEventListener('touchstart', function (e) {
-      start = e.touches.length === 1 ? e.touches[0] : null;
-    }, { passive: true });
-    el.addEventListener('touchcancel', function () { start = null; });
-    el.addEventListener('touchend', function (e) {
-      if (!start) return;
-      var end = e.changedTouches[0], dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
-      start = null;
-      if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.5)) action(dx);
-    }, { passive: true });
-  }
-
   /* 2 · Mobile drawer                                                      */
   /* --------------------------------------------------------------------- */
   function initDrawer() {
@@ -116,30 +106,21 @@
         scrim  = $('#m-scrim'),  close  = $('#m-close');
     if (!burger || !drawer || !scrim) return;
 
-    // The native popover remains usable when scripts are disabled.
-    drawer.hidden = true;
-    drawer.removeAttribute('popover');
-    drawer.setAttribute('role', 'dialog');
-    drawer.setAttribute('aria-modal', 'true');
-    burger.removeAttribute('popovertarget');
-    burger.setAttribute('aria-expanded', 'false');
-    close.removeAttribute('popovertarget');
-    var open = false, hideTimer;
+    var open = false, lastFocus = null;
 
     function setOpen(next) {
       if (next === open) return;
       open = next;
 
       if (next) {
-        clearTimeout(hideTimer);
-        drawer.inert = false;
-        $('.drawer__nav', drawer).scrollTop = 0;
+        lastFocus = document.activeElement;
         drawer.hidden = false; scrim.hidden = false;
         // Forced synchronous reflow, deliberately NOT rAF: with rAF dead the
         // drawer would lock scroll and trap focus while staying off-screen.
         void drawer.offsetWidth;
         drawer.setAttribute('data-open', '');
         scrim.setAttribute('data-open', '');
+        drawer.setAttribute('aria-hidden', 'false');
         burger.setAttribute('aria-expanded', 'true');
         burger.setAttribute('aria-label', 'Close menu');
         lockScroll();
@@ -147,21 +128,20 @@
       } else {
         drawer.removeAttribute('data-open');
         scrim.removeAttribute('data-open');
-        drawer.inert = true;
+        drawer.setAttribute('aria-hidden', 'true');
         burger.setAttribute('aria-expanded', 'false');
         burger.setAttribute('aria-label', 'Open menu');
         unlockScroll();
-        hideTimer = window.setTimeout(function () {
-          drawer.hidden = true; scrim.hidden = true;
-        }, reduceMotion ? 0 : 360);
-        burger.focus({ preventScroll: true });
+        window.setTimeout(function () {
+          if (!open) { drawer.hidden = true; scrim.hidden = true; }
+        }, 340);
+        if (lastFocus) lastFocus.focus();
       }
     }
 
     burger.addEventListener('click', function () { setOpen(!open); });
     if (close) close.addEventListener('click', function () { setOpen(false); });
     scrim.addEventListener('click', function () { setOpen(false); });
-    onSwipe(drawer, function (dx) { if (dx < 0) setOpen(false); });
     $$('[data-drawer]', drawer).forEach(function (a) {
       a.addEventListener('click', function () { setOpen(false); });
     });
@@ -174,130 +154,34 @@
   }
 
   /* --------------------------------------------------------------------- */
-  /* The compositor handles continuous drift. Scrub that same animation
-     during a drag so the transition back to autoplay has no seam. */
+  /* 2b · Home: the slow row of photo cards at the top. It moves by CSS     */
+  /*      (a long, linear drift, styles.css .reel); this adds the pause     */
+  /*      button (WCAG 2.2.2) and stops it while it is off screen. With     */
+  /*      prefers-reduced-motion it never moves: a row you can swipe.        */
+  /* --------------------------------------------------------------------- */
   function initCarousel() {
-    var reel = $('[data-reel]');
-    if (!reel) return;
-    var track = $('.reel__track', reel), btn = $('[data-reel-toggle]', reel);
-    var cards = $$('.reel__card:not(.reel__card--copy)', track);
-    var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    var paused = false, drag = null, frame = 0, drift;
-    var step = 16000, duration = cards.length * step;
-
-    function configure() {
-      cancelAnimationFrame(frame);
-      drag = null;
-      reel.classList.remove('is-dragging');
-      reel.style.setProperty('--reel-time', duration + 'ms');
-      reel.classList.toggle('is-moving', !preference.matches && cards.length > 1 && !!track.getAnimations);
-      drift = track.getAnimations && track.getAnimations()[0];
-      btn.hidden = !drift;
-      if (drift) reel.scrollLeft = 0;
-    }
-    configure();
-    if (preference.addEventListener) preference.addEventListener('change', configure);
-
-    function pause(next) {
-      paused = next;
-      reel.classList.toggle('is-paused', paused);
-      btn.setAttribute('aria-pressed', String(paused));
-      btn.textContent = paused ? 'Play' : 'Pause';
-    }
-    btn.addEventListener('click', function () { pause(!paused); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        reel.classList.toggle('is-offscreen', !entries[0].isIntersecting);
-      }).observe(reel);
-    }
-
-    function seek(time) {
-      drift.currentTime = (time % duration + duration) % duration;
-    }
-    function settle(to) {
-      cancelAnimationFrame(frame);
-      var from = drift.currentTime, start = performance.now();
-      reel.classList.add('is-dragging');
-      function tick(now) {
-        var t = Math.min(1, (now - start) / 440);
-        seek(from + (to - from) * (1 - Math.pow(1 - t, 3)));
-        if (t < 1) frame = requestAnimationFrame(tick);
-        else reel.classList.remove('is-dragging');
+    $$('[data-reel]').forEach(function (reel) {
+      var btn = $('[data-reel-toggle]', reel);
+      var paused = false;
+      function set(next) {
+        paused = next;
+        reel.classList.toggle('is-paused', paused);
+        if (btn) {
+          btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          btn.textContent = paused ? 'Play' : 'Pause';
+        }
       }
-      frame = requestAnimationFrame(tick);
-    }
-    reel.addEventListener('keydown', function (e) {
-      if (!drift || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
-      e.preventDefault();
-      pause(true);
-      settle((Math.round(drift.currentTime / step) + (e.key === 'ArrowLeft' ? -1 : 1)) * step);
-    });
-    track.addEventListener('pointerdown', function (e) {
-      if (!drift || !e.isPrimary || e.button !== 0) return;
-      cancelAnimationFrame(frame);
-      var stride = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
-      drag = { x: e.clientX, time: drift.currentTime, stride: stride, delta: 0 };
-      reel.classList.add('is-dragging');
-      track.setPointerCapture(e.pointerId);
-    });
-    track.addEventListener('pointermove', function (e) {
-      if (!drag || !e.isPrimary) return;
-      drag.delta = drag.x - e.clientX;
-      seek(drag.time + drag.delta / drag.stride * step);
-    });
-    track.addEventListener('lostpointercapture', function () {
-      if (!drag) return;
-      var delta = drag.delta, origin = drag.time;
-      drag = null;
-      if (Math.abs(delta) < 8) {
-        reel.classList.remove('is-dragging');
-        return;
+      if (reduceMotion) { if (btn) btn.hidden = true; return; }
+      reel.classList.add('is-moving');
+      if (btn) {
+        btn.hidden = false;
+        btn.addEventListener('click', function () { set(!paused); });
       }
-      var card = Math.round(drift.currentTime / step);
-      if (Math.abs(delta) > 44 && card % cards.length === Math.round(origin / step) % cards.length) {
-        card += Math.sign(delta);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          reel.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+        }).observe(reel);
       }
-      settle(card * step);
-    });
-  }
-
-  function initMotion() {
-    // Browsers without scroll timelines get a single, small entrance.
-    // Nothing is hidden or moved until it actually enters the viewport.
-    if (!reduceMotion && 'IntersectionObserver' in window && Element.prototype.animate &&
-        !CSS.supports('animation-timeline: view()')) {
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          observer.unobserve(entry.target);
-          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            entry.target.animate([{ transform: 'translateY(16px)' }, { transform: 'none' }],
-              { duration: 650, easing: 'ease-out' });
-          }
-        });
-      });
-      $$('[data-reveal], .card-title, .chapter__title, .album-grid__head, .runclub__title').forEach(function (el) {
-        observer.observe(el);
-      });
-    }
-
-    $$('.loc__switch').forEach(function (button) {
-      var media = button.parentElement, inside = $('.loc__inside', media);
-      var photo = $('img', inside), outside = $('picture', media);
-      function swap() {
-        var active = media.classList.toggle('is-inside');
-        inside.setAttribute('aria-hidden', String(!active));
-        outside.setAttribute('aria-hidden', String(active));
-        button.setAttribute('aria-label', active ? 'Previous photo' : 'Next photo');
-      }
-      function ready() {
-        if (!photo.naturalWidth) return;
-        button.hidden = false;
-        button.addEventListener('click', swap);
-        onSwipe(media, swap);
-      }
-      if (photo.complete) ready();
-      else photo.addEventListener('load', ready, { once: true });
     });
   }
 
@@ -583,6 +467,7 @@
         if (statusEl) statusEl.textContent = 'Live from Square. Prices and availability are confirmed when you order.';
         if (changed) {
           document.dispatchEvent(new CustomEvent('layers:menu-rendered'));
+          if (window.gsap && window.ScrollTrigger) window.ScrollTrigger.refresh();
         }
       })
       .catch(markCached);   // Square unreachable — the curated menu stays as built
@@ -699,77 +584,42 @@
     if (!dataEl || !viewer) return;
     var albums = {};
     try { JSON.parse(dataEl.textContent).forEach(function (a) { albums[a.slug] = a; }); } catch (e) { return; }
-    var stage = $('.viewer__stage', viewer), picture = $('picture', stage),
+    var img = $('.viewer__img', viewer), source = $('source', viewer),
         title = $('#viewer-title'), count = $('.viewer__count', viewer),
         altEl = $('[data-viewer-alt]', viewer);
-    var current, index, lastFocus, hideTimer, request = 0;
+    var current = null, index = 0, lastFocus = null, touchX = null;
 
     function show(i) {
-      if (!current) return;
-      var photos = current.photos, id = ++request;
-      var direction = i < index ? -1 : 1;
+      var photos = current.photos;
       index = (i + photos.length) % photos.length;
       var p = photos[index];
-      var incoming = picture.cloneNode(true), img = $('img', incoming);
+      source.srcset = p.src + '.webp';
+      img.src = p.src + '.jpg';
       img.width = p.w; img.height = p.h;
       img.alt = p.alt;
-      incoming.style.setProperty('--slide', direction * 16 + 'px');
-
-      // Keep the previous photo in place while decoding. Only the last
-      // request can replace it, even when arrow keys repeat on a slow link.
-      function display() {
-        if (id !== request) return;
-        var previous = picture;
-        picture = incoming;
-        previous.setAttribute('aria-hidden', 'true');
-        incoming.removeAttribute('aria-hidden');
-        stage.insertBefore(incoming, altEl);
-        void incoming.offsetWidth;
-        previous.classList.remove('is-current');
-        incoming.classList.add('is-current');
-        window.setTimeout(function () { previous.remove(); }, reduceMotion ? 0 : 360);
-        altEl.textContent = p.alt;
-        count.textContent = (index + 1) + ' / ' + photos.length;
-      }
-      incoming.classList.remove('is-current');
-      $('source', incoming).srcset = p.src + '.webp';
-      img.src = p.src + '.jpg';
-      if (img.decode) img.decode().then(display, function () {
-        if (id !== request) return;
-        // Keep a usable JPEG fallback if the WebP request fails.
-        $('source', incoming).removeAttribute('srcset');
-        img.onload = img.onerror = display;
-        img.src = p.small + '.jpg';
-      });
-      else img.onload = img.onerror = display;
+      altEl.textContent = p.alt;
+      count.textContent = (index + 1) + ' / ' + photos.length;
+      var next = photos[(index + 1) % photos.length];      // warm the next one
+      if (next) { var pre = new Image(); pre.src = next.src + '.jpg'; }
     }
     function open(slug, from, at) {
       current = albums[slug];
       if (!current) return;
-      clearTimeout(hideTimer);
-      viewer.inert = false;
       lastFocus = from || document.activeElement;
       title.textContent = current.title;
-      index = at || 0;
-      count.textContent = altEl.textContent = '';
-      picture.classList.remove('is-current');
-      picture.setAttribute('aria-hidden', 'true');
-      show(index);
+      show(at || 0);
       viewer.hidden = false;
       void viewer.offsetWidth;
       viewer.setAttribute('data-open', '');
       lockScroll();
-      $('[data-viewer-close]', viewer).focus({ preventScroll: true });
+      $('[data-viewer-close]', viewer).focus();
     }
     function close() {
-      if (!current) return;
-      current = null;
-      request++;
+      if (viewer.hidden) return;
       viewer.removeAttribute('data-open');
-      viewer.inert = true;
+      viewer.hidden = true;
       unlockScroll();
-      hideTimer = window.setTimeout(function () { viewer.hidden = true; }, reduceMotion ? 0 : 320);
-      if (lastFocus) lastFocus.focus({ preventScroll: true });
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     // a cover tile opens its album at the first photo; a photo in an album
     // grid (Community, Run Club) opens it at that photo
@@ -783,13 +633,18 @@
     $('[data-viewer-next]', viewer).addEventListener('click', function () { show(index + 1); });
     viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('viewer__stage')) close(); });
     document.addEventListener('keydown', function (e) {
-      if (!current) return;
+      if (viewer.hidden) return;
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowLeft') show(index - 1);
       else if (e.key === 'ArrowRight') show(index + 1);
       else if (e.key === 'Tab') trapFocus(viewer, e);
     });
-    onSwipe(stage, function (dx) { show(index + (dx < 0 ? 1 : -1)); });
+    viewer.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    viewer.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX; touchX = null;
+      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
+    });
   }
 
   /* --------------------------------------------------------------------- */
@@ -950,7 +805,10 @@
 
 
   /* --------------------------------------------------------------------- */
-  /* 7c · Re-land a deep link if the live menu changes above it.           */
+  /* 7c · Deep links. ScrollTrigger's load-time refresh restores the saved  */
+  /*      scroll position and cancels the browser's jump to #hash, and the  */
+  /*      live menu re-renders above it. Re-land until the visitor scrolls. */
+  /* --------------------------------------------------------------------- */
   function initHashLanding() {
     var id = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
     var target = id && document.getElementById(id);
@@ -966,7 +824,109 @@
     }
     document.addEventListener('layers:menu-rendered', land);
     window.addEventListener('load', function () { window.setTimeout(land, 60); });
+    if (window.ScrollTrigger && window.ScrollTrigger.addEventListener) {
+      window.ScrollTrigger.addEventListener('refresh', land);
+    }
     [400, 1200, 2600].forEach(function (ms) { window.setTimeout(land, ms); });
+  }
+
+  /* --------------------------------------------------------------------- */
+  /* 8 · Motion — reveals per section, hero load-in, rescue sweep           */
+  /* --------------------------------------------------------------------- */
+  function initMotion() {
+    if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
+
+    var gsap = window.gsap, ST = window.ScrollTrigger;
+    gsap.registerPlugin(ST);
+
+    // Hero load-in — set+to, never from(): recoverable when rAF is dead.
+    var heroItems = $$('[data-hero-item]');
+    if (heroItems.length) {
+      heroItems.forEach(function (el) { el.classList.add('dc-reveal-armed'); });
+      gsap.set(heroItems, { opacity: 0, y: 26 });
+      gsap.to(heroItems, {
+        opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .14, delay: .15,
+        onStart: function () {
+          heroItems.forEach(function (el) { el.classList.remove('dc-reveal-armed'); });
+        }
+      });
+    }
+
+    var heroImg = $('#hero');
+    if (heroImg) {
+      gsap.to(heroImg, {
+        // 10%, not more: .hero__media extends 12% above the hero (styles.css),
+        // so this travel can never expose the ground behind the image.
+        yPercent: 10, ease: 'none',
+        scrollTrigger: { trigger: '#who', start: 'top top', end: 'bottom top', scrub: true }
+      });
+    }
+
+    // Reveal the direct children of every content section below the hero —
+    // but never menu cards (a shopper scanning fast must not chase fade-ins).
+    $$('main > section:not(.hero):not([aria-label="Menu preview"])').forEach(function (sec) {
+      if (sec.closest('.menu-wrap')) return;
+      $$(':scope > .wrap, :scope > .comp-a__panel, :scope > .band__quote, :scope > .band__inner', sec)
+        .forEach(function (el) {
+          el.classList.add('dc-reveal-armed');
+          gsap.set(el, { opacity: 0, y: 30 });
+          ST.create({
+            trigger: el, start: 'top 88%', once: true,
+            onEnter: function () {
+              el.classList.remove('dc-reveal-armed');
+              gsap.to(el, { opacity: 1, y: 0, duration: .85, ease: 'power3.out' });
+            }
+          });
+        });
+    });
+
+    // V3 editorial blocks opt in explicitly: only the few lines of copy move.
+    // Photographs never fade in — an image-led page must not make people wait.
+    $$('[data-reveal]').forEach(function (el) {
+      if (el.classList.contains('dc-reveal-armed')) return;
+      el.classList.add('dc-reveal-armed');
+      gsap.set(el, { opacity: 0, y: 30 });
+      ST.create({
+        trigger: el, start: 'top 90%', once: true,
+        onEnter: function () {
+          el.classList.remove('dc-reveal-armed');
+          gsap.to(el, { opacity: 1, y: 0, duration: .85, ease: 'power3.out' });
+        }
+      });
+    });
+
+    // Keyboard rescue: an armed (still transparent) element that takes focus is
+    // revealed at once, so focus never lands on something invisible.
+    document.addEventListener('focusin', function (e) {
+      var el = e.target && e.target.closest ? e.target.closest('.dc-reveal-armed') : null;
+      if (!el) return;
+      el.classList.remove('dc-reveal-armed');
+      gsap.set(el, { opacity: 1, y: 0 });
+    });
+
+    /* Rescue sweep: timers fire when rAF does not. Un-hides only what is in
+       the viewport, so below-fold reveals keep their animation. */
+    function rescueVisible() {
+      var armed = $$('.dc-reveal-armed');
+      armed.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) {
+          el.classList.remove('dc-reveal-armed');
+          gsap.set(el, { opacity: 1, y: 0 });
+        }
+      });
+      return armed.length;
+    }
+    var sweep = window.setInterval(function () {
+      if (rescueVisible() === 0) window.clearInterval(sweep);
+    }, 1500);
+    window.setTimeout(function () { rescueVisible(); ST.refresh(); }, 2600);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) { rescueVisible(); ST.refresh(); }
+    });
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted) { rescueVisible(); ST.refresh(); }
+    });
   }
 
   /* --------------------------------------------------------------------- */

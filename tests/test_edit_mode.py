@@ -519,7 +519,7 @@ def test_a_page_of_her_own(repo, tmp_path):
     assert '<link rel="canonical" href="https://layerssuperfoodbar.com/summer-menu">' in html
     assert '<h1 class="story-head__title story-head__title--long">Summer menu</h1>' in html
     assert '<p class="story-head__lede">Cold drinks.<br>\nAll summer.</p>' in html
-    assert 'id="site-header"' in html and 'class="foot"' in html and 'class="signoff"' in html
+    assert 'id="site-header"' in html and 'class="foot"' in html and 'class="signoff"' not in html
     assert '<body class="page-custom" ' in html
     assert f'data-edit-page="{render.editor_link("custom-pages/summer-menu")}"' in html
     assert html.count(f'data-edit="{render.editor_link("custom-pages/summer-menu")}"') == 3   # title + 2 sections

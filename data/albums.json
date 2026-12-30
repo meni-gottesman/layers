@@ -3,7 +3,7 @@
   "slug": "behind-the-counter",
   "title": "Behind the counter",
   "page": "day",
-  "count": 8,
+  "count": 9,
   "cover": "/assets/albums/behind-the-counter/cover",
   "cover_widths": [
    480,
@@ -29,43 +29,50 @@
     "src": "/assets/albums/behind-the-counter/03-960",
     "small": "/assets/albums/behind-the-counter/03-960",
     "w": 960,
-    "h": 1279,
-    "alt": "A staff member with a black top and Levi's jeans, seen in profile from behind, slices bananas at the Layers prep counter"
+    "h": 1280,
+    "alt": "Two Layers team members smiling behind the counter, beside the register and blenders"
    },
    {
-    "src": "/assets/albums/behind-the-counter/04-1600",
+    "src": "/assets/albums/behind-the-counter/04-960",
     "small": "/assets/albums/behind-the-counter/04-960",
-    "w": 1600,
-    "h": 1202,
-    "alt": "A smiling Layers staffer in profile at the front counter, handing out an order on a wooden pedestal"
+    "w": 960,
+    "h": 1279,
+    "alt": "A staff member with a black top and Levi's jeans, seen in profile from behind, slices bananas at the Layers prep counter"
    },
    {
     "src": "/assets/albums/behind-the-counter/05-960",
     "small": "/assets/albums/behind-the-counter/05-960",
     "w": 960,
-    "h": 1280,
-    "alt": "A staff member in a black tee laughs and gestures while serving a customer, whose dark hair fills the right edge"
+    "h": 1440,
+    "alt": "Four members of the Layers team in embroidered Layers caps behind the counter"
    },
    {
     "src": "/assets/albums/behind-the-counter/06-960",
     "small": "/assets/albums/behind-the-counter/06-960",
     "w": 960,
-    "h": 1440,
-    "alt": "Four members of the Layers team in embroidered Layers caps behind the counter"
+    "h": 1280,
+    "alt": "A staff member in a black tee laughs and gestures while serving a customer, whose dark hair fills the right edge"
    },
    {
     "src": "/assets/albums/behind-the-counter/07-960",
     "small": "/assets/albums/behind-the-counter/07-960",
     "w": 960,
-    "h": 1280,
-    "alt": "Two Layers team members smiling behind the counter, beside the register and blenders"
+    "h": 1440,
+    "alt": "A Layers team member smiling over her shoulder while she works at the prep sink"
    },
    {
-    "src": "/assets/albums/behind-the-counter/08-960",
+    "src": "/assets/albums/behind-the-counter/08-1600",
     "small": "/assets/albums/behind-the-counter/08-960",
+    "w": 1600,
+    "h": 1202,
+    "alt": "A smiling Layers staffer in profile at the front counter, handing out an order on a wooden pedestal"
+   },
+   {
+    "src": "/assets/albums/behind-the-counter/09-960",
+    "small": "/assets/albums/behind-the-counter/09-960",
     "w": 960,
     "h": 1280,
-    "alt": "A Layers team member at the prep counter behind a wall of bananas"
+    "alt": "Four women from the Layers team stand arm-in-arm on the sidewalk in front of the white stucco Layers storefront"
    }
   ]
  },
@@ -131,11 +138,11 @@
     "alt": "A big group of runners crowded together in front of the Layers storefront after the run"
    },
    {
-    "src": "/assets/albums/wednesday-run-december-2026/03-1600",
+    "src": "/assets/albums/wednesday-run-december-2026/03-960",
     "small": "/assets/albums/wednesday-run-december-2026/03-960",
-    "w": 1600,
-    "h": 1200,
-    "alt": "A selfie of runners holding Layers smoothies on the sidewalk outside the shop"
+    "w": 960,
+    "h": 1280,
+    "alt": "Two friends posing in the doorway of Layers after the run"
    },
    {
     "src": "/assets/albums/wednesday-run-december-2026/04-1600",
@@ -152,11 +159,11 @@
     "alt": "Four runners giving a thumbs up on the street outside Layers at night"
    },
    {
-    "src": "/assets/albums/wednesday-run-december-2026/06-960",
+    "src": "/assets/albums/wednesday-run-december-2026/06-1600",
     "small": "/assets/albums/wednesday-run-december-2026/06-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Two friends posing in the doorway of Layers after the run"
+    "w": 1600,
+    "h": 1200,
+    "alt": "A selfie of runners holding Layers smoothies on the sidewalk outside the shop"
    }
   ]
  },
@@ -164,7 +171,7 @@
   "slug": "insync-running",
   "title": "Layers × INSYNC Running",
   "page": "community",
-  "count": 8,
+  "count": 6,
   "cover": "/assets/albums/insync-running/cover",
   "cover_widths": [
    480,
@@ -194,18 +201,18 @@
     "alt": "Candid in-motion shot from the run: a woman in silver over-ear headphones and a blush sports bra jogs toward camera grinning and waving"
    },
    {
-    "src": "/assets/albums/insync-running/04-960",
+    "src": "/assets/albums/insync-running/04-1600",
     "small": "/assets/albums/insync-running/04-960",
-    "w": 960,
-    "h": 1279,
-    "alt": "Inside Layers during the INSYNC run club visit: warm late-afternoon light, globe pendants, the acrylic Smoothies/Bowls menu wall"
-   },
-   {
-    "src": "/assets/albums/insync-running/05-1600",
-    "small": "/assets/albums/insync-running/05-960",
     "w": 1600,
     "h": 1200,
     "alt": "Faceless close-up of three runners outside the shop holding cups of a pink berry smoothie with lavender-blue swirls"
+   },
+   {
+    "src": "/assets/albums/insync-running/05-960",
+    "small": "/assets/albums/insync-running/05-960",
+    "w": 960,
+    "h": 1280,
+    "alt": "Runners crowding the doorway of Layers after an October run"
    },
    {
     "src": "/assets/albums/insync-running/06-1600",
@@ -213,20 +220,6 @@
     "w": 1600,
     "h": 1200,
     "alt": "The INSYNC run club gathered outside Layers on Channing Way after an afternoon run"
-   },
-   {
-    "src": "/assets/albums/insync-running/07-1600",
-    "small": "/assets/albums/insync-running/07-960",
-    "w": 1600,
-    "h": 1200,
-    "alt": "The run club after an October run, gathered outside Layers with their smoothies and bowls"
-   },
-   {
-    "src": "/assets/albums/insync-running/08-960",
-    "small": "/assets/albums/insync-running/08-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Runners crowding the doorway of Layers after an October run"
    }
   ]
  },
@@ -234,7 +227,7 @@
   "slug": "community",
   "title": "Around Berkeley",
   "page": "day",
-  "count": 7,
+  "count": 5,
   "cover": "/assets/albums/community/cover",
   "cover_widths": [
    480,
@@ -261,35 +254,21 @@
     "small": "/assets/albums/community/03-960",
     "w": 960,
     "h": 1280,
-    "alt": "A UC Berkeley 2026 grad holds up a pink soft-serve-style Layers smoothie with a beaming Layers team member beside her"
+    "alt": "Two UC Berkeley Class of 2026 grads in blue gowns with gold stoles pose with a Layers team member in front of the Layers storefront"
    },
    {
     "src": "/assets/albums/community/04-960",
     "small": "/assets/albums/community/04-960",
     "w": 960,
     "h": 1280,
-    "alt": "Two UC Berkeley Class of 2026 grads in blue gowns with gold stoles pose with a Layers team member in front of the Layers storefront"
+    "alt": "Two young women hug and smile broadly inside the Layers shop, one in a white running tee and maroon shorts and one in a black crop top"
    },
    {
     "src": "/assets/albums/community/05-960",
     "small": "/assets/albums/community/05-960",
     "w": 960,
     "h": 1280,
-    "alt": "Four women from the Layers team stand arm-in-arm on the sidewalk in front of the white stucco Layers storefront"
-   },
-   {
-    "src": "/assets/albums/community/06-960",
-    "small": "/assets/albums/community/06-960",
-    "w": 960,
-    "h": 1280,
     "alt": "Two smiling young women in white tank tops and denim stand arm in arm in front of the white Layers storefront"
-   },
-   {
-    "src": "/assets/albums/community/07-960",
-    "small": "/assets/albums/community/07-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Two young women hug and smile broadly inside the Layers shop, one in a white running tee and maroon shorts and one in a black crop top"
    }
   ]
  },
@@ -387,28 +366,28 @@
     "small": "/assets/albums/the-regulars/01-960",
     "w": 960,
     "h": 1280,
-    "alt": "A curly-haired dog sitting on a black café chair outside the Layers storefront, under the wordmark"
+    "alt": "A woman in white headphones crouches at the Layers door beside a smiling tricolor dog"
    },
    {
     "src": "/assets/albums/the-regulars/02-960",
     "small": "/assets/albums/the-regulars/02-960",
     "w": 960,
     "h": 1280,
-    "alt": "A black dog with a pink collar waits at the Layers counter beside a wall of bananas while its owner orders"
+    "alt": "A curly-haired dog sitting on a black café chair outside the Layers storefront, under the wordmark"
    },
    {
     "src": "/assets/albums/the-regulars/03-960",
     "small": "/assets/albums/the-regulars/03-960",
     "w": 960,
     "h": 1280,
-    "alt": "A blue merle Australian Shepherd lying on the wooden floor inside Layers, looking up"
+    "alt": "A black dog with a pink collar waits at the Layers counter beside a wall of bananas while its owner orders"
    },
    {
     "src": "/assets/albums/the-regulars/04-960",
     "small": "/assets/albums/the-regulars/04-960",
     "w": 960,
     "h": 1280,
-    "alt": "A woman in white headphones crouches at the Layers door beside a smiling tricolor dog"
+    "alt": "A blue merle Australian Shepherd lying on the wooden floor inside Layers, looking up"
    },
    {
     "src": "/assets/albums/the-regulars/05-960",
@@ -451,7 +430,7 @@
   "slug": "in-the-shop",
   "title": "In the shop",
   "page": "day",
-  "count": 6,
+  "count": 5,
   "cover": "/assets/albums/in-the-shop/cover",
   "cover_widths": [
    480,
@@ -471,35 +450,28 @@
     "small": "/assets/albums/in-the-shop/02-960",
     "w": 960,
     "h": 1280,
-    "alt": "Two guests laughing with their Layers bowls in front of the counter and a wall of bananas"
+    "alt": "Friends at an outdoor table with a green Layers bowl and a berry bowl"
    },
    {
     "src": "/assets/albums/in-the-shop/03-960",
     "small": "/assets/albums/in-the-shop/03-960",
     "w": 960,
     "h": 1280,
-    "alt": "Two friends in sunglasses eating Layers bowls at the café tables outside the shop"
+    "alt": "Two guests laughing with their Layers bowls in front of the counter and a wall of bananas"
    },
    {
     "src": "/assets/albums/in-the-shop/04-960",
     "small": "/assets/albums/in-the-shop/04-960",
     "w": 960,
     "h": 1280,
-    "alt": "The dining room on a busy afternoon: guests along the counter seating under the draped ceiling"
+    "alt": "Guests relaxing at the sidewalk tables outside Layers on Channing Way"
    },
    {
     "src": "/assets/albums/in-the-shop/05-960",
     "small": "/assets/albums/in-the-shop/05-960",
     "w": 960,
     "h": 1280,
-    "alt": "Friends at an outdoor table with a green Layers bowl and a berry bowl"
-   },
-   {
-    "src": "/assets/albums/in-the-shop/06-960",
-    "small": "/assets/albums/in-the-shop/06-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Guests relaxing at the sidewalk tables outside Layers on Channing Way"
+    "alt": "The dining room on a busy afternoon: guests along the counter seating under the draped ceiling"
    }
   ]
  },
@@ -520,21 +492,21 @@
     "small": "/assets/albums/equinox-berkeley/01-960",
     "w": 1600,
     "h": 1200,
-    "alt": "Members in workout clothes line up, smiling, at the Layers table under the open staircase at Equinox"
+    "alt": "Two Layers team members set up the sampling table inside Equinox Berkeley, with Recovery Bowl and Her Power posters beside it"
    },
    {
-    "src": "/assets/albums/equinox-berkeley/02-960",
+    "src": "/assets/albums/equinox-berkeley/02-1600",
     "small": "/assets/albums/equinox-berkeley/02-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "The Layers pop-up in the bright Equinox atrium, a team member serving energy bites with tongs"
+    "w": 1600,
+    "h": 1200,
+    "alt": "Two Layers posters on easels: 40 g plant-protein Recovery Bowl and the Her Power smoothie made with Cal Women’s Rugby"
    },
    {
     "src": "/assets/albums/equinox-berkeley/03-1600",
     "small": "/assets/albums/equinox-berkeley/03-960",
     "w": 1600,
     "h": 1200,
-    "alt": "Two Layers posters on easels: 40 g plant-protein Recovery Bowl and the Her Power smoothie made with Cal Women’s Rugby"
+    "alt": "A Layers team member points out the energy bites to a member holding a camera, treadmills behind them"
    },
    {
     "src": "/assets/albums/equinox-berkeley/04-1600",
@@ -562,28 +534,28 @@
     "small": "/assets/albums/pique/01-960",
     "w": 960,
     "h": 1280,
-    "alt": "Four friends with Layers bowls around a table inside the shop"
+    "alt": "Two students in the open doorway of Layers holding a blue smoothie and a berry bowl"
    },
    {
     "src": "/assets/albums/pique/02-960",
     "small": "/assets/albums/pique/02-960",
     "w": 960,
     "h": 1280,
-    "alt": "Two friends hold up their Layers açaí bowls inside the shop under the draped ceiling and globe lights"
+    "alt": "Four friends with Layers bowls around a table inside the shop"
    },
    {
     "src": "/assets/albums/pique/03-960",
     "small": "/assets/albums/pique/03-960",
     "w": 960,
     "h": 1280,
-    "alt": "Two students in the open doorway of Layers holding a blue smoothie and a berry bowl"
+    "alt": "Two friends smile in the Layers doorway with a strawberry smoothie and an açaí bowl, the shop busy behind them"
    },
    {
     "src": "/assets/albums/pique/04-960",
     "small": "/assets/albums/pique/04-960",
     "w": 960,
     "h": 1280,
-    "alt": "Two friends smile in the Layers doorway with a strawberry smoothie and an açaí bowl, the shop busy behind them"
+    "alt": "Two friends hold up their Layers açaí bowls inside the shop under the draped ceiling and globe lights"
    }
   ]
  },

@@ -107,7 +107,7 @@ public/                      deployed as-is (build output + hand-written assets)
   assets/js/main.js            header, drawer, film, menu sheet + live merge, open-now, form, motion,
                                announcement bar, dated specials/events between builds, staff mode (Edit buttons)
   assets/js/staff.js           /photo-prep and /brand only
-  assets/js/vendor/            GSAP + ScrollTrigger, self-hosted
+
   assets/img/<group>/          every photo, WebP + JPEG at several widths (built)
   assets/albums/<slug>/        album photos + covers (built)
   assets/video/                homepage film + posters (built)

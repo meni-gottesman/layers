@@ -1903,7 +1903,8 @@ content:
         label: Sign-off tagline
         type: string
         required: true
-        description: "The line in the big sign-off at the bottom of every page."
+        hidden: true
+        description: "Not shown on the site now: the footer closes every page."
       - name: seo
         label: Google and shared links
         type: object

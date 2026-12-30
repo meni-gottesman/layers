@@ -8,7 +8,7 @@ import pytest
 
 import content as C
 import render
-from conftest import TODAY, edit, seed_root
+from conftest import ROOT, TODAY, edit, seed_root
 
 
 
