@@ -47,7 +47,7 @@
     {
      "id": "VLK7BDLF3CHWWWUKENU3PK4C",
      "kind": "Bowl",
-     "name": "Nam Hom Mango Coco",
+     "name": "Mango Coco",
      "note": "",
      "price": "9.75",
      "calories": 280,
@@ -78,7 +78,7 @@
       "Oat & Chia Pudding contains tree nuts (almond).",
       "Layers Crumble contains tree nuts and dairy."
      ],
-     "slot": "menu/nam-hom-mango-coco",
+     "slot": "menu/mango-coco",
      "image_source": "src-img/menu/sq-mango-coco.png"
     },
     {
@@ -229,7 +229,8 @@
       "Organic Lucuma Powder",
       "Organic Naked Reds",
       "Organic Dates",
-      "Organic Blue spirulina greek yogurt (lactose free)"
+      "Blue spirulina greek yogurt (lactose free)",
+      "Organic Vanilla Powder"
      ],
      "macros": {
       "protein": 4,
@@ -251,7 +252,10 @@
      "calories": 260,
      "category_id": "5W3OSXQNGMS6S7VWCABEDN5Y",
      "highlights": [
-      "No added sugar — naturally sweetened with whole fruit"
+      "No added sugar — naturally sweetened with whole fruit",
+      "Soft",
+      "Clean",
+      "Oceanic"
      ],
      "ingredients": [
       "Banana",
@@ -260,7 +264,8 @@
       "Organic Blue spirulina",
       "Organic Sea moss powder",
       "Organic Dates",
-      "Organic Greek yogurt (lactose free)"
+      "Greek yogurt (lactose free)",
+      "Organic Unsweetened Vanilla Powder"
      ],
      "macros": {
       "protein": 4,
@@ -282,7 +287,10 @@
      "calories": 270,
      "category_id": "5W3OSXQNGMS6S7VWCABEDN5Y",
      "highlights": [
-      "No added sugar — naturally sweetened with whole fruit"
+      "No added sugar — naturally sweetened with whole fruit",
+      "Fresh",
+      "Botanical",
+      "Crisp"
      ],
      "ingredients": [
       "Banana",
@@ -290,9 +298,10 @@
       "Organic Mango",
       "Organic Hawaii green spirulina powder",
       "Organic Sea moss powder",
-      "Organic Blue spirulina greek yogurt (lactose free)",
+      "Blue spirulina greek yogurt (lactose free)",
       "Organic Fresh spinach",
-      "Organic Dates"
+      "Organic Dates",
+      "Organic Ginger"
      ],
      "macros": {
       "protein": 5,
@@ -314,7 +323,10 @@
      "calories": 280,
      "category_id": "5W3OSXQNGMS6S7VWCABEDN5Y",
      "highlights": [
-      "No added sugar — naturally sweetened with whole fruit"
+      "No added sugar — naturally sweetened with whole fruit",
+      "Deep",
+      "Warm",
+      "Refined"
      ],
      "ingredients": [
       "Banana",
@@ -323,7 +335,8 @@
       "Organic Flaxseed",
       "Organic Dates",
       "Sea salt",
-      "Organic spirulina greek yogurt (Lactose free)"
+      "Greek yogurt (Lactose free)",
+      "Organic CeylonCinnamon Powder"
      ],
      "macros": {
       "protein": 6,
@@ -352,17 +365,16 @@
      ],
      "ingredients": [
       "Banana",
-      "Organic Peach",
+      "Organic Passion Fruits",
       "Organic Mango",
       "Organic Coconut Milk",
       "Organic Medjool Dates",
       "Organic Lion's Mane",
-      "Organic Creatine",
+      "Naked Creatine",
       "Organic Sea Salt",
       "Organic Flaxseed",
       "Organic Collagen",
-      "Organic Greek Yogurt (Lactose free)",
-      "Organic Charcoal Powder"
+      "Organic Greek Yogurt (Lactose free)"
      ],
      "slot": "menu/mango-mellow",
      "image_source": "src-img/menu/sq-mango-mellow.jpeg"
@@ -376,16 +388,16 @@
      "calories": 500,
      "category_id": "5W3OSXQNGMS6S7VWCABEDN5Y",
      "highlights": [
+      "No added sugar — naturally sweetened with whole fruit",
       "Focus",
       "Energy",
       "Recover",
-      "No added sugar — naturally sweetened with whole fruit",
       "Protein: 39.4g"
      ],
      "ingredients": [
       "Organic Coconut Milk",
       "Layers Freeze-Dried Banana",
-      "Organic Greek Yogurt (Lactose Free)",
+      "Greek Yogurt (Lactose Free)",
       "Organic Chocolate Pea Protein",
       "Organic Peanut Butter",
       "Naked Peanut Butter Powder",
@@ -393,7 +405,8 @@
       "Organic Flaxseed",
       "Organic Lion's Mane",
       "Organic Maca",
-      "Organic Sea Salt"
+      "Organic Sea Salt",
+      "Organic Vanilla Powder"
      ],
      "macros": {
       "fiber": 10,
@@ -412,19 +425,20 @@
      "category_id": "5W3OSXQNGMS6S7VWCABEDN5Y",
      "highlights": [
       "No added sugar — naturally sweetened with whole fruit",
-      "38g Protein",
-      "Plant-Powered Functional Blend"
+      "38g Protein"
      ],
      "ingredients": [
-      "Organic Blue Spirulina",
-      "Organic Pea Protein",
-      "Organic Creatine",
+      "Organic Blue Spirulina Powder",
+      "Naked UnFlavored Vegan Pea Protein",
+      "Naked Creatine",
       "Organic Cordyceps",
       "Organic Hemp Hearts",
       "Organic Pineapple",
       "Banana",
       "Organic Mango",
-      "Organic Lactose-Free Greek Yogurt"
+      "Organic Lactose-Free Greek Yogurt",
+      "Organic Lemongrass",
+      "Organic Irish Sea moss"
      ],
      "allergens": [
       "Nut-free and tree-nut-free (no cross-contact)."

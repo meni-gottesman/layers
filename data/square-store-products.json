@@ -100,7 +100,7 @@
    },
    "updated_date": "2026-10-31T03:54:14+00:00",
    "created_date": "2026-07-16T04:10:23+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -396,7 +396,7 @@
    },
    "updated_date": "2026-11-18T16:57:52+00:00",
    "created_date": "2026-07-16T04:10:54+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -588,7 +588,7 @@
    "visibility": "visible",
    "visibility_tl": "Visible",
    "name": "Strawesome    (Skin Health & Antioxidant)",
-   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong></p><p>Organic Strawberry &amp; Organic Beet, Banana, Organic Lucuma Powder, Organic Naked Reds, Organic Dates, Organic Blue spirulina greek yogurt (lactose free)</p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><strong>Protein: 4g Fiber: 13g Sugar: 33g</strong></p>",
+   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong></p><p><br></p><p>Organic Strawberry &amp; Organic Beet, Banana, Organic Lucuma Powder, Organic Naked Reds, Organic Dates, Blue spirulina greek yogurt (lactose free), Organic Vanilla Powder</p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><strong>Protein: 4g Fiber: 13g Sugar: 33g</strong></p>",
    "popularity_score": 0.05,
    "cross_sell_product_ids": [],
    "variation_type": "3",
@@ -687,9 +687,9 @@
    "combo_type_details": {
     "slots": []
    },
-   "updated_date": "2026-10-11T22:09:21+00:00",
+   "updated_date": "2026-12-30T02:46:54+00:00",
    "created_date": "2025-08-18T21:44:38+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-30T02:47:04+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -899,7 +899,7 @@
    },
    "updated_date": "2026-10-25T16:18:54+00:00",
    "created_date": "2026-10-17T20:25:24+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -1224,7 +1224,7 @@
    },
    "updated_date": "2026-11-10T17:06:07+00:00",
    "created_date": "2026-07-16T04:10:21+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:28+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -1491,7 +1491,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-08-26T04:42:15+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -1903,7 +1903,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-08-26T04:42:15+00:00",
-   "indexed_date": "2026-12-23T17:00:20+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -2315,7 +2315,7 @@
    },
    "updated_date": "2026-11-10T17:09:25+00:00",
    "created_date": "2026-07-25T19:50:10+00:00",
-   "indexed_date": "2026-12-23T17:00:20+00:00",
+   "indexed_date": "2026-12-24T17:00:28+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -2602,7 +2602,7 @@
    },
    "updated_date": "2026-12-22T23:28:17+00:00",
    "created_date": "2026-03-30T04:44:25+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -2812,7 +2812,7 @@
    },
    "updated_date": "2026-11-10T17:07:26+00:00",
    "created_date": "2026-08-26T04:42:12+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -3108,7 +3108,7 @@
    },
    "updated_date": "2026-11-10T06:41:05+00:00",
    "created_date": "2026-08-26T04:42:13+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -3346,7 +3346,7 @@
    },
    "updated_date": "2026-11-10T17:07:56+00:00",
    "created_date": "2026-08-26T04:42:11+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -3642,7 +3642,7 @@
    },
    "updated_date": "2026-10-23T18:29:06+00:00",
    "created_date": "2026-10-17T20:25:23+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:28+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -4014,7 +4014,7 @@
    },
    "updated_date": "2026-12-22T23:17:01+00:00",
    "created_date": "2026-06-16T17:23:27+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -4242,7 +4242,7 @@
    },
    "updated_date": "2026-12-22T23:27:30+00:00",
    "created_date": "2025-09-12T20:49:38+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -4452,7 +4452,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-08-26T04:42:11+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -4777,7 +4777,7 @@
    },
    "updated_date": "2026-11-10T17:09:49+00:00",
    "created_date": "2026-07-25T19:50:11+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -5131,7 +5131,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-07-16T04:08:34+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -5427,7 +5427,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-07-22T03:00:00+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -5868,7 +5868,7 @@
    },
    "updated_date": "2026-11-10T17:11:40+00:00",
    "created_date": "2026-07-22T02:59:58+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -6135,7 +6135,7 @@
    },
    "updated_date": "2026-11-10T17:08:14+00:00",
    "created_date": "2026-07-16T04:10:20+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -6402,7 +6402,7 @@
    },
    "updated_date": "2026-05-24T06:34:24+00:00",
    "created_date": "2026-01-25T22:33:33+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -6536,7 +6536,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-07-22T03:00:02+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -7051,7 +7051,7 @@
    },
    "updated_date": "2026-12-22T23:15:27+00:00",
    "created_date": "2026-03-29T22:57:39+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -7172,7 +7172,7 @@
    "visibility": "visible",
    "visibility_tl": "Visible",
    "name": "Blue-Tiful-Day    (Hydration & Mineral Support)",
-   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong></p><p><br></p><p>Banana, Organic Pineapple, Organic Mango, Organic Blue spirulina, Organic Sea moss powder, Organic Dates, Organic Greek yogurt (lactose free).</p><p><br></p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><strong>Protein: 4g Fiber: 8g Sugar: 41g</strong></p>",
+   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong></p><p><strong><em>Soft \u2022 Clean \u2022 Oceanic</em></strong></p><p><br></p><p>Banana, Organic Pineapple, Organic Mango, Organic Blue spirulina, Organic Sea moss powder, Organic Dates, Greek yogurt (lactose free), Organic Unsweetened Vanilla Powder.</p><p><br></p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><strong>Protein: 4g Fiber: 8g Sugar: 41g</strong></p>",
    "popularity_score": 0.05,
    "cross_sell_product_ids": [],
    "variation_type": "3",
@@ -7271,9 +7271,9 @@
    "combo_type_details": {
     "slots": []
    },
-   "updated_date": "2026-12-23T00:10:16+00:00",
+   "updated_date": "2026-12-30T02:45:22+00:00",
    "created_date": "2025-10-22T04:01:10+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-30T02:45:37+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -7483,7 +7483,7 @@
    },
    "updated_date": "2026-11-10T17:12:29+00:00",
    "created_date": "2026-07-22T02:59:57+00:00",
-   "indexed_date": "2026-12-23T17:00:20+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -7779,7 +7779,7 @@
    },
    "updated_date": "2026-11-10T06:43:25+00:00",
    "created_date": "2026-07-16T04:14:11+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -7986,7 +7986,7 @@
    "visibility": "visible",
    "visibility_tl": "Visible",
    "name": "Mango Mellow - 19g Protein/7g Fiber",
-   "short_description": "<b>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</b> Banana, Organic Peach, Organic Mango, Organic Coconut Milk, Organic Medjool Dates, Organic Lion&#39;s Mane, Organic Creatine, Organic Sea Salt, Organic Flaxseed, Organic Collagen, Organic Greek Yogurt (Lactose free), Organic Charcoal Powder<b><br>19g Collagen Protein \u2022 5g Creatine \u2022 7g Fiber</b>",
+   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong> </p><p><br></p><p>Banana, Organic Passion Fruits, Organic Mango, Organic Coconut Milk, Organic Medjool Dates, Organic Lion&#39;s Mane, Naked Creatine, Organic Sea Salt, Organic Flaxseed, Organic Collagen, Organic Greek Yogurt (Lactose free), </p><p><br></p><p><strong> 19g Collagen Protein \u2022 5g Creatine \u2022 7g Fiber</strong></p>",
    "popularity_score": 0.2,
    "cross_sell_product_ids": [],
    "variation_type": "3",
@@ -8079,9 +8079,9 @@
    "combo_type_details": {
     "slots": []
    },
-   "updated_date": "2026-12-03T18:00:14+00:00",
+   "updated_date": "2026-12-30T03:34:29+00:00",
    "created_date": "2026-06-18T21:31:01+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-30T03:34:42+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -8291,7 +8291,7 @@
    },
    "updated_date": "2026-11-10T06:37:46+00:00",
    "created_date": "2026-10-17T20:25:25+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -8572,7 +8572,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-08-26T04:42:17+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:28+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -8955,7 +8955,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-07-16T04:14:11+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:29+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -9280,7 +9280,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-07-16T04:10:22+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -9567,7 +9567,7 @@
    },
    "updated_date": "2026-12-22T23:43:59+00:00",
    "created_date": "2026-01-16T23:55:05+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -9688,7 +9688,7 @@
    "visibility": "visible",
    "visibility_tl": "Visible",
    "name": "Beny\u2019s Blendy   (Focus & Brain Support)",
-   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong></p><p><br></p><p>Banana, Organic Mix Berries, Organic Fresh Spinach, Organic Flaxseed, Organic Dates, Sea salt, Organic spirulina greek yogurt (Lactose free) <strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><br></p><p>Protein: 6g Fiber: 13g Sugar: 35g</p>",
+   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong></p><p><strong><em>Deep \u2022 Warm \u2022 Refined</em></strong></p><p><br></p><p>Banana, Organic Mix Berries, Organic Fresh Spinach, Organic Flaxseed, Organic Dates, Sea salt, Greek yogurt (Lactose free), Organic CeylonCinnamon Powder.</p><p><br></p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><br></p><p>Protein: 6g Fiber: 13g Sugar: 35g</p>",
    "popularity_score": 0.05,
    "cross_sell_product_ids": [],
    "variation_type": "3",
@@ -9787,9 +9787,9 @@
    "combo_type_details": {
     "slots": []
    },
-   "updated_date": "2026-12-23T00:11:19+00:00",
+   "updated_date": "2026-12-30T02:49:32+00:00",
    "created_date": "2025-08-18T21:44:38+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-30T02:49:41+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -9999,7 +9999,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-07-16T04:14:12+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -10324,7 +10324,7 @@
    },
    "updated_date": "2026-11-10T17:10:12+00:00",
    "created_date": "2026-07-25T19:50:12+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -10678,7 +10678,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-08-26T04:42:14+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:28+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -11001,7 +11001,7 @@
    "visibility": "visible",
    "visibility_tl": "Visible",
    "name": "Greenergy    (Daily Greens & Inner Balance)",
-   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong></p><p>Banana, Organic Pineapple, Organic Mango, Organic Hawaii green spirulina powder, Organic Sea moss powder, Organic Blue spirulina greek yogurt (lactose free), Organic Fresh spinach, Organic Dates</p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><strong>Protein: 5g Fiber: 9g Sugar: 41g</strong></p>",
+   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong></p><p><strong><em>Fresh \u2022 Botanical \u2022 Crisp</em></strong></p><p><br></p><p>Banana, Organic Pineapple, Organic Mango, Organic Hawaii green spirulina powder, Organic Sea moss powder, Blue spirulina greek yogurt (lactose free), Organic Fresh spinach, Organic Dates, Organic Ginger.</p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><strong>Protein: 5g Fiber: 9g Sugar: 41g</strong></p>",
    "popularity_score": 0.1,
    "cross_sell_product_ids": [],
    "variation_type": "3",
@@ -11104,9 +11104,9 @@
    "combo_type_details": {
     "slots": []
    },
-   "updated_date": "2026-10-21T19:51:07+00:00",
+   "updated_date": "2026-12-30T02:45:46+00:00",
    "created_date": "2025-08-18T21:44:38+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-30T02:45:53+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -11227,7 +11227,7 @@
    "visibility": "visible",
    "visibility_tl": "Visible",
    "name": "Her Power - 38g Plant Protein",
-   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong></p><p><br></p><p><strong>38g Protein \u2022 Plant-Powered Functional Blend</strong></p><p>Organic Blue Spirulina \u2022 Organic Pea Protein \u2022 Organic Creatine \u2022 Organic Cordyceps \u2022 Organic Hemp Hearts \u2022 Organic Pineapple \u2022 Banana \u2022 Organic Mango \u2022 Organic Lactose-Free Greek Yogurt</p><p><br></p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><br></p>",
+   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong></p><p><strong><em>38g Protein </em></strong></p><p><br></p><p>Organic Blue Spirulina Powder \u2022 Naked UnFlavored Vegan Pea Protein \u2022 Naked Creatine \u2022 Organic Cordyceps \u2022 Organic Hemp Hearts \u2022 Organic Pineapple \u2022 Banana \u2022 Organic Mango \u2022 Organic Lactose-Free Greek Yogurt  \u2022  Organic Lemongrass  \u2022 Organic Irish Sea moss.  \u2022 </p><p><br></p><p><strong><u>Nut-free | Tree nut-free ( no cross-contact)</u></strong></p><p><br></p>",
    "popularity_score": 0.05,
    "cross_sell_product_ids": [],
    "variation_type": "3",
@@ -11330,9 +11330,9 @@
    "combo_type_details": {
     "slots": []
    },
-   "updated_date": "2026-12-23T00:13:26+00:00",
+   "updated_date": "2026-12-30T03:02:44+00:00",
    "created_date": "2026-02-28T21:20:17+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-30T03:02:50+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -11453,7 +11453,7 @@
    "visibility": "visible",
    "visibility_tl": "Visible",
    "name": "Think Well - 39g Protein/ 10g Fiber",
-   "short_description": "<strong>Focus \u2022 Energy \u2022 Recover</strong><br><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong><br>Organic Coconut Milk, Layers Freeze-Dried Banana, Organic Greek Yogurt (Lactose Free), Organic Chocolate Pea Protein, Organic Peanut Butter, Naked Peanut Butter Powder, Organic Medjool Dates, Organic Flaxseed, Organic Lion&#39;s Mane, Organic Maca, Organic Sea Salt.<br><strong>Protein: 39.4g Fiber: 10g Sugar: 30g</strong><br>",
+   "short_description": "<p><strong>NO ADDED SUGAR - Naturally Sweetened with Whole Fruit</strong> </p><p><strong><em>Focus \u2022 Energy \u2022 Recover</em></strong><em> </em></p><p><br></p><p>Organic Coconut Milk, Layers Freeze-Dried Banana, Greek Yogurt (Lactose Free), Organic Chocolate Pea Protein, Organic Peanut Butter, Naked Peanut Butter Powder, Organic Medjool Dates, Organic Flaxseed, Organic Lion&#39;s Mane, Organic Maca, Organic Sea Salt, Organic Vanilla Powder </p><p><br></p><p><strong>Protein: 39.4g Fiber: 10g Sugar: 30g</strong></p>",
    "popularity_score": 0.05,
    "cross_sell_product_ids": [],
    "variation_type": "3",
@@ -11546,9 +11546,9 @@
    "combo_type_details": {
     "slots": []
    },
-   "updated_date": "2026-11-03T17:31:22+00:00",
+   "updated_date": "2026-12-30T02:51:45+00:00",
    "created_date": "2026-07-19T23:08:01+00:00",
-   "indexed_date": "2026-12-23T17:00:23+00:00",
+   "indexed_date": "2026-12-30T02:54:01+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -11668,7 +11668,7 @@
    "square_id": "VLK7BDLF3CHWWWUKENU3PK4C",
    "visibility": "visible",
    "visibility_tl": "Visible",
-   "name": "Nam Hom Mango Coco",
+   "name": "Mango Coco",
    "short_description": "<p><strong>Steady Energy \u2022 Fiber-Rich</strong></p><p><br></p><p><strong>NO ADDED SUGAR \u2022 Naturally Sweetened with Whole Fruit</strong></p><p><strong>Layers-Made Base:</strong> \u2022 Organic Nam Hom Young Coconut Meat \u2022Banana \u2022 Organic Mango \u2022 Organic Coconut Cream \u2022 Organic Dates \u2022 Organic Flaxseed \u2022 Sea Salt</p><p><br></p><p><strong>Toppings:</strong> Layers Crumble \u2022 Organic Fresh Mango \u2022 Layers Granola \u2022 Organic Cacao Nibs \u2022 Organic Bee Pollen \u2022Layers Oat &amp; Chia Pudding </p><p><br></p><p><strong><em><u>Allergens:</u></em></strong><em><u> Oat &amp; Chia Pudding contains tree nuts (almond). Layers Crumble contains tree nuts and dairy. Cross-contact with other nuts is possible</u></em></p>",
    "popularity_score": 0.05,
    "cross_sell_product_ids": [],
@@ -11711,8 +11711,8 @@
    },
    "only_subscribable": false,
    "fulfillable": true,
-   "site_link": "product/nam-hom-mango-coco/VLK7BDLF3CHWWWUKENU3PK4C",
-   "absolute_site_link": "https://layerssuperfoodbar.square.site/product/nam-hom-mango-coco/VLK7BDLF3CHWWWUKENU3PK4C",
+   "site_link": "product/mango-coco/VLK7BDLF3CHWWWUKENU3PK4C",
+   "absolute_site_link": "https://layerssuperfoodbar.square.site/product/mango-coco/VLK7BDLF3CHWWWUKENU3PK4C",
    "permalink": null,
    "seo_product_image_id": "ARDSS6DRI53FDMBIPHD5B2VC",
    "seo_page_description": null,
@@ -11774,9 +11774,9 @@
    "combo_type_details": {
     "slots": []
    },
-   "updated_date": "2026-12-22T23:01:27+00:00",
+   "updated_date": "2026-12-30T03:35:14+00:00",
    "created_date": "2026-06-30T04:21:59+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-30T03:35:24+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -12004,7 +12004,7 @@
    },
    "updated_date": "2026-12-23T00:08:56+00:00",
    "created_date": "2025-08-18T22:24:32+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": false,
     "delivery": false,
@@ -12214,7 +12214,7 @@
    },
    "updated_date": "2026-11-18T16:52:09+00:00",
    "created_date": "2026-11-10T06:30:36+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:28+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -12567,7 +12567,7 @@
    },
    "updated_date": "2026-10-11T22:09:21+00:00",
    "created_date": "2026-07-22T02:59:59+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -12979,7 +12979,7 @@
    },
    "updated_date": "2026-11-10T17:11:02+00:00",
    "created_date": "2026-07-16T04:10:53+00:00",
-   "indexed_date": "2026-12-23T17:00:21+00:00",
+   "indexed_date": "2026-12-24T17:00:27+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
@@ -13275,7 +13275,7 @@
    },
    "updated_date": "2026-11-18T16:57:52+00:00",
    "created_date": "2026-07-25T19:50:09+00:00",
-   "indexed_date": "2026-12-23T17:00:22+00:00",
+   "indexed_date": "2026-12-24T17:00:26+00:00",
    "preordering": {
     "pickup": null,
     "delivery": false,
