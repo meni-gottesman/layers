@@ -1,13 +1,7 @@
 /* ============================================================================
    Layers Superfood Bar — site runtime (v2, multi-page)
-   Progressive enhancement throughout: every page is readable and every link
-   works with JS disabled. GSAP is optional; if it fails to load nothing hides.
-
-   Hard-won resilience notes — do not "simplify" these away:
-   - requestAnimationFrame is throttled to ZERO in background tabs, on bfcache
-     restore and in low-power mode, which silently stops GSAP, ScrollTrigger
-     AND IntersectionObserver. Anything that hides content must be recoverable
-     by a plain timer, and anything that locks scroll must not depend on rAF.
+   Page content is visible by default. Keep scroll locks and modal cleanup
+   independent of animation frames, which can stall in background tabs.
    ========================================================================== */
 (function () {
   'use strict';
@@ -99,6 +93,22 @@
   }
 
   /* --------------------------------------------------------------------- */
+  /* A single, deliberate horizontal swipe. Leave vertical scrolling and
+     two-finger zoom to the browser. */
+  function onSwipe(el, action) {
+    var start;
+    el.addEventListener('touchstart', function (e) {
+      start = e.touches.length === 1 ? e.touches[0] : null;
+    }, { passive: true });
+    el.addEventListener('touchcancel', function () { start = null; });
+    el.addEventListener('touchend', function (e) {
+      if (!start) return;
+      var end = e.changedTouches[0], dx = end.clientX - start.clientX, dy = end.clientY - start.clientY;
+      start = null;
+      if (Math.abs(dx) > Math.max(44, Math.abs(dy) * 1.5)) action(dx);
+    }, { passive: true });
+  }
+
   /* 2 · Mobile drawer                                                      */
   /* --------------------------------------------------------------------- */
   function initDrawer() {
@@ -154,34 +164,100 @@
   }
 
   /* --------------------------------------------------------------------- */
-  /* 2b · Home: the slow row of photo cards at the top. It moves by CSS     */
-  /*      (a long, linear drift, styles.css .reel); this adds the pause     */
-  /*      button (WCAG 2.2.2) and stops it while it is off screen. With     */
-  /*      prefers-reduced-motion it never moves: a row you can swipe.        */
-  /* --------------------------------------------------------------------- */
+  /* The compositor handles continuous drift. Scrub that same animation
+     during a drag so the transition back to autoplay has no seam. */
   function initCarousel() {
-    $$('[data-reel]').forEach(function (reel) {
-      var btn = $('[data-reel-toggle]', reel);
-      var paused = false;
-      function set(next) {
-        paused = next;
-        reel.classList.toggle('is-paused', paused);
-        if (btn) {
-          btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-          btn.textContent = paused ? 'Play' : 'Pause';
-        }
+    var reel = $('[data-reel]');
+    if (!reel) return;
+    var track = $('.reel__track', reel), btn = $('[data-reel-toggle]', reel);
+    var cards = $$('.reel__card:not(.reel__card--copy)', track);
+    var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var paused = false, drag = null, frame = 0, drift;
+    var step = 16000, duration = cards.length * step;
+
+    function configure() {
+      cancelAnimationFrame(frame);
+      drag = null;
+      reel.classList.remove('is-dragging');
+      reel.style.setProperty('--reel-time', duration + 'ms');
+      reel.classList.toggle('is-moving', !preference.matches && cards.length > 1);
+      drift = track.getAnimations && track.getAnimations()[0];
+      btn.hidden = !drift;
+      if (drift) reel.scrollLeft = 0;
+    }
+    configure();
+    if (preference.addEventListener) preference.addEventListener('change', configure);
+
+    function pause(next) {
+      paused = next;
+      reel.classList.toggle('is-paused', paused);
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.textContent = paused ? 'Play' : 'Pause';
+    }
+    btn.addEventListener('click', function () { pause(!paused); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        reel.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+      }).observe(reel);
+    }
+
+    function seek(time) {
+      drift.currentTime = (time % duration + duration) % duration;
+    }
+    function settle(to) {
+      cancelAnimationFrame(frame);
+      var from = drift.currentTime, start = performance.now();
+      reel.classList.add('is-dragging');
+      function tick(now) {
+        var t = Math.min(1, (now - start) / 440);
+        seek(from + (to - from) * (1 - Math.pow(1 - t, 3)));
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else reel.classList.remove('is-dragging');
       }
-      if (reduceMotion) { if (btn) btn.hidden = true; return; }
-      reel.classList.add('is-moving');
-      if (btn) {
-        btn.hidden = false;
-        btn.addEventListener('click', function () { set(!paused); });
+      frame = requestAnimationFrame(tick);
+    }
+    reel.addEventListener('keydown', function (e) {
+      if (!drift || !['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+      e.preventDefault();
+      pause(true);
+      settle((Math.round(drift.currentTime / step) + (e.key === 'ArrowLeft' ? -1 : 1)) * step);
+    });
+    track.addEventListener('pointerdown', function (e) {
+      if (!drift || !e.isPrimary || e.button !== 0) return;
+      cancelAnimationFrame(frame);
+      var stride = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      drag = { x: e.clientX, time: drift.currentTime, stride: stride };
+      reel.classList.add('is-dragging');
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', function (e) {
+      if (drag && e.isPrimary) seek(drag.time + (drag.x - e.clientX) / drag.stride * step);
+    });
+    track.addEventListener('lostpointercapture', function () {
+      if (!drag) return;
+      drag = null;
+      settle(Math.round(drift.currentTime / step) * step);
+    });
+  }
+
+  function initLocations() {
+    $$('.loc__switch').forEach(function (button) {
+      var media = button.parentElement, inside = $('.loc__inside', media);
+      var photo = $('img', inside), outside = $('picture', media);
+      function swap() {
+        var active = media.classList.toggle('is-inside');
+        inside.setAttribute('aria-hidden', String(!active));
+        outside.setAttribute('aria-hidden', String(active));
+        button.setAttribute('aria-label', active ? 'Previous photo' : 'Next photo');
       }
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-          reel.classList.toggle('is-offscreen', !entries[0].isIntersecting);
-        }).observe(reel);
+      function ready() {
+        if (!photo.naturalWidth) return;
+        button.hidden = false;
+        button.addEventListener('click', swap);
+        onSwipe(media, swap);
       }
+      if (photo.complete) ready();
+      else photo.addEventListener('load', ready, { once: true });
     });
   }
 
@@ -467,7 +543,6 @@
         if (statusEl) statusEl.textContent = 'Live from Square. Prices and availability are confirmed when you order.';
         if (changed) {
           document.dispatchEvent(new CustomEvent('layers:menu-rendered'));
-          if (window.gsap && window.ScrollTrigger) window.ScrollTrigger.refresh();
         }
       })
       .catch(markCached);   // Square unreachable — the curated menu stays as built
@@ -805,10 +880,7 @@
 
 
   /* --------------------------------------------------------------------- */
-  /* 7c · Deep links. ScrollTrigger's load-time refresh restores the saved  */
-  /*      scroll position and cancels the browser's jump to #hash, and the  */
-  /*      live menu re-renders above it. Re-land until the visitor scrolls. */
-  /* --------------------------------------------------------------------- */
+  /* 7c · Re-land a deep link if the live menu changes above it.           */
   function initHashLanding() {
     var id = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
     var target = id && document.getElementById(id);
@@ -824,109 +896,7 @@
     }
     document.addEventListener('layers:menu-rendered', land);
     window.addEventListener('load', function () { window.setTimeout(land, 60); });
-    if (window.ScrollTrigger && window.ScrollTrigger.addEventListener) {
-      window.ScrollTrigger.addEventListener('refresh', land);
-    }
     [400, 1200, 2600].forEach(function (ms) { window.setTimeout(land, ms); });
-  }
-
-  /* --------------------------------------------------------------------- */
-  /* 8 · Motion — reveals per section, hero load-in, rescue sweep           */
-  /* --------------------------------------------------------------------- */
-  function initMotion() {
-    if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
-
-    var gsap = window.gsap, ST = window.ScrollTrigger;
-    gsap.registerPlugin(ST);
-
-    // Hero load-in — set+to, never from(): recoverable when rAF is dead.
-    var heroItems = $$('[data-hero-item]');
-    if (heroItems.length) {
-      heroItems.forEach(function (el) { el.classList.add('dc-reveal-armed'); });
-      gsap.set(heroItems, { opacity: 0, y: 26 });
-      gsap.to(heroItems, {
-        opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .14, delay: .15,
-        onStart: function () {
-          heroItems.forEach(function (el) { el.classList.remove('dc-reveal-armed'); });
-        }
-      });
-    }
-
-    var heroImg = $('#hero');
-    if (heroImg) {
-      gsap.to(heroImg, {
-        // 10%, not more: .hero__media extends 12% above the hero (styles.css),
-        // so this travel can never expose the ground behind the image.
-        yPercent: 10, ease: 'none',
-        scrollTrigger: { trigger: '#who', start: 'top top', end: 'bottom top', scrub: true }
-      });
-    }
-
-    // Reveal the direct children of every content section below the hero —
-    // but never menu cards (a shopper scanning fast must not chase fade-ins).
-    $$('main > section:not(.hero):not([aria-label="Menu preview"])').forEach(function (sec) {
-      if (sec.closest('.menu-wrap')) return;
-      $$(':scope > .wrap, :scope > .comp-a__panel, :scope > .band__quote, :scope > .band__inner', sec)
-        .forEach(function (el) {
-          el.classList.add('dc-reveal-armed');
-          gsap.set(el, { opacity: 0, y: 30 });
-          ST.create({
-            trigger: el, start: 'top 88%', once: true,
-            onEnter: function () {
-              el.classList.remove('dc-reveal-armed');
-              gsap.to(el, { opacity: 1, y: 0, duration: .85, ease: 'power3.out' });
-            }
-          });
-        });
-    });
-
-    // V3 editorial blocks opt in explicitly: only the few lines of copy move.
-    // Photographs never fade in — an image-led page must not make people wait.
-    $$('[data-reveal]').forEach(function (el) {
-      if (el.classList.contains('dc-reveal-armed')) return;
-      el.classList.add('dc-reveal-armed');
-      gsap.set(el, { opacity: 0, y: 30 });
-      ST.create({
-        trigger: el, start: 'top 90%', once: true,
-        onEnter: function () {
-          el.classList.remove('dc-reveal-armed');
-          gsap.to(el, { opacity: 1, y: 0, duration: .85, ease: 'power3.out' });
-        }
-      });
-    });
-
-    // Keyboard rescue: an armed (still transparent) element that takes focus is
-    // revealed at once, so focus never lands on something invisible.
-    document.addEventListener('focusin', function (e) {
-      var el = e.target && e.target.closest ? e.target.closest('.dc-reveal-armed') : null;
-      if (!el) return;
-      el.classList.remove('dc-reveal-armed');
-      gsap.set(el, { opacity: 1, y: 0 });
-    });
-
-    /* Rescue sweep: timers fire when rAF does not. Un-hides only what is in
-       the viewport, so below-fold reveals keep their animation. */
-    function rescueVisible() {
-      var armed = $$('.dc-reveal-armed');
-      armed.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) {
-          el.classList.remove('dc-reveal-armed');
-          gsap.set(el, { opacity: 1, y: 0 });
-        }
-      });
-      return armed.length;
-    }
-    var sweep = window.setInterval(function () {
-      if (rescueVisible() === 0) window.clearInterval(sweep);
-    }, 1500);
-    window.setTimeout(function () { rescueVisible(); ST.refresh(); }, 2600);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) { rescueVisible(); ST.refresh(); }
-    });
-    window.addEventListener('pageshow', function (e) {
-      if (e.persisted) { rescueVisible(); ST.refresh(); }
-    });
   }
 
   /* --------------------------------------------------------------------- */
@@ -1230,7 +1200,7 @@
     initAlbums();
     initFilm();
     initCateringForm();
-    initMotion();
+    initLocations();
     initHashLanding();
     initStaffMode();
     initPublishStatus();

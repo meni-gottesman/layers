@@ -460,17 +460,12 @@ main{display:flex;flex-direction:column}
 }
 
 /* ================================= MOTION ================================ */
-/* Base hidden states are applied by JS only when GSAP is available, so the
-   page is fully readable with JS disabled or when the CDN-less bundle fails. */
-.dc-reveal-armed{opacity:0;visibility:hidden}
-
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{
     animation-duration:.001ms!important;animation-iteration-count:1!important;
     transition-duration:.001ms!important;scroll-behavior:auto!important;
   }
-  .dc-reveal-armed{opacity:1;visibility:visible}
   .btn:hover{transform:none}
   .menu-card:hover .menu-card__media img,
   .day-tile:hover img,.album-cover:hover img{transform:none}
@@ -1046,11 +1041,6 @@ a.ed-tile:hover .ed-label__cta svg{transform:translateX(3px)}
    invisible tab stops inside aria-hidden. The JS removes [hidden] and forces a
    reflow before opening, so the slide-in transition still runs. */
 .drawer[hidden],.drawer-scrim[hidden]{display:none}
-
-/* Scroll reveals hide with opacity only (main.js no longer uses autoAlpha):
-   visibility:hidden removed below-fold links and copy from the tab order and
-   the screen-reader tree until scrolled. */
-.dc-reveal-armed{visibility:visible}
 
 /* Focus ring visible on any ground: green ring with a cream halo, so it reads on
    the wall colour, on photography, on the green footer and on green buttons. */
@@ -1991,18 +1981,25 @@ body{background:var(--ground);font-family:var(--sans);color:var(--ink)}
 .reel__card img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
 .reel__card--copy{display:none}
 .reel.is-moving .reel__card--copy{display:block}
-.reel.is-moving .reel__track{animation:reel-drift var(--reel-time,90s) linear infinite}
+.reel.is-moving .reel__track{animation:reel-drift var(--reel-time,90s) linear infinite;
+  touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
+.reel.is-moving .reel__track img{pointer-events:none}
+.reel.is-moving.is-dragging .reel__track{animation-play-state:paused;cursor:grabbing}
+.reel:focus-visible{outline-offset:-4px}
 .reel.is-moving.is-paused .reel__track,.reel.is-moving.is-offscreen .reel__track{animation-play-state:paused}
-.reel.is-moving:hover .reel__track,.reel.is-moving:focus-within .reel__track{animation-play-state:paused}
-@keyframes reel-drift{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 6px))}}
+@keyframes reel-drift{from{transform:translateX(0)}to{transform:translateX(calc(-50% + var(--g) - 6px))}}
 /* not moving (no JS, or reduced motion): a row you can swipe */
 .reel:not(.is-moving){overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .reel:not(.is-moving)::-webkit-scrollbar{display:none}
 .reel:not(.is-moving) .reel__card{scroll-snap-align:start;scroll-margin-left:var(--g)}
-.reel__toggle{position:absolute;right:calc(var(--g) + 10px);bottom:12px;min-height:34px;padding:0 14px;font-size:13px}
-.reel__toggle[hidden]{display:none}
+.reel__toggle{position:absolute;left:calc(var(--g) + 14px);bottom:16px;min-height:44px;
+  min-width:94px;padding:0 16px;font-size:13px}
+.reel__toggle::before{content:"";width:4px;height:12px;border-inline:3px solid;box-sizing:content-box}
+.reel__toggle[aria-pressed="true"]::before{width:0;height:0;border:6px solid transparent;
+  border-left:10px solid currentColor;border-right:0}
+.reel__toggle[hidden],.loc__switch[hidden]{display:none}
 @media (min-width:768px){.reel__card{width:min(43vw,460px)}.reel__track{gap:16px}
-  @keyframes reel-drift{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}}
+  @keyframes reel-drift{from{transform:translateX(0)}to{transform:translateX(calc(-50% + var(--g) - 8px))}}}
 @media (min-width:1100px){.reel__card{width:min(32vw,560px)}}
 @media (prefers-reduced-motion:reduce){.reel.is-moving .reel__track{animation:none}.reel__card--copy{display:none!important}}
 
@@ -2095,6 +2092,13 @@ a.arrow-row:hover .icon-arrow{transform:translate(2px,-2px)}
 .loc + .loc{margin-top:16px}
 .loc__media{position:relative;overflow:hidden;background:var(--card-deep)}
 .loc__media img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block}
+.loc__inside{position:absolute;inset:0;opacity:0;transition:opacity .75s var(--ease)}
+.loc__inside img{height:100%;transform:scale(1.045);transition:transform 1.2s var(--ease)}
+.is-inside .loc__inside{opacity:1}
+.is-inside .loc__inside img{transform:none}
+.loc__switch{position:absolute;bottom:16px;right:16px;width:48px;height:48px;padding:0}
+.loc__switch svg{width:22px;height:auto}
+.is-inside .loc__switch svg{transform:rotate(180deg)}
 .loc__media:not(:has(img)){min-height:200px}
 .loc__pills{position:absolute;left:12px;top:12px;display:flex;gap:6px;margin:0;padding:0;list-style:none}
 .loc__pills .pill{min-height:30px;padding:0 12px;font-size:13px;font-weight:600;cursor:default}
@@ -2144,7 +2148,7 @@ a.arrow-row:hover .icon-arrow{transform:translate(2px,-2px)}
 .legal .prose p strong:only-child{display:block;font:400 clamp(22px,2.4vw,28px)/1.2 var(--serif);margin-top:12px;color:var(--ink)}
 .faq__item{border-radius:0}
 .albums__grid{gap:10px}
-.albums{padding-left:var(--g);padding-right:var(--g)}
+.albums{margin-top:0;padding-left:var(--g);padding-right:var(--g)}
 .album-tile .ed-label{text-align:left;padding-left:2px}
 .menu-card{border-radius:var(--radius);overflow:hidden}
 .menu-card__media,.menu-card__media img{border-radius:var(--radius)}
@@ -2229,6 +2233,11 @@ a.arrow-row:hover .icon-arrow{transform:translate(2px,-2px)}
 .album-grid__count{letter-spacing:.06em}
 .album-grid__photo{border-radius:clamp(12px,1.3vw,20px)}
 .menu-group{margin-top:clamp(40px,5vw,72px)}
+.menu-head .menu__note{max-width:34em;text-wrap:balance}
+@media (max-width:720px){
+  .page-catering .ed-tile--wide .ed-media img,.page-story .story-media.ed-tile--wide img{aspect-ratio:auto}
+  .page-how .chapter .prose p:first-child{margin-top:0}
+}
 .menu-card{overflow:visible}
 .menu-card__name{font-size:clamp(16px,1.3vw,19px);font-weight:600;text-wrap:balance}
 .chiprail__track{gap:6px;padding-block:10px}
@@ -2244,3 +2253,35 @@ a.arrow-row:hover .icon-arrow{transform:translate(2px,-2px)}
 .faq__item summary{transition:color .25s var(--ease)}
 .faq__item summary:hover,.faq__item[open] summary{color:var(--bop)}
 .faq__item[open] .body{max-width:64ch}
+
+/* Scroll effects stay entirely in CSS. The resting state is always legible.
+   Only large editorial photos move. Menu items stay still while scanning. */
+@keyframes settle-in{from{translate:0 22px}to{translate:0 0}}
+@keyframes photo-depth{from{scale:1.065;translate:0 -1.5%}to{scale:1.016;translate:0 .6%}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    :is([data-reveal],.order-card .card-title,.runclub__title,.album-grid__head,
+        .chapter__title,.chapter__line,.loc__body,.visit-locs .card-title,.story-close .ed-statement){
+      animation:settle-in linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    :is(.ed-tile--wide,.ed-split__media,.ed-contained,.page-story .ed-row) .ed-media img,
+    .loc__media > picture img{
+      animation:photo-depth linear both;animation-timeline:view();animation-range:cover}
+  }
+  :is(a.pill,button.pill:not(.pill--off),.hdr__menu,.btn,.chip,.drawer__close,.viewer__nav,.viewer__close){
+    transition:transform .35s var(--ease),scale .25s var(--ease),background-color .25s,color .25s,box-shadow .25s}
+  :is(a.pill,button.pill:not(.pill--off),.hdr__menu,.btn,.chip,.drawer__close,.viewer__nav,.viewer__close):active{
+    scale:.96;transition-duration:.1s}
+  .arrow-row__name,.drawer__arrow,.foot__links span[aria-hidden],.hdr__menu-icon span{
+    transition:transform .4s var(--ease),color .3s}
+  @media (hover:hover){
+    :is(a.pill,button.pill:not(.pill--off),.hdr__menu):hover{transform:translateY(-2px)}
+    .hdr__menu:hover .hdr__menu-icon span:first-child{transform:translateX(2px)}
+    .hdr__menu:hover .hdr__menu-icon span:last-child{transform:translateX(-2px)}
+    a.arrow-row:hover .arrow-row__name{transform:translateX(6px)}
+    .foot__links a:hover span[aria-hidden],.drawer__nav a:hover .drawer__arrow{transform:translateX(4px)}
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .loc__inside img,.album-grid__photo:hover img,.album-tile:hover .ed-media img,
+  .album-tile:focus-visible .ed-media img,.menu-card:hover .menu-card__media img,a.arrow-row:hover .icon-arrow{transform:none}
+}
