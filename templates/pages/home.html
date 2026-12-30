@@ -1,5 +1,5 @@
 {#- HOME (Dec 2026 redesign, after Common Supply; the client's brief is the
-    order): the opening — the wordmark, one line and a slow row of photo cards
+    order): the opening — the wordmark, one line over slowly dissolving photographs
     — always first, then the sections in the order of home_layout
     (content/pages/home.json "Page layout", tools/content.home_layout).
     Usual order (content.HOME_DEFAULT): ORDER AHEAD -> LAYERS RUN CLUB ->
@@ -45,10 +45,10 @@
 {% if section_name == "order" %}
 {%- set o = page.order %}
 
-{# 2 · Order ahead: the Square store's categories as "↳ Name" rows; a
+{# 2 · Order ahead: the Square store's categories as a list; a
      category still in the works says Coming soon and isn't a link. #}
 <section class="order-card" aria-labelledby="order-title"{{ edit_attr(edit_page, "Edit “Order ahead”: the heading and the categories (in the editor: Order ahead)") }}>
-  <div class="order-card__photo">{{ pic("home/bowls", sizes="(max-width: 820px) 100vw, 50vw") }}</div>
+  <div class="order-card__photo">{{ pic("home/bowls", sizes="(max-width: 767px) 100vw, 46vw") }}</div>
   <div class="order-card__body">
   <h2 id="order-title" class="card-title">{{ o.heading }}</h2>
   <ul class="arrow-list" role="list">
@@ -56,7 +56,7 @@
 {% if c.coming_soon %}
     <li><span class="arrow-row arrow-row--soon"><span class="arrow-row__arrow" aria-hidden="true">↳</span><span class="arrow-row__name">{{ c.name }}</span><span class="tag">Coming soon</span></span></li>
 {% elif c.link.strip() %}
-    <li><a class="arrow-row" href="{{ c.link.strip() }}" target="_blank" rel="noopener"><span class="arrow-row__arrow" aria-hidden="true">↳</span><span class="arrow-row__name">{{ c.name }}</span>{{ icons.arrow_ne() }}{{ icons.sq_hint() }}</a></li>
+    <li><a class="arrow-row" href="{{ c.link.strip() }}" target="_blank" rel="noopener"><span class="arrow-row__arrow" aria-hidden="true">↳</span><span class="arrow-row__name">{{ c.name }}</span>{{ icons.sq_hint() }}</a></li>
 {% else %}
     <li><span class="arrow-row"><span class="arrow-row__arrow" aria-hidden="true">↳</span><span class="arrow-row__name">{{ c.name }}</span></span></li>
 {% endif %}
@@ -70,16 +70,17 @@
 {# 3 · Layers Run Club (content/pages/run-club.json): the Wednesday run, a
      few photos from the latest run's album, and the button to /run-club. #}
 <section class="runclub" aria-labelledby="runclub-title"{{ edit_attr(edit_url("pages/run-club"), "Edit the Run Club words (Pages › Layers Run Club)") }}>
-  <div class="runclub__text">
-    {{ runclub.block(run_club, "h2") }}
-  </div>
 {% if photos %}
   <ul class="runclub__photos runclub__photos--{{ photos|length }}" role="list"{{ edit_attr(edit_url("albums"), "Edit the Run Club photos (Photo albums: the first Run Club album is the latest run)") }}>
 {% for p in photos %}
-    <li><picture><source type="image/webp" srcset="{% if p.src != p.small %}{{ p.small }}.webp 960w, {% endif %}{{ p.src }}.webp {{ p.w }}w" sizes="(max-width: 720px) 50vw, 25vw"><img src="{{ p.small }}.jpg" srcset="{% if p.src != p.small %}{{ p.small }}.jpg 960w, {% endif %}{{ p.src }}.jpg {{ p.w }}w" sizes="(max-width: 720px) 50vw, 25vw" width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.alt }}" loading="lazy" decoding="async"></picture></li>
+{%- set sizes = "(max-width: 767px) " ~ ("100vw" if loop.first and photos|length % 2 else "50vw") ~ ", " ~ ("34vw" if photos|length == 3 else "50vw") %}
+    <li><picture><source type="image/webp" srcset="{% if p.src != p.small %}{{ p.small }}.webp 960w, {% endif %}{{ p.src }}.webp {{ p.w }}w" sizes="{{ sizes }}"><img src="{{ p.small }}.jpg" srcset="{% if p.src != p.small %}{{ p.small }}.jpg 960w, {% endif %}{{ p.src }}.jpg {{ p.w }}w" sizes="{{ sizes }}" width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.alt }}" loading="lazy" decoding="async"></picture></li>
 {% endfor %}
   </ul>
 {% endif %}
+  <div class="runclub__text">
+    {{ runclub.block(run_club, "h2") }}
+  </div>
 {% if link_live("/run-club") %}
   <p class="runclub__more"><a class="pill pill--solid pill--lg" href="/run-club">{{ run_club.button_label }}</a></p>
 {% endif %}
@@ -159,19 +160,17 @@
     <span class="ed-media">{{ pic("home/community-1", sizes="100vw") }}</span>
     <figcaption class="ed-label">{{ c.wide.caption }}</figcaption>
   </figure>
-{# exactly four squares, two rows of two (photo slots in src-img/slot-specs.json) #}
+{# Four square slots, paired on phones. #}
 {%- set square_slots = ["home/community-2", "home/community-3", "home/community-4", "home/community-6"] %}
-{% for pair in [[0, 1], [2, 3]] %}
 
   <div class="ed-row ed-row--2">
-{% for i in pair %}
+{% for slot in square_slots %}
     <figure class="ed-tile">
-      <span class="ed-media">{{ pic(square_slots[i], sizes="(max-width: 720px) 100vw, 50vw") }}</span>
-      <figcaption class="ed-label">{{ c.squares[i].caption }}</figcaption>
+      <span class="ed-media">{{ pic(slot, sizes="(max-width: 767px) 50vw, 25vw") }}</span>
+      <figcaption class="ed-label">{{ c.squares[loop.index0].caption }}</figcaption>
     </figure>
 {% endfor %}
   </div>
-{% endfor %}
 {% if events_upcoming %}
 
   {{ events.list(events_upcoming, "h3") }}
@@ -192,8 +191,7 @@
 {% endif %}
 {% elif section_name == "visit" %}
 
-{# 6 · Visit Layers: one card per location (content/locations): a large
-     photo with its city and state as pills, the address, "See current
+{# 6 · Visit Layers: one photo per location (content/locations), the address, "See current
      hours" (Google Maps — the site lists no hours), and two buttons. #}
 <section class="visit-locs" aria-labelledby="visit-title"{{ edit_attr(edit_page, "Edit the Visit heading and button words (in the editor: Visit)") }}>
   <h2 id="visit-title" class="card-title">{{ page.visit.heading }}</h2>
@@ -208,7 +206,7 @@
       <h3 class="loc__name">{{ loc.name }}</h3>
       <p class="loc__addr"><a href="{{ loc.directions }}" target="_blank" rel="noopener">{{ loc.address }}<span class="sr-only"> (directions, opens Google Maps in a new tab)</span></a></p>
 {% if loc.hours_link %}
-      <p class="loc__hours"><a href="{{ loc.hours_link }}" target="_blank" rel="noopener">{{ page.visit.hours_label }}{{ icons.arrow_ne() }}<span class="sr-only"> (opens Google Maps in a new tab)</span></a></p>
+      <p class="loc__hours"><a href="{{ loc.hours_link }}" target="_blank" rel="noopener">{{ page.visit.hours_label }}<span class="sr-only"> (opens Google Maps in a new tab)</span></a></p>
 {% endif %}
       <div class="loc__ctas">
 {% if link_ok(loc.details_link) %}

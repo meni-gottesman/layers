@@ -1,19 +1,19 @@
 /* ============================================================================
    Layers Superfood Bar — site runtime (v2, multi-page)
    Progressive enhancement throughout: every page is readable and every link
-   works with JS disabled. GSAP is optional; if it fails to load nothing hides.
+   works with JS disabled. Opening photos dissolve without moving the page.
 
    Hard-won resilience notes — do not "simplify" these away:
    - requestAnimationFrame is throttled to ZERO in background tabs, on bfcache
-     restore and in low-power mode, which silently stops GSAP, ScrollTrigger
-     AND IntersectionObserver. Anything that hides content must be recoverable
+     restore and in low-power mode, which can also stall IntersectionObserver.
+     Anything that hides content must be recoverable
      by a plain timer, and anything that locks scroll must not depend on rAF.
    ========================================================================== */
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduceMotion = motionQuery && motionQuery.matches;
 
   var $  = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -154,27 +154,31 @@
   }
 
   /* --------------------------------------------------------------------- */
-  /* 2b · Home: the slow row of photo cards at the top. It moves by CSS     */
-  /*      (a long, linear drift, styles.css .reel); this adds the pause     */
-  /*      button (WCAG 2.2.2) and stops it while it is off screen. With     */
-  /*      prefers-reduced-motion it never moves: a row you can swipe.        */
-  /* --------------------------------------------------------------------- */
+  /* 2b · Opening. Only advance to a loaded photo while in view. */
+  var openingStarted = false;
   function initOpening() {
     var list = $('[data-opening]'), btn = $('[data-opening-toggle]');
     var photos = list ? $$('.opening__photo', list) : [];
-    if (photos.length < 2 || reduceMotion) return;
-    var at = 0, paused = false, seen = true;
+    if (photos.length < 2 || reduceMotion || openingStarted) return;
+    openingStarted = true;
+    var at = 0, candidate = 1, paused = false, seen = true;
     // each photo is fetched while the one before it is showing
     function ready(i) { var img = $('img', photos[i % photos.length]); if (img) img.loading = 'eager'; }
     ready(1);
     setInterval(function () {
-      if (paused || !seen || document.hidden) return;
-      var next = (at + 1) % photos.length, img = $('img', photos[next]);
-      if (img && !img.complete) return;                     // slow connection: stay on this photo
-      photos[at].classList.remove('is-on');
-      photos[next].classList.add('is-on');
-      at = next; ready(at + 1);
-    }, 6000);
+      if (reduceMotion || paused || !seen || document.hidden) return;
+      var img = $('img', photos[candidate]);
+      if (img && !img.complete) return;
+      // Skip a failed request without ever fading to an empty frame.
+      if (img && img.naturalWidth) {
+        photos[at].classList.remove('is-on');
+        photos[candidate].classList.add('is-on');
+        at = candidate;
+      }
+      candidate = (candidate + 1) % photos.length;
+      if (candidate === at) candidate = (at + 1) % photos.length;
+      ready(candidate);
+    }, 8500);
     if (btn) {
       btn.hidden = false;
       btn.addEventListener('click', function () {
@@ -470,7 +474,6 @@
         if (statusEl) statusEl.textContent = 'Live from Square. Prices and availability are confirmed when you order.';
         if (changed) {
           document.dispatchEvent(new CustomEvent('layers:menu-rendered'));
-          if (window.gsap && window.ScrollTrigger) window.ScrollTrigger.refresh();
         }
       })
       .catch(markCached);   // Square unreachable — the curated menu stays as built
@@ -811,10 +814,7 @@
 
 
   /* --------------------------------------------------------------------- */
-  /* 7c · Deep links. ScrollTrigger's load-time refresh restores the saved  */
-  /*      scroll position and cancels the browser's jump to #hash, and the  */
-  /*      live menu re-renders above it. Re-land until the visitor scrolls. */
-  /* --------------------------------------------------------------------- */
+  /* 7c · Restore the target after the live menu renders, until user input. */
   function initHashLanding() {
     var id = location.hash ? decodeURIComponent(location.hash.slice(1)) : '';
     var target = id && document.getElementById(id);
@@ -830,108 +830,20 @@
     }
     document.addEventListener('layers:menu-rendered', land);
     window.addEventListener('load', function () { window.setTimeout(land, 60); });
-    if (window.ScrollTrigger && window.ScrollTrigger.addEventListener) {
-      window.ScrollTrigger.addEventListener('refresh', land);
-    }
     [400, 1200, 2600].forEach(function (ms) { window.setTimeout(land, ms); });
   }
 
   /* --------------------------------------------------------------------- */
-  /* 8 · Motion — reveals per section, hero load-in, rescue sweep           */
-  /* --------------------------------------------------------------------- */
+  /* 8 · Respect a change of motion preference while the page is open. */
   function initMotion() {
-    if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
-
-    var gsap = window.gsap, ST = window.ScrollTrigger;
-    gsap.registerPlugin(ST);
-
-    // Hero load-in — set+to, never from(): recoverable when rAF is dead.
-    var heroItems = $$('[data-hero-item]');
-    if (heroItems.length) {
-      heroItems.forEach(function (el) { el.classList.add('dc-reveal-armed'); });
-      gsap.set(heroItems, { opacity: 0, y: 26 });
-      gsap.to(heroItems, {
-        opacity: 1, y: 0, duration: .9, ease: 'power3.out', stagger: .14, delay: .15,
-        onStart: function () {
-          heroItems.forEach(function (el) { el.classList.remove('dc-reveal-armed'); });
-        }
-      });
-    }
-
-    var heroImg = $('#hero');
-    if (heroImg) {
-      gsap.to(heroImg, {
-        // 10%, not more: .hero__media extends 12% above the hero (styles.css),
-        // so this travel can never expose the ground behind the image.
-        yPercent: 10, ease: 'none',
-        scrollTrigger: { trigger: '#who', start: 'top top', end: 'bottom top', scrub: true }
-      });
-    }
-
-    // Reveal the direct children of every content section below the hero —
-    // but never menu cards (a shopper scanning fast must not chase fade-ins).
-    $$('main > section:not(.hero):not([aria-label="Menu preview"])').forEach(function (sec) {
-      if (sec.closest('.menu-wrap')) return;
-      $$(':scope > .wrap, :scope > .comp-a__panel, :scope > .band__quote, :scope > .band__inner', sec)
-        .forEach(function (el) {
-          el.classList.add('dc-reveal-armed');
-          gsap.set(el, { opacity: 0, y: 30 });
-          ST.create({
-            trigger: el, start: 'top 88%', once: true,
-            onEnter: function () {
-              el.classList.remove('dc-reveal-armed');
-              gsap.to(el, { opacity: 1, y: 0, duration: .85, ease: 'power3.out' });
-            }
-          });
-        });
-    });
-
-    // V3 editorial blocks opt in explicitly: only the few lines of copy move.
-    // Photographs never fade in — an image-led page must not make people wait.
-    $$('[data-reveal]').forEach(function (el) {
-      if (el.classList.contains('dc-reveal-armed')) return;
-      el.classList.add('dc-reveal-armed');
-      gsap.set(el, { opacity: 0, y: 30 });
-      ST.create({
-        trigger: el, start: 'top 90%', once: true,
-        onEnter: function () {
-          el.classList.remove('dc-reveal-armed');
-          gsap.to(el, { opacity: 1, y: 0, duration: .85, ease: 'power3.out' });
-        }
-      });
-    });
-
-    // Keyboard rescue: an armed (still transparent) element that takes focus is
-    // revealed at once, so focus never lands on something invisible.
-    document.addEventListener('focusin', function (e) {
-      var el = e.target && e.target.closest ? e.target.closest('.dc-reveal-armed') : null;
-      if (!el) return;
-      el.classList.remove('dc-reveal-armed');
-      gsap.set(el, { opacity: 1, y: 0 });
-    });
-
-    /* Rescue sweep: timers fire when rAF does not. Un-hides only what is in
-       the viewport, so below-fold reveals keep their animation. */
-    function rescueVisible() {
-      var armed = $$('.dc-reveal-armed');
-      armed.forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        if (r.top < window.innerHeight && r.bottom > 0) {
-          el.classList.remove('dc-reveal-armed');
-          gsap.set(el, { opacity: 1, y: 0 });
-        }
-      });
-      return armed.length;
-    }
-    var sweep = window.setInterval(function () {
-      if (rescueVisible() === 0) window.clearInterval(sweep);
-    }, 1500);
-    window.setTimeout(function () { rescueVisible(); ST.refresh(); }, 2600);
-    document.addEventListener('visibilitychange', function () {
-      if (!document.hidden) { rescueVisible(); ST.refresh(); }
-    });
-    window.addEventListener('pageshow', function (e) {
-      if (e.persisted) { rescueVisible(); ST.refresh(); }
+    if (!motionQuery || !motionQuery.addEventListener) return;
+    motionQuery.addEventListener('change', function (event) {
+      reduceMotion = event.matches;
+      if (!reduceMotion) initOpening();
+      var toggle = $('[data-opening-toggle]');
+      if (toggle) toggle.hidden = reduceMotion;
+      var film = $('[data-film] video');
+      if (reduceMotion && film && !film.paused) film.pause();
     });
   }
 

@@ -62,10 +62,10 @@
     "aspect": "1",
     "widths": "half",
     "tuned": {
-      "image": "src-img/originals/studio-berry-cup-stone.jpg",
+      "image": "src-img/originals/studio-blue-drip-palm.jpg",
       "focal": [
         0.5,
-        0.62
+        0.6
       ],
       "zoom": 1.0,
       "edit": {
@@ -715,39 +715,31 @@
       ]
     }
   },
-  "home/slide-1": {
+  "home/slide-5": {
     "tuned": {
-      "image": "src-img/originals/prep-cap-topdown.jpg",
+      "image": "src-img/originals/slicing-bananas.jpg",
       "focal": [
-        0.72,
+        0.55,
         0.5
       ],
-      "zoom": 1.0,
       "edit": {
-        "wb": 0.3,
-        "exposure": 0.35,
-        "shadows": 0.3,
-        "highlights": 0.1,
-        "saturation": -0.08,
-        "denoise": 1
+        "wb": 0.55,
+        "exposure": 0.25,
+        "shadows": 0.2
       }
     }
   },
-  "home/wide-1": {
+  "home/wide-5": {
     "tuned": {
-      "image": "src-img/originals/prep-cap-topdown.jpg",
+      "image": "src-img/originals/slicing-bananas.jpg",
       "focal": [
-        0.58,
-        0.5
+        0.5,
+        0.51
       ],
-      "zoom": 1.0,
       "edit": {
-        "wb": 0.3,
-        "exposure": 0.35,
-        "shadows": 0.3,
-        "highlights": 0.1,
-        "saturation": -0.08,
-        "denoise": 1
+        "wb": 0.55,
+        "exposure": 0.25,
+        "shadows": 0.2
       }
     }
   },
@@ -784,5 +776,21 @@
         "shadows": 0.1
       }
     }
+  },
+  "home/wide-1": {
+    "tuned": {
+      "image": "src-img/albums/05-in-the-shop/02.jpg",
+      "focal": [
+        0.5,
+        0.546
+      ],
+      "edit": {
+        "crop_only": true
+      }
+    }
+  },
+  "locations/layers-berkeley": {
+    "aspect": "4:3",
+    "widths": "full"
   }
 }

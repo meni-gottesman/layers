@@ -387,14 +387,18 @@ def make_slot(slot, s, src):
     if im.width > top * 1.15:                     # work at delivery resolution
         im = im.resize((top, round(top / aspect)), Image.LANCZOS)
     edit = s.get("edit", {})
-    im = photo_edit.finish(im, edit)
+    # A crop-only slot keeps the supplied colour and detail at every size.
+    crop_only = edit.get("crop_only", False)
+    if not crop_only:
+        im = photo_edit.finish(im, edit)
     group, name = slot.split("/", 1)
     dest = OUT / group
     dest.mkdir(parents=True, exist_ok=True)
     made = []
     for tw in sorted(set(widths)):
         th = round(tw / aspect)
-        r = photo_edit.output(im, tw, th, edit, im.width)
+        r = (im.resize((tw, th), Image.LANCZOS) if crop_only else
+             photo_edit.output(im, tw, th, edit, im.width))
         # saved without exif/icc: no camera metadata (GPS) reaches the site
         r.save(dest / f"{name}-{tw}.webp", "WEBP", quality=WEBP_Q, method=6)
         r.save(dest / f"{name}-{tw}.jpg", "JPEG", quality=JPEG_Q, optimize=True, progressive=True)

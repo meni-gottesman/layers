@@ -9,7 +9,7 @@
  },
  "home/bowls": {
   "aspect": 1.0,
-  "fp": "5ae6125e044eb96ea8be",
+  "fp": "d97e249799377bc2aa1a",
   "widths": [
    640,
    960,
@@ -96,7 +96,7 @@
  },
  "home/slide-1": {
   "aspect": 0.5625,
-  "fp": "45ecf98fe7a4f80fb28c",
+  "fp": "5d02bcf2a934b7151651",
   "widths": [
    640,
    960,
@@ -136,7 +136,7 @@
  },
  "home/slide-5": {
   "aspect": 0.5625,
-  "fp": "5d02bcf2a934b7151651",
+  "fp": "9822c5ee05bac9fade4e",
   "widths": [
    640,
    960,
@@ -156,12 +156,12 @@
  },
  "home/wide-1": {
   "aspect": 1.6,
-  "fp": "74287066c09cf19b7d19",
+  "fp": "485f1d013703b90589e4",
   "widths": [
    960,
    1440,
    1920,
-   2560
+   2400
   ]
  },
  "home/wide-2": {
@@ -196,22 +196,22 @@
  },
  "home/wide-5": {
   "aspect": 1.6,
-  "fp": "01553624edb63af61a02",
+  "fp": "2c904f072bef9c30f176",
   "widths": [
    960,
    1440,
    1920,
-   2400
+   2560
   ]
  },
  "locations/layers-berkeley": {
-  "aspect": 0.8,
-  "fp": "7458ce7dd93708eae0a5",
+  "aspect": 1.3333,
+  "fp": "86699177ef40978d7561",
   "widths": [
-   640,
    960,
    1440,
-   1920
+   1920,
+   2560
   ]
  },
  "menu/benys-blendy": {
