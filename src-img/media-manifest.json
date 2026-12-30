@@ -1,12 +1,12 @@
 {
  "catering/hero": {
   "aspect": 2.333,
-  "fp": "5c56d75eefcaea2d8727",
+  "fp": "29cb4245e1279070e2ea",
   "widths": [
    960,
    1440,
    1920,
-   2560
+   2400
   ]
  },
  "home/bowls": {
@@ -109,26 +109,6 @@
    1280
   ]
  },
- "home/slide-10": {
-  "aspect": 0.8,
-  "fp": "da7e682b56d8478115bb",
-  "widths": [
-   480,
-   720,
-   960,
-   1280
-  ]
- },
- "home/slide-11": {
-  "aspect": 0.8,
-  "fp": "d1792ccbfc2d94d9d5c1",
-  "widths": [
-   480,
-   720,
-   960,
-   1280
-  ]
- },
  "home/slide-2": {
   "aspect": 0.8,
   "fp": "370c3b4b765fb824d1b1",
@@ -201,12 +181,12 @@
  },
  "home/slide-9": {
   "aspect": 0.8,
-  "fp": "b01d3cd5de8963eba690",
+  "fp": "d1792ccbfc2d94d9d5c1",
   "widths": [
    480,
    720,
    960,
-   1176
+   1280
   ]
  },
  "home/smoothies": {
@@ -362,7 +342,7 @@
  },
  "story/journey": {
   "aspect": 2.333,
-  "fp": "66fdef0528fbecfa093c",
+  "fp": "0d1a6d67da435f594465",
   "widths": [
    960,
    1440,
@@ -392,7 +372,7 @@
  },
  "story/open-1": {
   "aspect": 1.0,
-  "fp": "ab00ad9824ed25a3a771",
+  "fp": "12a0baecabab385a920a",
   "widths": [
    640,
    960,

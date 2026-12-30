@@ -108,7 +108,7 @@
   "slug": "wednesday-run-december-2026",
   "title": "The Wednesday Run, December 2026",
   "page": "run-club",
-  "count": 7,
+  "count": 6,
   "cover": "/assets/albums/wednesday-run-december-2026/cover",
   "cover_widths": [
    480,
@@ -157,13 +157,6 @@
     "w": 960,
     "h": 1280,
     "alt": "Two friends posing in the doorway of Layers after the run"
-   },
-   {
-    "src": "/assets/albums/wednesday-run-december-2026/07-960",
-    "small": "/assets/albums/wednesday-run-december-2026/07-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Runners chatting on the sidewalk outside the Layers storefront"
    }
   ]
  },
@@ -171,7 +164,7 @@
   "slug": "insync-running",
   "title": "Layers × INSYNC Running",
   "page": "community",
-  "count": 11,
+  "count": 8,
   "cover": "/assets/albums/insync-running/cover",
   "cover_widths": [
    480,
@@ -187,71 +180,50 @@
     "alt": "The whole INSYNC run club gathers in front of the Layers storefront after the first run of the semester, two men kneeling in front"
    },
    {
-    "src": "/assets/albums/insync-running/02-1600",
+    "src": "/assets/albums/insync-running/02-960",
     "small": "/assets/albums/insync-running/02-960",
-    "w": 1600,
-    "h": 1067,
-    "alt": "Candid over-the-shoulder view from the INSYNC run club crowd toward the 'Layers SUPERFOOD BAR' wall sign, with friends seated at a bistro table"
+    "w": 960,
+    "h": 1440,
+    "alt": "Three run-club members toast with two Layers smoothies - a layered pink-and-blue cup and a solid pink cup - on a sunny Berkeley street corner"
    },
    {
     "src": "/assets/albums/insync-running/03-960",
     "small": "/assets/albums/insync-running/03-960",
     "w": 960,
     "h": 1440,
-    "alt": "Three run-club members toast with two Layers smoothies - a layered pink-and-blue cup and a solid pink cup - on a sunny Berkeley street corner"
+    "alt": "Candid in-motion shot from the run: a woman in silver over-ear headphones and a blush sports bra jogs toward camera grinning and waving"
    },
    {
     "src": "/assets/albums/insync-running/04-960",
     "small": "/assets/albums/insync-running/04-960",
     "w": 960,
-    "h": 1440,
-    "alt": "Candid in-motion shot from the run: a woman in silver over-ear headphones and a blush sports bra jogs toward camera grinning and waving"
-   },
-   {
-    "src": "/assets/albums/insync-running/05-960",
-    "small": "/assets/albums/insync-running/05-960",
-    "w": 898,
-    "h": 1600,
-    "alt": "Vertical, sharp shot of the white Layers corner storefront with its round blade sign, black lamps and wordmark"
-   },
-   {
-    "src": "/assets/albums/insync-running/06-960",
-    "small": "/assets/albums/insync-running/06-960",
-    "w": 898,
-    "h": 1600,
-    "alt": "Vertical shot of the INSYNC run crowd gathering outside the shop in low golden sun"
-   },
-   {
-    "src": "/assets/albums/insync-running/07-960",
-    "small": "/assets/albums/insync-running/07-960",
-    "w": 960,
     "h": 1279,
     "alt": "Inside Layers during the INSYNC run club visit: warm late-afternoon light, globe pendants, the acrylic Smoothies/Bowls menu wall"
    },
    {
-    "src": "/assets/albums/insync-running/08-1600",
-    "small": "/assets/albums/insync-running/08-960",
+    "src": "/assets/albums/insync-running/05-1600",
+    "small": "/assets/albums/insync-running/05-960",
     "w": 1600,
     "h": 1200,
     "alt": "Faceless close-up of three runners outside the shop holding cups of a pink berry smoothie with lavender-blue swirls"
    },
    {
-    "src": "/assets/albums/insync-running/09-1600",
-    "small": "/assets/albums/insync-running/09-960",
+    "src": "/assets/albums/insync-running/06-1600",
+    "small": "/assets/albums/insync-running/06-960",
     "w": 1600,
     "h": 1200,
     "alt": "The INSYNC run club gathered outside Layers on Channing Way after an afternoon run"
    },
    {
-    "src": "/assets/albums/insync-running/10-1600",
-    "small": "/assets/albums/insync-running/10-960",
+    "src": "/assets/albums/insync-running/07-1600",
+    "small": "/assets/albums/insync-running/07-960",
     "w": 1600,
     "h": 1200,
     "alt": "The run club after an October run, gathered outside Layers with their smoothies and bowls"
    },
    {
-    "src": "/assets/albums/insync-running/11-960",
-    "small": "/assets/albums/insync-running/11-960",
+    "src": "/assets/albums/insync-running/08-960",
+    "small": "/assets/albums/insync-running/08-960",
     "w": 960,
     "h": 1280,
     "alt": "Runners crowding the doorway of Layers after an October run"
@@ -262,7 +234,7 @@
   "slug": "community",
   "title": "Around Berkeley",
   "page": "day",
-  "count": 8,
+  "count": 7,
   "cover": "/assets/albums/community/cover",
   "cover_widths": [
    480,
@@ -303,25 +275,18 @@
     "small": "/assets/albums/community/05-960",
     "w": 960,
     "h": 1280,
-    "alt": "Four young women sit around a small black table inside Layers, smiling at camera and holding layered açaí-style bowls in clear cups"
+    "alt": "Four women from the Layers team stand arm-in-arm on the sidewalk in front of the white stucco Layers storefront"
    },
    {
     "src": "/assets/albums/community/06-960",
     "small": "/assets/albums/community/06-960",
     "w": 960,
     "h": 1280,
-    "alt": "Four women from the Layers team stand arm-in-arm on the sidewalk in front of the white stucco Layers storefront"
+    "alt": "Two smiling young women in white tank tops and denim stand arm in arm in front of the white Layers storefront"
    },
    {
     "src": "/assets/albums/community/07-960",
     "small": "/assets/albums/community/07-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Two smiling young women in white tank tops and denim stand arm in arm in front of the white Layers storefront"
-   },
-   {
-    "src": "/assets/albums/community/08-960",
-    "small": "/assets/albums/community/08-960",
     "w": 960,
     "h": 1280,
     "alt": "Two young women hug and smile broadly inside the Layers shop, one in a white running tee and maroon shorts and one in a black crop top"
@@ -542,7 +507,7 @@
   "slug": "equinox-berkeley",
   "title": "Layers × Equinox Berkeley",
   "page": "community",
-  "count": 7,
+  "count": 4,
   "cover": "/assets/albums/equinox-berkeley/cover",
   "cover_widths": [
    480,
@@ -555,49 +520,28 @@
     "small": "/assets/albums/equinox-berkeley/01-960",
     "w": 1600,
     "h": 1200,
-    "alt": "The brushed-steel Equinox sign above the club entrance on a sunny day, framed by fresh spring leaves"
+    "alt": "Members in workout clothes line up, smiling, at the Layers table under the open staircase at Equinox"
    },
    {
-    "src": "/assets/albums/equinox-berkeley/02-1600",
+    "src": "/assets/albums/equinox-berkeley/02-960",
     "small": "/assets/albums/equinox-berkeley/02-960",
-    "w": 1600,
-    "h": 1200,
-    "alt": "Two Layers team members set up the sampling table inside Equinox Berkeley, with Recovery Bowl and Her Power posters beside it"
+    "w": 960,
+    "h": 1280,
+    "alt": "The Layers pop-up in the bright Equinox atrium, a team member serving energy bites with tongs"
    },
    {
     "src": "/assets/albums/equinox-berkeley/03-1600",
     "small": "/assets/albums/equinox-berkeley/03-960",
     "w": 1600,
     "h": 1200,
-    "alt": "Members in workout clothes line up, smiling, at the Layers table under the open staircase at Equinox"
+    "alt": "Two Layers posters on easels: 40 g plant-protein Recovery Bowl and the Her Power smoothie made with Cal Women’s Rugby"
    },
    {
     "src": "/assets/albums/equinox-berkeley/04-1600",
     "small": "/assets/albums/equinox-berkeley/04-960",
     "w": 1600,
     "h": 1200,
-    "alt": "A Layers team member points out the energy bites to a member holding a camera, treadmills behind them"
-   },
-   {
-    "src": "/assets/albums/equinox-berkeley/05-1600",
-    "small": "/assets/albums/equinox-berkeley/05-960",
-    "w": 1600,
-    "h": 1200,
-    "alt": "Two Layers posters on easels: 40 g plant-protein Recovery Bowl and the Her Power smoothie made with Cal Women’s Rugby"
-   },
-   {
-    "src": "/assets/albums/equinox-berkeley/06-960",
-    "small": "/assets/albums/equinox-berkeley/06-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "The Layers pop-up in the bright Equinox atrium, a team member serving energy bites with tongs"
-   },
-   {
-    "src": "/assets/albums/equinox-berkeley/07-960",
-    "small": "/assets/albums/equinox-berkeley/07-960",
-    "w": 960,
-    "h": 1280,
-    "alt": "Close-up of tongs lifting a matcha energy bite from a wooden board of chocolate and matcha bites"
+    "alt": "The brushed-steel Equinox sign above the club entrance on a sunny day, framed by fresh spring leaves"
    }
   ]
  },
