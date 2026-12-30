@@ -31,7 +31,7 @@
 
 <header id="site-header" class="hdr header header--static" data-state="solid">
   <div class="hdr__inner">
-    <button id="m-burger" class="hdr__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="m-drawer">
+    <button id="m-burger" class="hdr__menu" type="button" aria-label="Open menu" popovertarget="m-drawer" aria-controls="m-drawer">
       <span class="hdr__menu-icon" aria-hidden="true"><span></span><span></span></span>
       <span class="hdr__menu-word" aria-hidden="true">Menu</span>
     </button>
@@ -47,10 +47,10 @@
 </header>
 
 <div id="m-scrim" class="drawer-scrim" hidden></div>
-<aside id="m-drawer" class="drawer" aria-label="Menu" aria-hidden="true" hidden>
+<aside id="m-drawer" class="drawer" aria-label="Menu" popover>
   <div class="drawer__head">
     <img src="/assets/img/wordmark-green.png" alt="Layers Superfood Bar" width="110" height="47">
-    <button id="m-close" class="drawer__close" type="button" aria-label="Close menu">
+    <button id="m-close" class="drawer__close" type="button" aria-label="Close menu" popovertarget="m-drawer" popovertargetaction="hide">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
   </div>
@@ -141,8 +141,6 @@
   </div>
 </footer>
 
-<script src="/assets/js/vendor/gsap.min.js" defer></script>
-<script src="/assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
