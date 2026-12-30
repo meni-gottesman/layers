@@ -30,11 +30,10 @@ def test_header_pills_and_the_menu(repo):
     assert header.count("<a ") == 2                         # the wordmark and Order ahead, nothing else
     menu = home[home.index('<nav class="drawer__nav"'):home.index("</nav>", home.index('<nav class="drawer__nav"'))]
     hrefs = re.findall(r'data-drawer href="([^"]+)"', menu)
-    assert hrefs == [h for _, h, _ in render.DRAWER_LINKS]
-    assert "Our story" in menu and "How we make it" in menu          # sentence case, the brand's rule
-    for path in ("/menu", "/story", "/how-we-make-it", "/what-you-get", "/run-club", "/community",
-                 "/day-in-the-life", "/catering", "/faq", "/visit"):
-        assert path in hrefs, path
+    # a short menu: five places, then FAQ small under them
+    assert hrefs == ["/menu", "/story", "/community", "/catering", "/visit", "/faq"]
+    assert "Our story" in menu and "Our Story" not in menu           # sentence case, the brand's rule
+    assert '<a class="drawer__home" href="/">' in home
     assert "Gift cards" not in menu and "Loyalty" not in menu          # not set: not shown
     def links(d):
         d["ordering"].update(shop_url="https://layerssuperfoodbar.square.site/shop",
@@ -201,3 +200,21 @@ def test_removed_from_the_homepage_but_kept(repo):
         assert name in C.HOME_SECTIONS and name not in C.HOME_DEFAULT
     edit(repo, "pages/home.json", lambda d: d.update(layout={"sections": ["film"]}))
     assert 'class="ed ed--film"' in site(repo).render("home")
+
+
+def test_every_page_is_one_or_two_taps_from_the_menu():
+    """The menu is short, so the pages it doesn't list are tabs of one it does."""
+    out = site().render_all()
+    menu = {h for _, h, _ in render.DRAWER_LINKS + render.DRAWER_MORE}
+    for tabs in render.SECTION_TABS:
+        assert tabs[0][1] in menu
+        for key, href, _ in tabs:
+            html = out[key]
+            nav = html[html.index('<nav class="tabs"'):]
+            nav = nav[:nav.index("</nav>")]
+            assert re.findall(r'href="([^"]+)"', nav) == [h for _, h, _ in tabs]
+            assert f'href="{href}" aria-current="page"' in nav
+            menu.add(href)
+    for path in ("/how-we-make-it", "/what-you-get", "/run-club", "/day-in-the-life", "/faq"):
+        assert path in menu, path
+    assert '<nav class="tabs"' not in out["home"] and '<nav class="tabs"' not in out["menu"]

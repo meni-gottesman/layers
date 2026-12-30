@@ -53,7 +53,7 @@
 {# The brand's type (Dec 2026): Spectral regular for headlines, Hanken Grotesk
     for body text, navigation and buttons. #}
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Spectral:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/styles.css">
+<link rel="stylesheet" href="{{ versioned("/assets/css/styles.css") }}">
 {% block head_extra %}{% endblock %}
 {% for p in preloads %}
 <link rel="preload" as="image" type="image/webp" href="{{ p.href }}" imagesrcset="{{ p.srcset }}" imagesizes="{{ p.sizes }}" media="{{ p.media }}" fetchpriority="high">
@@ -73,6 +73,13 @@
 {% endblock %}
 
 <main id="main">
+{% if section_tabs %}
+<nav class="tabs" aria-label="{{ section_tabs[0][2] }}">
+{% for key, href, label in section_tabs %}
+  <a class="tabs__link" href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% endif %}>{{ label }}</a>
+{% endfor %}
+</nav>
+{% endif %}
 {% block main %}{% endblock %}
 </main>
 {% block footer %}
@@ -82,7 +89,7 @@
 {% include "partials/footer.html" %}
 {% endblock %}
 
-<script src="/assets/js/main.js" defer></script>
+<script src="{{ versioned("/assets/js/main.js") }}" defer></script>
 {% block scripts %}{% endblock %}
 {% if site.analytics.cloudflare_web_analytics_token.strip() and cfg.analytics %}
 {#- Cloudflare Web Analytics, on the live site only: the same build is the

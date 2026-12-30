@@ -39,6 +39,7 @@ plus a few helpers:
         that is switched off: such a link isn't drawn (buttons, the
         announcement's link, /links, events, links in formatted text)
   notes                         /edit's "Worth a look": this build's warnings
+  versioned(url)     a style/script address that changes with the file
   brand_colours(), png_size(url), qr_codes   the /brand staff page: colour
         tokens read from styles.css, logo sizes, the print QR codes (tools/qr.py)
 
@@ -84,27 +85,40 @@ GEO = {"@type": "GeoCoordinates", "latitude": 37.86674, "longitude": -122.25940}
 # The header (Dec 2026 redesign, after Common Supply): the menu button on the
 # left, the wordmark, and two pills on the right — "Order ahead" (the Square
 # store) and "Shop" (site.json → Shop link; a disabled "Shop (coming soon)"
-# pill while it's empty). No text links in the header itself: every page is
-# in the menu the menu button opens (DRAWER_LINKS, then her pages set to
-# "Main menu and footer", then Gift cards / Loyalty when their Square links
-# are set). HEADER_LINKS stays for the width rules of her pages
+# pill while it's empty). No text links in the header itself: the menu button
+# opens a short menu (DRAWER_LINKS, then her pages set to "Main menu and
+# footer"), with DRAWER_MORE and Gift cards / Loyalty (when their Square links
+# are set) smaller under it. The pages that belong to one of these are tabs at
+# the top of it (SECTION_TABS); the wordmark goes home. HEADER_LINKS stays for the width rules of her pages
 # (content.custom_page_links) and is empty.
 HEADER_LINKS = []
 
 # The menu, in this order.
 DRAWER_LINKS = [
-    ("home", "/", "Home"),
     ("menu", "/menu", "Menu"),
     ("story", "/story", "Our story"),
-    ("how", "/how-we-make-it", "How we make it"),
-    ("what", "/what-you-get", "What we make"),
-    ("run-club", "/run-club", "Layers Run Club"),
     ("community", "/community", "Layers in the Community"),
-    ("day", "/day-in-the-life", "Day in the life"),
     ("catering", "/catering", "Catering"),
-    ("faq", "/faq", "FAQ"),
     ("visit", "/visit", "Visit"),
 ]
+DRAWER_MORE = [("faq", "/faq", "FAQ")]
+
+# Pages that read as one section: the same tabs at the top of each, the first
+# one being the section's link in the menu.
+SECTION_TABS = [
+    [("story", "/story", "Our story"),
+     ("how", "/how-we-make-it", "How we make it"),
+     ("what", "/what-you-get", "What we make"),
+     ("day", "/day-in-the-life", "Day in the life")],
+    [("community", "/community", "Layers in the Community"),
+     ("run-club", "/run-club", "Layers Run Club")],
+]
+
+
+def section_tabs(nav):
+    """The tabs of the section a page belongs to; empty for a page on its own."""
+    return next((tabs for tabs in SECTION_TABS if nav in [k for k, _, _ in tabs]), [])
+
 
 # The footer card: Contact and Follow us come from Business details; these
 # links follow them (then her pages set to show in the footer).
@@ -365,7 +379,7 @@ class Site:
                                 album_grids_html=self.album_grids_html, album_photos=self.album_photos,
                                 link_target=self.link_target,
                                 link_hint=self.link_hint, event_when=self.event_when,
-                                brand_colours=self.brand_colours, png_size=self.png_size,
+                                brand_colours=self.brand_colours, png_size=self.png_size, versioned=self.versioned,
                                 edit_url=editor_link, edit_attr=edit_attr, editor_url=EDITOR_URL,
                                 repo_slug=REPO, repo_branch=BRANCH, handbook_url=HANDBOOK_URL, link_live=self.link_live,
                                 link_ok=lambda u: content_mod.url_ok(str(u)) and self.link_live(u))
@@ -871,6 +885,14 @@ class Site:
                              "styles.css. This is a developer problem, not your content.")
         return [{"token": t, "name": n, "use": u, "hex": tokens[t].upper()} for t, n, u in BRAND_COLOURS]
 
+    def versioned(self, url):
+        """A stylesheet or script address that changes whenever the file does.
+        Browsers keep these files for a while (10 minutes on GitHub Pages), so
+        without it a visitor could get a new page with the old styles."""
+        rel = pathlib.Path("public") / url.lstrip("/")
+        f = self.root / rel if (self.root / rel).is_file() else ROOT / rel
+        return f"{url}?v={hashlib.sha256(f.read_bytes()).hexdigest()[:10]}"
+
     def png_size(self, url):
         """(width, height) of a PNG under public/ ("/assets/img/x.png"), read from its header."""
         rel = pathlib.Path("public") / url.lstrip("/")
@@ -967,6 +989,7 @@ class Site:
                 {"token": self.c["site"]["analytics"]["cloudflare_web_analytics_token"].strip()}))),
             analytics_hosts=Markup(script_json(list(PRODUCTION_HOSTS))),
             header_links=header_links, drawer_links=drawer_links, footer_links=footer_links,
+            drawer_more=DRAWER_MORE, section_tabs=section_tabs(cfg["nav"]),
             # the main menu with pages of her own in it needs the phone menu sooner (styles.css)
             header_more=header_more([label for _, _, label in header_links[len(HEADER_LINKS):]]),
             # staff mode (main.js): this page's own screen in the editor ("Edit

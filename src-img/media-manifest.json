@@ -117,16 +117,7 @@
  },
  "home/slide-3": {
   "aspect": 0.8,
-  "fp": "032d076518206830c4f5",
-  "widths": [
-   480,
-   720,
-   960
-  ]
- },
- "home/slide-4": {
-  "aspect": 0.8,
-  "fp": "459c77fbd3d12cb92b6a",
+  "fp": "f21a29f9897ffc3df5c3",
   "widths": [
    480,
    720,
@@ -134,7 +125,7 @@
    1280
   ]
  },
- "home/slide-5": {
+ "home/slide-4": {
   "aspect": 0.8,
   "fp": "8d90ba52bf7e766f3e18",
   "widths": [
@@ -144,18 +135,28 @@
    1280
   ]
  },
- "home/slide-6": {
+ "home/slide-5": {
   "aspect": 0.8,
-  "fp": "2a3d6a424e4c2fc44e1e",
+  "fp": "032d076518206830c4f5",
   "widths": [
    480,
    720,
    960
   ]
  },
+ "home/slide-6": {
+  "aspect": 0.8,
+  "fp": "69171cf576be6d799247",
+  "widths": [
+   480,
+   720,
+   960,
+   1280
+  ]
+ },
  "home/slide-7": {
   "aspect": 0.8,
-  "fp": "38dd80d169ded137a096",
+  "fp": "1116be936d9a44034568",
   "widths": [
    480,
    720,
@@ -166,16 +167,6 @@
  "home/slide-8": {
   "aspect": 0.8,
   "fp": "37ffe4f895a18d57b0ef",
-  "widths": [
-   480,
-   720,
-   960,
-   1280
-  ]
- },
- "home/slide-9": {
-  "aspect": 0.8,
-  "fp": "d1792ccbfc2d94d9d5c1",
   "widths": [
    480,
    720,

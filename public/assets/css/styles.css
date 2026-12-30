@@ -2377,3 +2377,21 @@ a.arrow-row:hover .icon-arrow{transform:translate(2px,-2px)}
   .viewer__stage .is-current img{animation:arrive .45s var(--ease)}
   @keyframes arrive{from{translate:var(--slide) 0;scale:.99}}
 }
+
+/* A short menu: five places, then FAQ, gift cards and loyalty small under them */
+.drawer__home{line-height:0;border-radius:8px}
+.drawer__nav{padding-top:clamp(8px,3vh,32px)}
+.drawer__nav a{padding-block:clamp(12px,1.9vh,20px);font-size:clamp(23px,3.2vh,29px)}
+.drawer__nav a[aria-current="true"]{color:var(--bop);font-weight:700}
+.drawer__more{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:auto;padding:16px 0 4px;border-top:1px solid var(--sand)}
+.drawer__nav .drawer__more a{padding:8px 4px;font-size:16px;letter-spacing:0;min-height:44px;color:var(--stone);border-bottom:0}
+.drawer__nav .drawer__more a:hover,.drawer__nav .drawer__more a[aria-current]{color:var(--bop)}
+.drawer__more .drawer__arrow,.drawer__nav .drawer__more a[aria-current]::after{display:none}
+
+/* The tabs of a section (Our story, Layers in the Community) */
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(14px,2.4vw,32px);padding:clamp(14px,2vw,24px) var(--g) 0}
+.tabs__link{display:inline-flex;align-items:center;min-height:44px;font:500 15px/1.2 var(--sans);color:var(--stone);text-decoration:none;
+  border-bottom:0;transition:color .25s}
+.tabs__link:hover{color:var(--bop)}
+.tabs__link[aria-current="page"]{color:var(--bop);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:8px}
+@media (max-width:480px){.tabs{gap:0 18px}.tabs__link{font-size:14px}}

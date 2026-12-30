@@ -138,7 +138,7 @@ def test_hostile_text_cannot_change_how_the_page_parses(repo):
     assert data[1]["photos"][0]["alt"] == evil          # same text once parsed
     ld = business_ld(home)
     assert ld["name"] == "Layers <!--<script>"
-    assert day.rstrip().endswith("</html>") and '<script src="/assets/js/main.js" defer></script>' in day
+    assert day.rstrip().endswith("</html>") and re.search(r'<script src="/assets/js/main\.js\?v=[0-9a-f]{10}" defer></script>', day)
 
 
 def test_cms_save_leaves_every_page_unchanged(repo):
@@ -403,3 +403,19 @@ def test_llms_txt_lists_the_public_pages_and_answers(tmp_path):
     txt = (tmp_path / "llms.txt").read_text()
     assert txt.startswith("# ") and "## Pages" in txt and "## Frequently asked questions" in txt
     assert "/edit" not in txt and "/brand" not in txt          # staff tools stay out
+
+
+def test_style_and_script_addresses_change_with_the_file(tmp_path):
+    """A browser may keep the old file for minutes: a new version needs a new address."""
+    f = tmp_path / "public" / "assets" / "css" / "x.css"
+    f.parent.mkdir(parents=True)
+    s = render.Site(root=ROOT, today=TODAY)
+    s.root = tmp_path
+    f.write_text("a{}")
+    one = s.versioned("/assets/css/x.css")
+    f.write_text("b{}")
+    two = s.versioned("/assets/css/x.css")
+    assert re.fullmatch(r"/assets/css/x\.css\?v=[0-9a-f]{10}", one) and one != two
+    for key, html in render.Site(root=ROOT, today=TODAY).render_all().items():
+        if html:
+            assert not re.search(r'(?:href|src)="/assets/(?:css|js)/[^"?]+"', html), key

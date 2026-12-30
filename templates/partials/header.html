@@ -33,13 +33,17 @@
 <div id="m-scrim" class="drawer-scrim" hidden></div>
 <aside id="m-drawer" class="drawer" aria-label="Menu" popover>
   <div class="drawer__head">
-    <img src="/assets/img/wordmark-green.png" alt="{{ site.business.name }}" width="110" height="47">
+    <a class="drawer__home" href="/"><img src="/assets/img/wordmark-green.png" alt="{{ site.business.name }}, home" width="110" height="47"></a>
     <button id="m-close" class="drawer__close" type="button" aria-label="Close menu" popovertarget="m-drawer" popovertargetaction="hide">
       {{ icons.close() }}
     </button>
   </div>
   <nav class="drawer__nav" aria-label="Site">
 {% for key, href, label in drawer_links %}
+    <a data-drawer href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% elif section_tabs and section_tabs[0][0] == key %} aria-current="true"{% endif %}><span class="drawer__arrow" aria-hidden="true">↳</span>{{ label }}</a>
+{% endfor %}
+    <div class="drawer__more">
+{% for key, href, label in drawer_more %}
     <a data-drawer href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% endif %}><span class="drawer__arrow" aria-hidden="true">↳</span>{{ label }}</a>
 {% endfor %}
 {% if o.gift_cards_url.strip() %}
@@ -48,6 +52,7 @@
 {% if o.loyalty_url.strip() %}
     <a data-drawer href="{{ o.loyalty_url.strip() }}" target="_blank" rel="noopener"><span class="drawer__arrow" aria-hidden="true">↳</span>Loyalty<span class="sr-only"> (opens Square in a new tab)</span></a>
 {% endif %}
+    </div>
   </nav>
   <div class="drawer__foot">
     <a class="pill pill--solid pill--block" href="{{ o.square_url }}" target="_blank" rel="noopener">Order ahead<span class="sr-only"> (opens Square in a new tab)</span></a>

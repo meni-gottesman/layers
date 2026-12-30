@@ -762,7 +762,8 @@ def check_navigation(problems, data_by_key, root):
         import render
     except ImportError:
         return
-    linked = {href for links in (render.HEADER_LINKS, render.DRAWER_LINKS, render.FOOTER_LINKS)
+    linked = {href for links in (render.HEADER_LINKS, render.DRAWER_LINKS, render.DRAWER_MORE,
+                                        *render.SECTION_TABS, render.FOOTER_LINKS)
               for _, href, _ in links}
     for key, cfg in render.PAGE_CONFIG.items():
         src = cfg.get("content") or ""
