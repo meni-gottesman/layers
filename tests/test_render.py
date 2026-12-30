@@ -11,6 +11,15 @@ import render
 from conftest import TODAY, edit, seed_root
 
 
+
+def ld_graph(html):
+    """The page's structured data: its one JSON-LD graph, as a list of nodes."""
+    return json.loads(html.split('<script type="application/ld+json">')[1].split("</script>")[0])["@graph"]
+
+
+def business_ld(html):
+    return next(n for n in ld_graph(html) if n["@type"] == "Restaurant")
+
 def site(root=None, **kw):
     return render.Site(root=root or seed_root(), today=TODAY, **kw)
 
@@ -59,7 +68,7 @@ def test_business_details_flow_into_the_chrome(repo):
     assert 'href="tel:5105550123"' in html and "New tagline" in html
     assert 'href="https://www.tiktok.com/@layers"' in html
     home = render.Site(root=repo, today=TODAY).render("home")
-    ld = json.loads(home.split('<script type="application/ld+json">')[1].split("</script>")[0])
+    ld = business_ld(home)
     assert ld["telephone"] == "(510) 555-0123" and "https://www.tiktok.com/@layers" in ld["sameAs"]
 
 
@@ -80,7 +89,7 @@ def test_no_opening_hours_only_the_google_maps_link(repo):
         assert 'href="https://maps.app.goo.gl/layers" target="_blank" rel="noopener">' in out[key], key
     home = out["home"]
     assert 'href="https://maps.app.goo.gl/layers" target="_blank" rel="noopener">See current hours' in home
-    ld = json.loads(home.split('<script type="application/ld+json">')[1].split("</script>")[0])
+    ld = business_ld(home)
     assert ld["hasMap"] == "https://maps.app.goo.gl/layers" and "openingHoursSpecification" not in ld
 
 
@@ -127,7 +136,7 @@ def test_hostile_text_cannot_change_how_the_page_parses(repo):
         assert payloads and all("<" not in body and ">" not in body for body in payloads), kind
     data = json.loads(next(b for t, b in _scripts(day) if t == "application/json"))
     assert data[1]["photos"][0]["alt"] == evil          # same text once parsed
-    ld = json.loads(next(b for t, b in _scripts(home) if t == "application/ld+json"))
+    ld = business_ld(home)
     assert ld["name"] == "Layers <!--<script>"
     assert day.rstrip().endswith("</html>") and '<script src="/assets/js/main.js" defer></script>' in day
 
@@ -366,3 +375,31 @@ def test_turnstile_widget_only_with_a_site_key(repo):
     page = render.Site(root=repo, today=TODAY).render("catering")
     assert 'data-sitekey="0x4AAAAAAABkMYinukE8nzY"' in page
     assert 'src="https://challenges.cloudflare.com/turnstile/v0/api.js"' in page
+
+
+def test_structured_data_describes_each_page():
+    s = site()
+    out = s.render_all()
+    for key, html in out.items():
+        if html is None:
+            continue
+        has = '<script type="application/ld+json">' in html
+        assert has != bool(s.pages[key].get("noindex")), key
+    faq = {n["@type"]: n for n in ld_graph(out["faq"])}["FAQPage"]
+    assert faq["mainEntity"] and all(q["acceptedAnswer"]["text"] and "](" not in q["acceptedAnswer"]["text"]
+                                     for q in faq["mainEntity"])
+    menu = {n["@type"]: n for n in ld_graph(out["menu"])}["Menu"]
+    assert all(i["offers"]["priceCurrency"] == "USD" for s in menu["hasMenuSection"] for i in s["hasMenuItem"])
+    ev = {n["@type"]: n for n in ld_graph(out["run-club"])}["Event"]
+    assert ev["eventSchedule"]["repeatFrequency"] == "P1W" and ev["location"] == {"@id": render.SITE_URL + "/#business"}
+    crumbs = {n["@type"]: n for n in ld_graph(out["story"])}["BreadcrumbList"]["itemListElement"]
+    assert [c["position"] for c in crumbs] == [1, 2]
+
+
+def test_llms_txt_lists_the_public_pages_and_answers(tmp_path):
+    s = site()
+    rendered = s.render_all()
+    render.write_pages(s, rendered, tmp_path)
+    txt = (tmp_path / "llms.txt").read_text()
+    assert txt.startswith("# ") and "## Pages" in txt and "## Frequently asked questions" in txt
+    assert "/edit" not in txt and "/brand" not in txt          # staff tools stay out

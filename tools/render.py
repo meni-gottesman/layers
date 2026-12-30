@@ -122,7 +122,7 @@ HERO_MEDIA_NARROW = "(max-width: 720px), (orientation: portrait) and (max-width:
 #   preload  [(slot, target width, sizes, media)] hero images to preload
 PAGE_CONFIG = {
     "home": {"content": "pages/home", "out": "index", "template": "home", "nav": "home",
-             "body": "page-home", "signoff": False, "jsonld": True},
+             "body": "page-home", "signoff": False},
     "menu": {"content": "menu", "out": "menu", "template": "menu", "nav": "menu", "body": "page-menu"},
     "story": {"content": "pages/story", "out": "story", "template": "story", "nav": "story", "body": "page-story"},
     "how": {"content": "pages/how", "out": "how-we-make-it", "template": "how", "nav": "how",
@@ -174,7 +174,7 @@ PAGE_CONFIG = {
                       "description": "Order Layers smoothies and bowls online for pickup at 2436 Channing Way, "
                                      "Berkeley. Ordering and payment run securely through Square."}},
 }
-CONFIG_DEFAULTS = {"header": "static", "signoff": True, "jsonld": False, "noindex": False, "preload": [],
+CONFIG_DEFAULTS = {"header": "static", "signoff": True, "noindex": False, "preload": [],
                    "analytics": True, "tool": False}
 # A page of the manager's own (content/custom-pages/<address>.json) is added
 # to the site's pages as "custom/<address>" with these settings
@@ -306,6 +306,13 @@ def edit_attr(url, label):
 
 class BuildError(Exception):
     """A problem the build can explain in plain English."""
+
+
+def plain_text(md):
+    """Markdown answer text as plain sentences: links keep their words, ** and _ go."""
+    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", md or "")
+    s = re.sub(r"(\*\*|__|\*|_)(.+?)\1", r"\2", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def script_json(obj):
@@ -732,23 +739,122 @@ class Site:
             return f"{SITE_URL}/assets/img/site/share-{self._closest('site/share', 1200)}.jpg"
         return self._hero_image()
 
-    def _jsonld(self):
+    def _business_ld(self):
+        """The shop itself, as search engines and AI answer engines read it."""
         b = self.c["site"]["business"]
-        ld = {"@context": "https://schema.org", "@type": "Restaurant", "name": b["name"],
-              "servesCuisine": ["Smoothies", "Açaí bowls"],
+        ld = {"@type": "Restaurant", "@id": f"{SITE_URL}/#business", "name": b["name"],
+              "description": self.c["site"]["seo"]["default_description"].strip() or None,
+              "servesCuisine": ["Smoothies", "Açaí bowls", "Superfood bowls", "Healthy food"],
               "address": {"@type": "PostalAddress", "streetAddress": b["street"], "addressLocality": b["city"],
                           "addressRegion": b["region"], "postalCode": b["postal_code"], "addressCountry": "US"},
               "geo": GEO,
-              "url": f"{SITE_URL}/", "menu": f"{SITE_URL}/menu",
+              "areaServed": {"@type": "City", "name": b["city"]},
+              "url": f"{SITE_URL}/", "menu": f"{SITE_URL}/menu", "hasMenu": {"@id": f"{SITE_URL}/menu#menu"},
+              "logo": f"{SITE_URL}/assets/img/face-mark.png",
               "image": self._hero_image(),
+              "acceptsReservations": False,
               "sameAs": [url for _, url in self._social_links()],
-              "potentialAction": {"@type": "OrderAction", "target": self.square}}
+              "potentialAction": {"@type": "OrderAction",
+                                  "target": {"@type": "EntryPoint", "urlTemplate": self.square,
+                                             "actionPlatform": ["https://schema.org/DesktopWebPlatform",
+                                                                "https://schema.org/MobileWebPlatform"]},
+                                  "deliveryMethod": "https://schema.org/OnSitePickup"}}
+        prices = [float(it["price"]) for c in self._menu_categories() for it in c["items"]
+                  if re.fullmatch(r"\d+(\.\d+)?", str(it.get("price", "")))]
+        if prices:
+            ld["priceRange"] = f"${min(prices):.0f}–${max(prices):.0f}"
         # no openingHours: the site doesn't publish hours (Google Maps has them)
         if self.hours_url:
             ld["hasMap"] = self.hours_url
-        if b["phone"].strip():
+        if b.get("public_email", "").strip():
+            ld["email"] = b["public_email"].strip()
+        if b.get("phone", "").strip():
             ld["telephone"] = b["phone"].strip()
-        return Markup(script_json(ld))
+        return {k: v for k, v in ld.items() if v not in (None, "", [])}
+
+    def _menu_categories(self):
+        """The menu's categories with the items hidden in the CMS left out."""
+        if getattr(self, "_menu_cats", None) is None:
+            data = json.loads((self.root / "data" / "menu-fallback.json").read_text())
+            hidden = set(data.get("hidden") or [])
+            self._menu_cats = [{**c, "items": [i for i in c["items"] if i.get("id") not in hidden]}
+                               for c in data["categories"]]
+        return [c for c in self._menu_cats if c["items"]]
+
+    def _menu_ld(self):
+        sections = []
+        for c in self._menu_categories():
+            items = []
+            for it in c["items"]:
+                mi = {"@type": "MenuItem", "name": it["name"]}
+                desc = " · ".join(x for x in (it.get("note"), it.get("kind")) if x)
+                if desc:
+                    mi["description"] = desc
+                if it.get("price"):
+                    mi["offers"] = {"@type": "Offer", "price": str(it["price"]), "priceCurrency": "USD"}
+                if it.get("calories"):
+                    mi["nutrition"] = {"@type": "NutritionInformation", "calories": f"{it['calories']} calories"}
+                items.append(mi)
+            sections.append({"@type": "MenuSection", "name": c["name"], "hasMenuItem": items})
+        return {"@type": "Menu", "@id": f"{SITE_URL}/menu#menu", "name": "Layers menu",
+                "url": f"{SITE_URL}/menu", "hasMenuSection": sections}
+
+    def _run_club_ld(self, url, page, desc, image):
+        ev = {"@type": "Event", "@id": f"{url}#event", "name": page.get("title") or "Layers Run Club",
+              "description": desc, "url": url, "image": image,
+              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+              "eventStatus": "https://schema.org/EventScheduled",
+              "location": {"@id": f"{SITE_URL}/#business"}, "organizer": {"@id": f"{SITE_URL}/#business"}}
+        facts = " ".join(f"{d.get('label', '')}: {d.get('value', '')}" for d in page.get("details", []))
+        if re.search(r"\bfree\b", facts, re.I):
+            ev["isAccessibleForFree"] = True
+        day = re.search(r"\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)s?\b", facts)
+        tm = re.search(r"\b(\d{1,2})(?::(\d{2}))?\s*([AP])\.?M\b", facts, re.I)
+        if day and tm:
+            h = int(tm.group(1)) % 12 + (12 if tm.group(3).upper() == "P" else 0)
+            ev["eventSchedule"] = {"@type": "Schedule", "byDay": f"https://schema.org/{day.group(1)}",
+                                   "startTime": f"{h:02d}:{tm.group(2) or '00'}", "repeatFrequency": "P1W",
+                                   "scheduleTimezone": "America/Los_Angeles"}
+        return ev
+
+    PAGE_TYPES = {"faq": "FAQPage", "story": "AboutPage", "visit": "ContactPage",
+                  "community": "CollectionPage", "day": "CollectionPage"}
+
+    def _jsonld(self, key, page, url, description, image):
+        """One linked graph per page: the shop, the website, this page and
+        what the page is about (menu, FAQ answers, the weekly run, catering)."""
+        seo_title = (page.get("seo") or {}).get("title", "") or ""
+        name = seo_title.split(" | ")[0].strip() or self.c["site"]["business"]["name"]
+        biz = {"@id": f"{SITE_URL}/#business"}
+        web = {"@type": "WebSite", "@id": f"{SITE_URL}/#website", "url": f"{SITE_URL}/",
+               "name": self.c["site"]["business"]["name"], "inLanguage": "en-US", "publisher": biz}
+        wp = {"@type": self.PAGE_TYPES.get(key, "WebPage"), "@id": f"{url}#webpage", "url": url,
+              "name": seo_title or name, "isPartOf": {"@id": web["@id"]}, "about": biz,
+              "inLanguage": "en-US", "primaryImageOfPage": image}
+        if description:
+            wp["description"] = description
+        graph = [self._business_ld(), web, wp]
+        if key != "home":
+            wp["breadcrumb"] = {"@id": f"{url}#breadcrumb"}
+            graph.append({"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
+                {"@type": "ListItem", "position": 2, "name": name, "item": url}]})
+        if key == "faq":
+            wp["mainEntity"] = [{"@type": "Question", "name": q["question"].strip(),
+                                 "acceptedAnswer": {"@type": "Answer", "text": plain_text(q["answer"])}}
+                                for q in page.get("items", []) if q.get("question", "").strip()]
+        elif key == "menu":
+            graph.append(self._menu_ld())
+            wp["mainEntity"] = {"@id": f"{SITE_URL}/menu#menu"}
+        elif key == "run-club":
+            graph.append(self._run_club_ld(url, page, description, image))
+            wp["mainEntity"] = {"@id": f"{url}#event"}
+        elif key == "catering":
+            graph.append({"@type": "Service", "@id": f"{url}#service", "serviceType": "Catering",
+                          "name": page.get("title") or "Catering", "description": description, "url": url,
+                          "provider": biz, "areaServed": {"@type": "City", "name": self.c["site"]["business"]["city"]}})
+            wp["mainEntity"] = {"@id": f"{url}#service"}
+        return Markup(script_json({"@context": "https://schema.org", "@graph": graph}))
 
     def brand_colours(self):
         """[{token, name, use, hex}] for the /brand swatches, from the CSS tokens."""
@@ -849,7 +955,11 @@ class Site:
             preloads=[{"href": f"/assets/img/{slot}-{self._closest(slot, w)}.webp",
                        "srcset": self._srcset(slot, "webp"), "sizes": sizes, "media": media}
                       for slot, w, sizes, media in cfg["preload"]],
-            jsonld=self._jsonld() if cfg["jsonld"] else "",
+            jsonld="" if cfg["noindex"] else self._jsonld(
+                key, page, f"{SITE_URL}{self.path_of(key)}",
+                (page.get("seo") or {}).get("description", "").strip()
+                or self.c["site"]["seo"]["default_description"].strip(),
+                self._share_image(top_slot)),
             # the beacon's settings as a JS string, and the hosts it may run on
             analytics_beacon=Markup(script_json(json.dumps(
                 {"token": self.c["site"]["analytics"]["cloudflare_web_analytics_token"].strip()}))),
@@ -946,7 +1056,54 @@ def write_pages(site, rendered, out_dir):
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (out_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    (out_dir / "llms.txt").write_text(llms_txt(site, rendered), encoding="utf-8")
     return written, urls
+
+
+def llms_txt(site, rendered):
+    """/llms.txt: the shop's facts, its public pages and its FAQ in plain
+    Markdown, for AI assistants that answer questions about places
+    (llmstxt.org). Built from the same content as the pages."""
+    c = site.c
+    b = c["site"]["business"]
+    address = f"{b['street']}, {b['city']}, {b['region']} {b['postal_code']}"
+    run = c["pages"]["run-club"]
+    out = [f"# {b['name']}", "", f"> {c['site']['seo']['default_description'].strip()}", "",
+           f"- Address: {address}" + (f" ({b['cross_streets'].strip()})" if b.get("cross_streets", "").strip() else ""),
+           f"- Order ahead for pickup: {site.square}"]
+    if site.hours_url:
+        out.append(f"- Opening hours: kept up to date on Google Maps, {site.hours_url}")
+    if b.get("public_email", "").strip():
+        out.append(f"- Email: {b['public_email'].strip()}")
+    for label, url in site._social_links():
+        out.append(f"- {label}: {url}")
+    if run.get("details"):
+        out.append(f"- {run.get('title') or 'Run club'}: "
+                   + "; ".join(f"{d['label']}: {d['value']}" for d in run["details"]))
+    out += ["", "## Pages", ""]
+    for k, html in rendered.items():
+        if html is None or site.pages[k].get("noindex"):
+            continue
+        seo = site.page_content(k).get("seo") or {}
+        title = (seo.get("title") or k).split(" | ")[0].strip()
+        desc = (seo.get("description") or "").strip()
+        out.append(f"- [{title}]({SITE_URL}{site.path_of(k)})" + (f": {desc}" if desc else ""))
+    cats = site._menu_categories()
+    if cats:
+        out += ["", "## Menu", "", "Prices in US dollars at the time of the last site update; "
+                f"current prices are on the order page ({site.square}).", ""]
+        for cat in cats:
+            out.append(f"### {cat['name']}")
+            for it in cat["items"]:
+                extra = " — ".join(x for x in (it.get("note"), f"${it['price']}" if it.get("price") else "") if x)
+                out.append(f"- {it['name']}" + (f" — {extra}" if extra else ""))
+            out.append("")
+    faq = [q for q in c["faq"].get("items", []) if q.get("question", "").strip()]
+    if faq:
+        out += ["## Frequently asked questions", ""]
+        for q in faq:
+            out += [f"### {q['question'].strip()}", plain_text(q["answer"]), ""]
+    return "\n".join(out).rstrip() + "\n"
 
 
 def main():
@@ -967,7 +1124,7 @@ def main():
     for key, html in rendered.items():
         state = "unpublished" if html is None else str(dest_for(ROOT / "public", key, site.pages).relative_to(ROOT))
         print(f"  {key:12s} {state}")
-    print(f"\n{len(written)} pages built (+ sitemap.xml with {len(urls)} URLs, robots.txt).")
+    print(f"\n{len(written)} pages built (+ sitemap.xml with {len(urls)} URLs, robots.txt, llms.txt).")
 
 
 if __name__ == "__main__":
