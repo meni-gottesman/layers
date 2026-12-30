@@ -1835,10 +1835,15 @@ section.menu-group{scroll-margin-top:calc(var(--header-h) + 64px)}
 /* gutters (16–20px on phones), little text, large warm photos. Mobile     */
 /* first. Later rules win: this block re-skins every page above it.        */
 /* ======================================================================== */
+/* Match Spectral's vertical metrics while the brand font loads. */
+@font-face{
+  font-family:'Spectral fallback';src:local('Georgia'),local('Times New Roman');
+  size-adjust:99.7%;ascent-override:106.3%;descent-override:46.1%;line-gap-override:0%;
+}
 :root{
   --display:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
   --sans:var(--display);
-  --serif:'Spectral',Georgia,'Times New Roman',serif;
+  --serif:'Spectral','Spectral fallback',Georgia,'Times New Roman',serif;
   --narrow:100%;
   --card:#EEEAE3;             /* soft cards: a lighter tone of the wall */
   --card-deep:#DDD7CD;        /* photo placeholders, pressed states    */
@@ -1924,10 +1929,19 @@ body{background:var(--ground);font-family:var(--sans);color:var(--ink)}
 .hdr__wordmark{display:none;height:40px;width:auto}
 .hdr__pills{display:flex;align-items:center;gap:6px}
 .hdr .pill{min-height:38px;padding:0 12px;font-size:13px}
-.pill__soon{font-weight:500}
+.pill__soon{font-weight:500;font-family:'Hanken Grotesk',Arial,sans-serif}
+/* Reserve the labels' space through the Hanken font swap. */
+@media (min-width:385px){
+  .hdr #header-order{min-width:103px}
+  .hdr .pill--off{min-width:154px}
+}
+@media (max-width:384px){.hdr .pill{padding-inline:8px}}
 @media (max-width:359px){.hdr__brand{display:none}.hdr .hdr__inner{grid-template-columns:auto 1fr}.hdr__pills{justify-self:end}}
 @media (min-width:768px){
   .hdr__menu-word{display:inline}
+  .hdr__menu{min-width:88px}
+  .hdr #header-order{min-width:120px}
+  .hdr .pill--off{min-width:174px}
   .hdr__mark{display:none}
   .hdr__wordmark{display:block}
   .hdr .hdr__inner{grid-template-columns:1fr auto 1fr;gap:16px}
@@ -2273,7 +2287,9 @@ a.arrow-row:hover .icon-arrow{transform:translate(2px,-2px)}
 @keyframes settle-in{from{translate:0 22px}to{translate:0 0}}
 @keyframes photo-depth{from{scale:1.065;translate:0 -1.5%}to{scale:1.016;translate:0 .6%}}
 @media (prefers-reduced-motion:no-preference){
-  @supports (animation-timeline:view()){
+  @supports (animation-timeline:view()) and (overflow:clip){
+    /* Clip the crop without making the frame the image's scroll container. */
+    .ed-media,.loc,.loc__media{overflow:clip}
     :is([data-reveal],.order-card .card-title,.runclub__title,.album-grid__head,
         .chapter__title,.chapter__line,.loc__body,.visit-locs .card-title,.story-close .ed-statement){
       animation:settle-in linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
