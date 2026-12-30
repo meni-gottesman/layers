@@ -288,6 +288,13 @@
    687
   ]
  },
+ "menu/mango-coco": {
+  "aspect": 1.0,
+  "fp": "2907498d1e2d15bfc722",
+  "widths": [
+   337
+  ]
+ },
  "menu/mango-mellow": {
   "aspect": 1.0,
   "fp": "be234521be979a1dc80b",
@@ -296,13 +303,6 @@
    720,
    960,
    1440
-  ]
- },
- "menu/nam-hom-mango-coco": {
-  "aspect": 1.0,
-  "fp": "2907498d1e2d15bfc722",
-  "widths": [
-   337
   ]
  },
  "menu/pink-pink-pink": {
