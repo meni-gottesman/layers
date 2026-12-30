@@ -653,6 +653,9 @@
   function initCateringForm() {
     var form = $('#catering-form');
     if (!form) return;
+    // an event is today or later (the visitor's own calendar day)
+    var day = $('#cf-date', form), now = new Date();
+    if (day) day.min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
     var status = $('[data-form-status]', form),
         submit = $('[data-submit]', form);
 

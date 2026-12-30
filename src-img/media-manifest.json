@@ -1,12 +1,10 @@
 {
  "catering/hero": {
   "aspect": 2.333,
-  "fp": "9b9c3c091fb7923fc8e1",
+  "fp": "82f15db77188a182b44a",
   "widths": [
    960,
-   1440,
-   1920,
-   2400
+   1440
   ]
  },
  "home/bowls": {
