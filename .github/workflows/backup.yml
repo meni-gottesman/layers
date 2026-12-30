@@ -74,6 +74,10 @@ jobs:
           key: layers-photos-v1-${{ github.run_id }}
           restore-keys: layers-photos-v1-
 
+      # The logo and icon files aren't built from photos: use the committed ones.
+      - name: Keep the committed logo files
+        run: git checkout HEAD -- ':(glob)public/assets/img/*.png'
+
       # A backup is most useful exactly when something is wrong, so a content
       # problem doesn't stop it: the build leaves public/ as committed and the
       # backup notes that.

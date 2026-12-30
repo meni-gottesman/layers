@@ -151,6 +151,12 @@ jobs:
           key: layers-photos-v1-${{ github.run_id }}
           restore-keys: layers-photos-v1-
 
+      # The logo and icon files sit in the same folder but aren't built from
+      # photos, so no fingerprint protects them: always use the committed ones,
+      # never an older copy from the saved set.
+      - name: Keep the committed logo files
+        run: git checkout HEAD -- ':(glob)public/assets/img/*.png'
+
       # The last Instagram feed and its photos (src-img/instagram/, not in
       # git): the build reuses a feed under 12 hours old instead of asking
       # Behold again — its free plan counts every request (tools/instagram.py).
