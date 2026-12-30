@@ -1,7 +1,7 @@
 {
  "catering/hero": {
   "aspect": 2.333,
-  "fp": "29cb4245e1279070e2ea",
+  "fp": "9b9c3c091fb7923fc8e1",
   "widths": [
    960,
    1440,
@@ -51,12 +51,11 @@
  },
  "home/community-4": {
   "aspect": 1.0,
-  "fp": "f1e41703cdf7424db778",
+  "fp": "82c8c11d75117ab18023",
   "widths": [
    640,
    960,
-   1440,
-   1920
+   1121
   ]
  },
  "home/community-6": {
@@ -71,12 +70,11 @@
  },
  "home/fresh-1": {
   "aspect": 0.8,
-  "fp": "eb3746d34f9738727a1f",
+  "fp": "032d076518206830c4f5",
   "widths": [
    480,
    720,
-   960,
-   1280
+   960
   ]
  },
  "home/fresh-2": {
@@ -91,12 +89,11 @@
  },
  "home/fresh-3": {
   "aspect": 0.8,
-  "fp": "3db42487e36929d298ed",
+  "fp": "4e499b4b473ed4790a12",
   "widths": [
    480,
    720,
-   960,
-   1280
+   869
   ]
  },
  "home/slide-1": {
@@ -120,12 +117,11 @@
  },
  "home/slide-3": {
   "aspect": 0.8,
-  "fp": "c594e9fdbdd315fe2ab6",
+  "fp": "032d076518206830c4f5",
   "widths": [
    480,
    720,
-   960,
-   1280
+   960
   ]
  },
  "home/slide-4": {
@@ -150,12 +146,11 @@
  },
  "home/slide-6": {
   "aspect": 0.8,
-  "fp": "acc177e584ecbd739ec3",
+  "fp": "2a3d6a424e4c2fc44e1e",
   "widths": [
    480,
    720,
-   960,
-   1280
+   960
   ]
  },
  "home/slide-7": {
@@ -378,12 +373,10 @@
  },
  "story/open-1": {
   "aspect": 1.0,
-  "fp": "12a0baecabab385a920a",
+  "fp": "8eea3f946f26c78c3008",
   "widths": [
    640,
-   960,
-   1440,
-   1920
+   960
   ]
  },
  "story/open-2": {
@@ -408,12 +401,12 @@
  },
  "visit/hero": {
   "aspect": 0.8,
-  "fp": "c6fef2670f8ea4d15d41",
+  "fp": "93d5edbc376f2c579bec",
   "widths": [
    480,
    720,
    960,
-   1280
+   1122
   ]
  },
  "what/hero": {

@@ -15,7 +15,7 @@
         "zoom": "auto"
       },
       {
-        "image": "src-img/originals/slicing-bananas.jpg",
+        "image": "src-img/originals/slicing-bananas-restored.jpg",
         "alt": "A Layers team member slicing bananas beside a wall of fresh bananas",
         "focus": "auto",
         "zoom": "auto"
@@ -33,7 +33,7 @@
         "zoom": "auto"
       },
       {
-        "image": "src-img/incoming-2026-12/team/film-staff-smile.jpg",
+        "image": "src-img/incoming-2026-12/team/film-staff-smile-restored.jpg",
         "alt": "A Layers team member smiling over her shoulder while she works at the prep sink",
         "focus": "auto",
         "zoom": "auto"
@@ -128,7 +128,7 @@
       },
       {
         "photo": {
-          "image": "src-img/originals/tri-delta-smoothies.jpg",
+          "image": "src-img/originals/tri-delta-smoothies-restored.jpg",
           "alt": "Two friends sipping Layers smoothies side by side against a plain wall",
           "focus": "auto",
           "zoom": "auto"
@@ -155,7 +155,7 @@
   },
   "photos": {
     "fresh_1": {
-      "image": "src-img/originals/slicing-bananas.jpg",
+      "image": "src-img/originals/slicing-bananas-restored.jpg",
       "alt": "A Layers team member slicing bananas beside a wall of fresh bananas",
       "focus": "auto",
       "zoom": "auto"
@@ -167,7 +167,7 @@
       "zoom": "auto"
     },
     "fresh_3": {
-      "image": "src-img/originals/counter-handoff.jpg",
+      "image": "src-img/originals/counter-handoff-restored.jpg",
       "alt": "A Layers team member handing an order across the counter as customers wait",
       "focus": "auto",
       "zoom": "auto"
