@@ -159,30 +159,33 @@
   /*      button (WCAG 2.2.2) and stops it while it is off screen. With     */
   /*      prefers-reduced-motion it never moves: a row you can swipe.        */
   /* --------------------------------------------------------------------- */
-  function initCarousel() {
-    $$('[data-reel]').forEach(function (reel) {
-      var btn = $('[data-reel-toggle]', reel);
-      var paused = false;
-      function set(next) {
-        paused = next;
-        reel.classList.toggle('is-paused', paused);
-        if (btn) {
-          btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-          btn.textContent = paused ? 'Play' : 'Pause';
-        }
-      }
-      if (reduceMotion) { if (btn) btn.hidden = true; return; }
-      reel.classList.add('is-moving');
-      if (btn) {
-        btn.hidden = false;
-        btn.addEventListener('click', function () { set(!paused); });
-      }
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries) {
-          reel.classList.toggle('is-offscreen', !entries[0].isIntersecting);
-        }).observe(reel);
-      }
-    });
+  function initOpening() {
+    var list = $('[data-opening]'), btn = $('[data-opening-toggle]');
+    var photos = list ? $$('.opening__photo', list) : [];
+    if (photos.length < 2 || reduceMotion) return;
+    var at = 0, paused = false, seen = true;
+    // each photo is fetched while the one before it is showing
+    function ready(i) { var img = $('img', photos[i % photos.length]); if (img) img.loading = 'eager'; }
+    ready(1);
+    setInterval(function () {
+      if (paused || !seen || document.hidden) return;
+      var next = (at + 1) % photos.length, img = $('img', photos[next]);
+      if (img && !img.complete) return;                     // slow connection: stay on this photo
+      photos[at].classList.remove('is-on');
+      photos[next].classList.add('is-on');
+      at = next; ready(at + 1);
+    }, 6000);
+    if (btn) {
+      btn.hidden = false;
+      btn.addEventListener('click', function () {
+        paused = !paused;
+        btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        btn.textContent = paused ? 'Play' : 'Pause';
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; }).observe(list);
+    }
   }
 
   /* --------------------------------------------------------------------- */
@@ -1228,7 +1231,7 @@
     initDrawer();
     initSheet();
     initMenu();
-    initCarousel();
+    initOpening();
     initOrderFrame();
     initAlbums();
     initFilm();

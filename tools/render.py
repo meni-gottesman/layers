@@ -744,7 +744,9 @@ class Site:
         slides = [s["slot"] for s in content_mod.home_slides(self.c["pages"]["home"]) if s["slot"] in self.manifest]
         if not slides:
             return f"{SITE_URL}/assets/img/face-mark.png"
-        return f"{SITE_URL}/assets/img/{slides[0]}-{self._closest(slides[0], 1280)}.jpg"
+        wide = slides[0].replace("home/slide-", "home/wide-")      # a shared link's picture is landscape
+        top = wide if wide in self.manifest else slides[0]
+        return f"{SITE_URL}/assets/img/{top}-{self._closest(top, 1280)}.jpg"
 
     def _share_image(self, top_slot=""):
         """The photo a shared link shows: a page of her own's top photo, else
@@ -998,7 +1000,7 @@ class Site:
             more_sections=self.sections_view(src, page) if "sections" in page else [],
             home_layout=content_mod.home_layout(page) if key == "home" else [],
             # the moving photos at the top of the homepage that have been built
-            home_slides=[x for x in content_mod.home_slides(page) if x["slot"] in self.manifest] if key == "home" else [],
+            home_slides=[x for x in content_mod.home_slides(page) if x["slot"] in self.manifest and x["wide"] in self.manifest] if key == "home" else [],
             top_slot=top_slot,
             # /edit's "Worth a look": [{where, field, message, edit (its screen in the editor, or "")}]
             notes=[{**n, "edit": self.note_link(n)} for n in self.notes] if key == "edit" else [],

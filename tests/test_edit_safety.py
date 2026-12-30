@@ -223,11 +223,11 @@ def test_sections_come_before_the_closing_words(repo, key):
 def test_a_page_of_her_own_shares_its_own_photo(repo):
     page(repo, "group-run", photo={"image": WIDE, "alt": "Runners"})
     page(repo, "plain")
-    s = built(site(repo), "custom/group-run_top", "home/slide-1")
+    s = built(site(repo), "custom/group-run_top", "home/slide-1", "home/wide-1")
     assert ('<meta property="og:image" content="https://layerssuperfoodbar.com/assets/img/custom/group-run_top-1200.jpg">'
             in s.render("custom/group-run"))
     # without one: the homepage's first moving photo
-    assert 'content="https://layerssuperfoodbar.com/assets/img/home/slide-1-' in s.render("custom/plain")
+    assert 'content="https://layerssuperfoodbar.com/assets/img/home/wide-1-' in s.render("custom/plain")
 
 
 def test_a_new_special_keeps_the_limited_time_label(repo):

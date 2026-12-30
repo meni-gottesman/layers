@@ -46,7 +46,8 @@ Entries with a photo each (content.ENTRY_SLOTS) get their slots here too:
   specials/<slug>   each published special that is on today;
   events/<slug>     each published upcoming event with a photo;
   locations/<slug>  each published location with a photo ("Visit Layers").
-And the homepage's moving photos (slide_slots): home/slide-<n>, cut 4:5.
+And the homepage's moving photos (slide_slots): home/slide-<n>, cut tall for
+phones, and home/wide-<n>, the same photo cut for wide screens.
 And the photos people add under "More sections" (section_slots):
   blocks/<page>_<n> a section photo on one of the site's pages ("_<k>" for
                     each photo of a row);
@@ -245,16 +246,16 @@ def entry_slots(content, specs, today=None, root=ROOT):
 
 def slide_slots(content, specs):
     """The moving photos at the top of the homepage (content.home_slides:
-    home/slide-<n>), cut tall; a slot-specs.json entry under the same name
+    home/slide-<n> cut tall, home/wide-<n> cut wide); a slot-specs.json entry under the same name
     adds hand tuning."""
     slots = {}
-    aspect, widths = content_mod.HOME_SLIDE
     for s in content_mod.home_slides(content["pages"]["home"]):
         photo = s["photo"]
         image = content_mod.image_rel(photo.get("image"))
-        spec = {"aspect": aspect, "widths": widths, **(specs.get(s["slot"]) or {})}
-        focal, zoom, edit = framing(spec, image, photo.get("focus", "auto"), photo.get("zoom", "auto"))
-        slots[s["slot"]] = _job(spec, image, focal, zoom, edit)
+        for slot, (aspect, widths) in ((s["slot"], content_mod.HOME_SLIDE), (s["wide"], content_mod.HOME_SLIDE_WIDE)):
+            spec = {"aspect": aspect, "widths": widths, **(specs.get(slot) or {})}
+            focal, zoom, edit = framing(spec, image, photo.get("focus", "auto"), photo.get("zoom", "auto"))
+            slots[slot] = _job(spec, image, focal, zoom, edit)
     return slots
 
 

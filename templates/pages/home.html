@@ -18,30 +18,27 @@
 {% block main %}
 {%- set square = site.ordering.square_url %}
 
-{# 1 · Opening: the big wordmark, one line, and the moving photos. The row is
-     drawn twice (the copy is hidden from screen readers) so the slow drift
-     loops without a jump; with prefers-reduced-motion it stands still and
-     the copy is left out (styles.css .reel). #}
+{# 1 · Opening: one full-screen photo that slowly fades to the next (main.js
+     initOpening), the wordmark and one line. Without scripts, or with
+     prefers-reduced-motion, the first photo simply stays. #}
 <section id="who" class="opening" aria-labelledby="opening-title"{{ edit_attr(edit_page, "Edit the words and the moving photos at the top (in the editor: Top of the page)") }}>
+  <div id="hdr-sentinel" class="opening__sentinel" aria-hidden="true"></div>
+{% if home_slides %}
+  <ul class="opening__photos" role="list" aria-label="Life at Layers, in photos" data-opening>
+{% for s in home_slides %}
+    <li class="opening__photo{% if loop.first %} is-on{% endif %}">{{ pic(s.wide, mobile=s.slot, mmedia="(max-width: 720px), (orientation: portrait)", alt=s.photo.alt, eager=loop.first) }}</li>
+{% endfor %}
+  </ul>
+{% endif %}
   <div class="opening__words">
-    <h1 id="opening-title" class="opening__word"><img src="/assets/img/wordmark-green.png" alt="{{ site.business.name }}" width="765" height="324"></h1>
+    <h1 id="opening-title" class="opening__word"><img src="/assets/img/wordmark-cream.png" alt="{{ site.business.name }}" width="765" height="324"></h1>
     <p class="opening__title">{{ page.hero.heading }}</p>
 {% if page.hero.line.strip() %}
     <p class="opening__line">{{ page.hero.line }}</p>
 {% endif %}
   </div>
-{% if home_slides %}
-  <div class="reel" data-reel role="group" aria-label="Life at Layers, in photos">
-    <ul class="reel__track" role="list">
-{% for s in home_slides %}
-      <li class="reel__card">{{ pic(s.slot, sizes="(max-width: 720px) 74vw, (max-width: 1100px) 40vw, 30vw", eager=loop.index <= 2) }}</li>
-{% endfor %}
-{% for s in home_slides %}
-      <li class="reel__card reel__card--copy" aria-hidden="true">{{ pic(s.slot, sizes="(max-width: 720px) 74vw, (max-width: 1100px) 40vw, 30vw", alt="") }}</li>
-{% endfor %}
-    </ul>
-    <button class="reel__toggle pill pill--glass" type="button" data-reel-toggle aria-pressed="false" hidden>Pause</button>
-  </div>
+{% if home_slides|length > 1 %}
+  <button class="opening__toggle" type="button" data-opening-toggle aria-pressed="false" hidden>Pause</button>
 {% endif %}
 </section>
 {% for section_name in home_layout %}
@@ -50,7 +47,9 @@
 
 {# 2 · Order ahead: the Square store's categories as "↳ Name" rows; a
      category still in the works says Coming soon and isn't a link. #}
-<section class="soft-card order-card" aria-labelledby="order-title"{{ edit_attr(edit_page, "Edit “Order ahead”: the heading and the categories (in the editor: Order ahead)") }}>
+<section class="order-card" aria-labelledby="order-title"{{ edit_attr(edit_page, "Edit “Order ahead”: the heading and the categories (in the editor: Order ahead)") }}>
+  <div class="order-card__photo">{{ pic("home/bowls", sizes="(max-width: 820px) 100vw, 50vw") }}</div>
+  <div class="order-card__body">
   <h2 id="order-title" class="card-title">{{ o.heading }}</h2>
   <ul class="arrow-list" role="list">
 {% for c in o.categories %}
@@ -63,6 +62,7 @@
 {% endif %}
 {% endfor %}
   </ul>
+  </div>
 </section>
 {% elif section_name == "run-club" %}
 {%- set photos = album_photos("run-club", run_club.home_photos) %}
@@ -201,9 +201,8 @@
   <article class="loc"{{ edit_attr(edit_url("locations/" ~ loc.slug), "Edit this location: address, photo and links (Locations)") }}>
     <div class="loc__media">
 {% if loc.slot %}
-      {{ pic(loc.slot, sizes="(max-width: 820px) 100vw, 50vw", alt=loc.image_alt) }}
+      {{ pic(loc.slot, sizes="100vw", alt=loc.image_alt) }}
 {% endif %}
-      <ul class="loc__pills" role="list"><li class="pill pill--glass">{{ loc.city }}</li><li class="pill pill--glass">{{ loc.region }}</li></ul>
     </div>
     <div class="loc__body">
       <h3 class="loc__name">{{ loc.name }}</h3>

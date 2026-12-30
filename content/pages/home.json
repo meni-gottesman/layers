@@ -3,14 +3,8 @@
     "heading": "Real food. Functional fuel.",
     "slides": [
       {
-        "image": "src-img/incoming-2026-12/team/IMG_6448-restored.jpg",
-        "alt": "A smiling Layers team member packing a to-go order in a brown paper bag behind the counter",
-        "focus": "auto",
-        "zoom": "auto"
-      },
-      {
-        "image": "src-img/originals/studio-berry-cup-stone.jpg",
-        "alt": "A layered Layers bowl of açaí, banana and strawberry under a yogurt top with blueberries and goji, on stacked stone",
+        "image": "src-img/originals/prep-cap-topdown.jpg",
+        "alt": "A Layers team member in a burgundy Layers cap preparing fresh fruit",
         "focus": "auto",
         "zoom": "auto"
       },
@@ -21,32 +15,20 @@
         "zoom": "auto"
       },
       {
+        "image": "src-img/originals/counter-receipt-laugh.jpg",
+        "alt": "A Layers team member laughing behind the counter beside a wall of fresh bananas",
+        "focus": "auto",
+        "zoom": "auto"
+      },
+      {
         "image": "src-img/originals/studio-smoothies-cheers.jpg",
         "alt": "Two Layers smoothies raised in hand above a third on the table",
         "focus": "auto",
         "zoom": "auto"
       },
       {
-        "image": "src-img/originals/slicing-bananas-restored.jpg",
-        "alt": "A Layers team member slicing bananas beside a wall of fresh bananas",
-        "focus": "auto",
-        "zoom": "auto"
-      },
-      {
-        "image": "src-img/albums/05-in-the-shop/01.jpg",
-        "alt": "A guest enjoying a Layers bowl by the sunny front window",
-        "focus": "auto",
-        "zoom": "auto"
-      },
-      {
         "image": "src-img/albums/05-in-the-shop/02.jpg",
         "alt": "Two friends laughing over their Layers bowls under the draped ceiling of the shop",
-        "focus": "auto",
-        "zoom": "auto"
-      },
-      {
-        "image": "src-img/originals/counter-handoff-restored.jpg",
-        "alt": "A Layers team member handing out an order at the front counter",
         "focus": "auto",
         "zoom": "auto"
       }

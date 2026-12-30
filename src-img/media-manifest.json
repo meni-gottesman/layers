@@ -95,80 +95,53 @@
   ]
  },
  "home/slide-1": {
-  "aspect": 0.8,
-  "fp": "1b07095b6e0f7671aafc",
+  "aspect": 0.5625,
+  "fp": "45ecf98fe7a4f80fb28c",
   "widths": [
-   480,
-   720,
-   960
+   640,
+   960,
+   1280,
+   1440
   ]
  },
  "home/slide-2": {
-  "aspect": 0.8,
-  "fp": "370c3b4b765fb824d1b1",
+  "aspect": 0.5625,
+  "fp": "2ebc6e25d02c81c2ced2",
   "widths": [
-   480,
-   720,
+   640,
    960,
-   1280
+   1280,
+   1440
   ]
  },
  "home/slide-3": {
-  "aspect": 0.8,
-  "fp": "37ffe4f895a18d57b0ef",
+  "aspect": 0.5625,
+  "fp": "09ed842e20d7d9b60f22",
   "widths": [
-   480,
-   720,
+   640,
    960,
-   1280
+   1280,
+   1440
   ]
  },
  "home/slide-4": {
-  "aspect": 0.8,
-  "fp": "8d90ba52bf7e766f3e18",
+  "aspect": 0.5625,
+  "fp": "0aa43f6fa73254f9cf05",
   "widths": [
-   480,
-   720,
+   640,
    960,
-   1280
+   1280,
+   1440
   ]
  },
  "home/slide-5": {
-  "aspect": 0.8,
-  "fp": "032d076518206830c4f5",
+  "aspect": 0.5625,
+  "fp": "5d02bcf2a934b7151651",
   "widths": [
-   480,
-   720,
-   960
-  ]
- },
- "home/slide-6": {
-  "aspect": 0.8,
-  "fp": "69171cf576be6d799247",
-  "widths": [
-   480,
-   720,
+   640,
    960,
-   1280
-  ]
- },
- "home/slide-7": {
-  "aspect": 0.8,
-  "fp": "f21a29f9897ffc3df5c3",
-  "widths": [
-   480,
-   720,
-   960,
-   1280
-  ]
- },
- "home/slide-8": {
-  "aspect": 0.8,
-  "fp": "4e499b4b473ed4790a12",
-  "widths": [
-   480,
-   720,
-   869
+   1280,
+   1440
   ]
  },
  "home/smoothies": {
@@ -179,6 +152,56 @@
    960,
    1440,
    1920
+  ]
+ },
+ "home/wide-1": {
+  "aspect": 1.6,
+  "fp": "74287066c09cf19b7d19",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "home/wide-2": {
+  "aspect": 1.6,
+  "fp": "ed1c370c5318be92f30f",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "home/wide-3": {
+  "aspect": 1.6,
+  "fp": "1420de0fd1f51dc89701",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "home/wide-4": {
+  "aspect": 1.6,
+  "fp": "ae678b70bdea45eee5f2",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "home/wide-5": {
+  "aspect": 1.6,
+  "fp": "01553624edb63af61a02",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2400
   ]
  },
  "locations/layers-berkeley": {

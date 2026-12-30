@@ -697,7 +697,7 @@ content:
           - name: hero
             label: Top of the page
             type: object
-            description: "The big Layers wordmark, your headline and a slow row of moving photos."
+            description: "The full-screen photos that slowly change, the Layers wordmark and your headline."
             fields:
               - name: heading
                 label: Headline

@@ -222,7 +222,7 @@ def test_the_pages_differ_only_by_their_data_edit_attributes():
     out = site().render_all()
     home = re.sub(r' data-edit(?:-[a-z]+)?="[^"]*"', "", out["home"])
     assert '<section id="who" class="opening" aria-labelledby="opening-title">' in home
-    assert '<header id="site-header" class="hdr header header--static" data-state="solid">' in home
+    assert '<header id="site-header" class="hdr header hdr--over" data-state="transparent">' in home
     assert "\n\n\n" not in home        # an empty "More sections" leaves no blank line
     # the opening, Order ahead, Run Club (words + photos), Community, Visit (+ one per location), 3 in the footer
     assert out["home"].count('data-edit="') == HOME_EDIT_BUTTONS
@@ -244,7 +244,7 @@ def test_staff_mode_waits_for_the_switch():
     assert "publishStatus(card, false)" in js[js.index("function initPublishStatus()"):js.index("function boot()")]
     assert "var card = $('[data-publish-status]');" in js     # only /edit has one
     boot = js[js.index("function boot()"):]
-    assert boot.index("initCarousel();") < boot.index("initMotion();") < boot.index("initStaffMode();")
+    assert boot.index("initOpening();") < boot.index("initMotion();") < boot.index("initStaffMode();")
     assert "initOpenNow" not in js and "layers-hours" not in js          # the site lists no opening hours
     assert "initPublishStatus();" in boot
     assert "'layers-edit'" in js and "/^(off|0|false|no|hide)$/i" in js
@@ -763,7 +763,7 @@ def test_the_cms_section_kinds_match_the_site():
 # The homepage layout: show, hide and reorder the sections
 # ---------------------------------------------------------------------------
 HOME_MARKERS = {          # what each homepage section's own markup starts with
-    "hero": '<section id="who" class="opening', "order": 'class="soft-card order-card',
+    "hero": '<section id="who" class="opening', "order": 'class="order-card',
     "run-club": '<section class="runclub"', "fresh": 'class="ed ed--fresh', "film": 'class="ed ed--film',
     "products": 'class="ed ed--products', "specials": 'class="ed ed--specials', "community": 'class="ed ed--community',
     "instagram": 'class="ed ed--instagram', "more": '<div class="more', "visit": 'class="visit-locs',

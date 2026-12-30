@@ -50,13 +50,14 @@ def test_leading_slash_paths_still_match_the_tuning(repo):
 
 
 def test_the_moving_photos_and_locations_get_their_own_slots(repo):
-    """The homepage's moving photos are home/slide-<n>, cut 4:5; each
+    """The homepage's moving photos are home/slide-<n>, cut tall for
+    phones, and home/wide-<n>, cut wide; each
     published location with a photo is locations/<slug>."""
     content = C.load_all(repo)
     slides = media.slide_slots(content, SPECS)
     n = len(content["pages"]["home"]["hero"]["slides"])
-    assert list(slides) == [f"home/slide-{i}" for i in range(1, n + 1)]
-    assert all(j["aspect"] == "4:5" and j["widths"] == "tall" for j in slides.values())
+    assert sorted(slides) == sorted(f"home/{k}-{i}" for k in ("slide", "wide") for i in range(1, n + 1))
+    assert all((j["aspect"], j["widths"]) == (C.HOME_SLIDE if "slide" in k else C.HOME_SLIDE_WIDE) for k, j in slides.items())
     assert media.entry_slots(content, SPECS, TODAY, repo)["locations/layers-berkeley"]["aspect"] == "4:5"
     edit(repo, "locations/layers-berkeley.json", lambda d: d.update(published=False))
     assert "locations/layers-berkeley" not in media.entry_slots(C.load_all(repo), SPECS, TODAY, repo)

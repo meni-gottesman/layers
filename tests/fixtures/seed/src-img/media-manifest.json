@@ -100,63 +100,63 @@
   ]
  },
  "home/slide-1": {
-  "aspect": 0.8,
-  "fp": "370c3b4b765fb824d1b1",
+  "aspect": 0.5625,
+  "fp": "21bd96a04813be28fbb9",
   "widths": [
-   480,
-   720,
+   640,
    960,
-   1280
+   1280,
+   1440
   ]
  },
  "home/slide-2": {
-  "aspect": 0.8,
-  "fp": "c594e9fdbdd315fe2ab6",
+  "aspect": 0.5625,
+  "fp": "5ad402709c6cb434df3e",
   "widths": [
-   480,
-   720,
+   640,
    960,
-   1280
+   1280,
+   1440
   ]
  },
  "home/slide-3": {
-  "aspect": 0.8,
-  "fp": "8d90ba52bf7e766f3e18",
+  "aspect": 0.5625,
+  "fp": "0aa43f6fa73254f9cf05",
   "widths": [
-   480,
-   720,
+   640,
    960,
-   1280
+   1280,
+   1440
   ]
  },
  "home/slide-4": {
-  "aspect": 0.8,
-  "fp": "38dd80d169ded137a096",
+  "aspect": 0.5625,
+  "fp": "0a996ebd3742431adc8a",
   "widths": [
-   480,
-   720,
+   640,
    960,
-   1280
+   1280,
+   1440
   ]
  },
  "home/slide-5": {
-  "aspect": 0.8,
-  "fp": "b01d3cd5de8963eba690",
+  "aspect": 0.5625,
+  "fp": "61cbed029516105842e1",
   "widths": [
-   480,
-   720,
+   640,
    960,
-   1176
+   1280,
+   1440
   ]
  },
  "home/slide-6": {
-  "aspect": 0.8,
-  "fp": "d1792ccbfc2d94d9d5c1",
+  "aspect": 0.5625,
+  "fp": "b3d3bda38b375ab325d1",
   "widths": [
-   480,
-   720,
+   640,
    960,
-   1280
+   1280,
+   1440
   ]
  },
  "home/smoothies": {
@@ -432,6 +432,66 @@
    960,
    1440,
    1920
+  ]
+ },
+ "home/wide-1": {
+  "aspect": 1.6,
+  "fp": "006440fd4e164e74d441",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "home/wide-2": {
+  "aspect": 1.6,
+  "fp": "15ba62b39b96c887cdd1",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "home/wide-3": {
+  "aspect": 1.6,
+  "fp": "ae678b70bdea45eee5f2",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "home/wide-4": {
+  "aspect": 1.6,
+  "fp": "204e12b789b6bc043ac7",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "home/wide-5": {
+  "aspect": 1.6,
+  "fp": "a020f2e7534a4a8af2b2",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "home/wide-6": {
+  "aspect": 1.6,
+  "fp": "e07b0bcc5659e47c58c0",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
   ]
  }
 }

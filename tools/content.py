@@ -819,7 +819,8 @@ HOME_SECTIONS = {
 }
 HOME_DEFAULT = ("order", "run-club", "community", "more", "visit")
 HOME_SLIDES_MAX = 12        # moving photos at the top of the homepage
-HOME_SLIDE = ("4:5", "tall")    # their crop and output width set (tools/build-home-media.py)
+HOME_SLIDE = ("9:16", "phone")       # their crop and output width set on phones (tools/build-home-media.py) …
+HOME_SLIDE_WIDE = ("16:10", "full")  # … and on wide screens, slot home/wide-<n>
 
 
 def home_slides(page):
@@ -829,7 +830,7 @@ def home_slides(page):
     and the page all name them through this."""
     hero = page.get("hero") if isinstance(page, dict) else None
     slides = hero.get("slides") if isinstance(hero, dict) else None
-    return [{"slot": f"home/slide-{i + 1}", "photo": p}
+    return [{"slot": f"home/slide-{i + 1}", "wide": f"home/wide-{i + 1}", "photo": p}
             for i, p in enumerate(slides if isinstance(slides, list) else [])
             if isinstance(p, dict) and str(p.get("image") or "").strip()]
 
@@ -892,7 +893,7 @@ PAGE_SCHEMAS = {
             "bowls": Photo("Bowls photo"),
             "smoothies": Photo("Smoothies photo"),
         }),
-        # the opening: the wordmark, one line and a slow row of photo cards
+        # the opening: a full-screen photo that slowly fades to the next, the wordmark and one line
         # (slots home/slide-<n>, HOME_SLIDE; the first is also the photo a
         # shared link shows when Business details has none)
         "hero": Obj("Top of the page", {

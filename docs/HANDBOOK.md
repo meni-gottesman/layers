@@ -389,11 +389,13 @@ well with the others.
 ### The moving photos at the top of the homepage
 
 **Pages** → **Home** → **Top of the page** → **Moving photos**: up to 12
-photos that drift slowly across the top of the homepage (the team, food,
-ingredients, shop life). Each is cut tall. Press **Add an item** to add one,
+photos that fill the top of the homepage one at a time and slowly fade into
+each other (the team, food, ingredients, shop life). Five or so is plenty.
+Each is cut tall for phones and wide for computers, so pick photos with some
+space around the people. Press **Add an item** to add one,
 drag to change the order, and give each its **Photo description**. The first
 one is also the photo people see when the homepage is shared. Visitors who've
-asked their phone to reduce motion see the same photos standing still.
+asked their phone to reduce motion see the first photo standing still.
 
 ### Focus and Zoom, in plain words
 

@@ -9,7 +9,7 @@
     links are set. cfg.nav marks the current page. -#}
 {%- import "partials/icons.html" as icons -%}
 {%- set o = site.ordering -%}
-<header id="site-header" class="hdr header header--static" data-state="solid">
+<header id="site-header" class="hdr header {% if cfg.nav == "home" %}hdr--over" data-state="transparent"{% else %}header--static" data-state="solid"{% endif %}>
   <div class="hdr__inner">
     <button id="m-burger" class="hdr__menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="m-drawer">
       <span class="hdr__menu-icon" aria-hidden="true"><span></span><span></span></span>

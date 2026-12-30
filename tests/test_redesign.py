@@ -48,27 +48,28 @@ def test_header_pills_and_the_menu(repo):
 
 
 def test_the_opening_and_its_moving_photos():
-    s = built(site(), *[x["slot"] for x in C.home_slides(C.load_all(seed_root())["pages"]["home"])])
+    slides = C.home_slides(C.load_all(seed_root())["pages"]["home"])
+    s = built(site(), *[x[k] for x in slides for k in ("slot", "wide")])
     home = s.render("home")
     opening = home[home.index('<section id="who" class="opening"'):home.index("</section>", home.index('id="who"'))]
-    assert '<h1 id="opening-title" class="opening__word"><img src="/assets/img/wordmark-green.png" alt="Layers Superfood Bar"' in opening
+    assert '<h1 id="opening-title" class="opening__word"><img src="/assets/img/wordmark-cream.png" alt="Layers Superfood Bar"' in opening
     assert '<p class="opening__title">Real food. Functional fuel.</p>' in opening
-    n = len(C.load_all(seed_root())["pages"]["home"]["hero"]["slides"])
-    # the row twice (so the drift loops), the copy hidden from screen readers and without alt text
-    assert opening.count('<li class="reel__card">') == n and opening.count('reel__card--copy" aria-hidden="true"') == n
-    assert 'data-reel-toggle aria-pressed="false" hidden>Pause</button>' in opening
-    assert opening.count('fetchpriority="high"') == 2                      # the first two cards
-    css = (ROOT / "public" / "assets" / "css" / "styles.css").read_text()
-    assert "@media (prefers-reduced-motion:reduce){.reel.is-moving .reel__track{animation:none}" in css
-    # unbuilt photos are left out rather than breaking the page
-    bare = site()
-    bare.manifest = {k: v for k, v in bare.manifest.items() if not k.startswith("home/slide-")}
-    assert '<li class="reel__card">' not in bare.render("home")
+    # one photo shows (and loads first); the others wait, each with its tall cut for phones
+    assert opening.count('class="opening__photo is-on"') == 1 and opening.count('class="opening__photo"') == len(slides) - 1
+    assert opening.count('fetchpriority="high"') == 1 and opening.count('loading="lazy"') == len(slides) - 1
+    assert all(f"/assets/img/{x['slot']}-" in opening and f"/assets/img/{x['wide']}-" in opening for x in slides)
+    assert 'data-opening-toggle aria-pressed="false" hidden>Pause</button>' in opening
+    js = (ROOT / "public" / "assets" / "js" / "main.js").read_text()
+    assert "photos.length < 2 || reduceMotion" in js                       # reduced motion: the first photo stays
+    # a photo that isn't built in both cuts is left out rather than breaking the page
+    bare = built(site(), *[x[k] for x in slides for k in ("slot", "wide")])
+    bare.manifest = {k: v for k, v in bare.manifest.items() if not k.startswith("home/wide-")}
+    assert "opening__photo" not in bare.render("home")
 
 
 def test_order_ahead_links_to_the_square_categories_and_says_coming_soon(repo):
     home = site().render("home")
-    card = home[home.index('class="soft-card order-card"'):home.index("</section>", home.index("order-card"))]
+    card = home[home.index('class="order-card"'):home.index("</section>", home.index("order-card"))]
     assert '<h2 id="order-title" class="card-title">Order ahead, skip the line.</h2>' in card
     data = json.loads((seed_root() / "data" / "menu-fallback.json").read_text())
     ids = {c["name"]: c["items"][0]["category_id"] for c in data["categories"]}
@@ -149,7 +150,6 @@ def test_visit_layers_from_the_locations(repo):
     card = home[home.index('<article class="loc"'):home.index("</article>")]
     assert '<h3 class="loc__name">Layers Berkeley</h3>' in card
     assert "2436 Channing Way, Berkeley, California 94704" in card
-    assert '<li class="pill pill--glass">Berkeley</li><li class="pill pill--glass">California</li>' in card
     hours = C.load_all(seed_root())["site"]["business"]["hours_url"].replace("&", "&amp;")
     assert f'href="{hours}" target="_blank" rel="noopener">See current hours' in card
     assert '<a class="pill pill--solid pill--lg" href="/visit">View store details</a>' in card
@@ -171,7 +171,7 @@ def test_footer_card_contact_follow_privacy(repo):
     home = site().render("home")
     foot = home[home.index('<footer id="visit-footer" class="foot">'):home.index("</footer>")]
     assert '<a href="mailto:layersjuicebar@gmail.com"><span aria-hidden="true">↳ </span>layersjuicebar@gmail.com</a>' in foot
-    assert '>Instagram<span class="sr-only">' in foot and "TikTok" not in foot          # no TikTok link yet: hidden
+    assert '>Instagram<span class="sr-only">' in foot and "TikTok" not in foot          # no TikTok link in the seed content: hidden
     assert '<a href="/privacy"><span aria-hidden="true">↳ </span>Privacy policy</a>' in foot
     assert 'src="/assets/img/wordmark-cream.png"' in foot
     edit(repo, "site.json", lambda d: d["social"].update(tiktok_url="https://www.tiktok.com/@layers"))
