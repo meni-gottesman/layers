@@ -47,7 +47,7 @@
       document.body.style.position = '';
       document.body.style.top = '';
       document.body.style.width = '';
-      window.scrollTo(0, savedScrollY);
+      window.scrollTo({ top: savedScrollY, behavior: 'instant' });
     }
   }
 
@@ -116,21 +116,30 @@
         scrim  = $('#m-scrim'),  close  = $('#m-close');
     if (!burger || !drawer || !scrim) return;
 
-    var open = false, lastFocus = null;
+    // The native popover remains usable when scripts are disabled.
+    drawer.hidden = true;
+    drawer.removeAttribute('popover');
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    burger.removeAttribute('popovertarget');
+    burger.setAttribute('aria-expanded', 'false');
+    close.removeAttribute('popovertarget');
+    var open = false, hideTimer;
 
     function setOpen(next) {
       if (next === open) return;
       open = next;
 
       if (next) {
-        lastFocus = document.activeElement;
+        clearTimeout(hideTimer);
+        drawer.inert = false;
+        $('.drawer__nav', drawer).scrollTop = 0;
         drawer.hidden = false; scrim.hidden = false;
         // Forced synchronous reflow, deliberately NOT rAF: with rAF dead the
         // drawer would lock scroll and trap focus while staying off-screen.
         void drawer.offsetWidth;
         drawer.setAttribute('data-open', '');
         scrim.setAttribute('data-open', '');
-        drawer.setAttribute('aria-hidden', 'false');
         burger.setAttribute('aria-expanded', 'true');
         burger.setAttribute('aria-label', 'Close menu');
         lockScroll();
@@ -138,20 +147,21 @@
       } else {
         drawer.removeAttribute('data-open');
         scrim.removeAttribute('data-open');
-        drawer.setAttribute('aria-hidden', 'true');
+        drawer.inert = true;
         burger.setAttribute('aria-expanded', 'false');
         burger.setAttribute('aria-label', 'Open menu');
         unlockScroll();
-        window.setTimeout(function () {
-          if (!open) { drawer.hidden = true; scrim.hidden = true; }
-        }, 340);
-        if (lastFocus) lastFocus.focus();
+        hideTimer = window.setTimeout(function () {
+          drawer.hidden = true; scrim.hidden = true;
+        }, reduceMotion ? 0 : 360);
+        burger.focus({ preventScroll: true });
       }
     }
 
     burger.addEventListener('click', function () { setOpen(!open); });
     if (close) close.addEventListener('click', function () { setOpen(false); });
     scrim.addEventListener('click', function () { setOpen(false); });
+    onSwipe(drawer, function (dx) { if (dx < 0) setOpen(false); });
     $$('[data-drawer]', drawer).forEach(function (a) {
       a.addEventListener('click', function () { setOpen(false); });
     });
@@ -180,7 +190,7 @@
       drag = null;
       reel.classList.remove('is-dragging');
       reel.style.setProperty('--reel-time', duration + 'ms');
-      reel.classList.toggle('is-moving', !preference.matches && cards.length > 1);
+      reel.classList.toggle('is-moving', !preference.matches && cards.length > 1 && !!track.getAnimations);
       drift = track.getAnimations && track.getAnimations()[0];
       btn.hidden = !drift;
       if (drift) reel.scrollLeft = 0;
@@ -226,21 +236,51 @@
       if (!drift || !e.isPrimary || e.button !== 0) return;
       cancelAnimationFrame(frame);
       var stride = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
-      drag = { x: e.clientX, time: drift.currentTime, stride: stride };
+      drag = { x: e.clientX, time: drift.currentTime, stride: stride, delta: 0 };
       reel.classList.add('is-dragging');
       track.setPointerCapture(e.pointerId);
     });
     track.addEventListener('pointermove', function (e) {
-      if (drag && e.isPrimary) seek(drag.time + (drag.x - e.clientX) / drag.stride * step);
+      if (!drag || !e.isPrimary) return;
+      drag.delta = drag.x - e.clientX;
+      seek(drag.time + drag.delta / drag.stride * step);
     });
     track.addEventListener('lostpointercapture', function () {
       if (!drag) return;
+      var delta = drag.delta, origin = drag.time;
       drag = null;
-      settle(Math.round(drift.currentTime / step) * step);
+      if (Math.abs(delta) < 8) {
+        reel.classList.remove('is-dragging');
+        return;
+      }
+      var card = Math.round(drift.currentTime / step);
+      if (Math.abs(delta) > 44 && card % cards.length === Math.round(origin / step) % cards.length) {
+        card += Math.sign(delta);
+      }
+      settle(card * step);
     });
   }
 
-  function initLocations() {
+  function initMotion() {
+    // Browsers without scroll timelines get a single, small entrance.
+    // Nothing is hidden or moved until it actually enters the viewport.
+    if (!reduceMotion && 'IntersectionObserver' in window && Element.prototype.animate &&
+        !CSS.supports('animation-timeline: view()')) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          observer.unobserve(entry.target);
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            entry.target.animate([{ transform: 'translateY(16px)' }, { transform: 'none' }],
+              { duration: 650, easing: 'ease-out' });
+          }
+        });
+      });
+      $$('[data-reveal], .card-title, .chapter__title, .album-grid__head, .runclub__title').forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+
     $$('.loc__switch').forEach(function (button) {
       var media = button.parentElement, inside = $('.loc__inside', media);
       var photo = $('img', inside), outside = $('picture', media);
@@ -659,42 +699,77 @@
     if (!dataEl || !viewer) return;
     var albums = {};
     try { JSON.parse(dataEl.textContent).forEach(function (a) { albums[a.slug] = a; }); } catch (e) { return; }
-    var img = $('.viewer__img', viewer), source = $('source', viewer),
+    var stage = $('.viewer__stage', viewer), picture = $('picture', stage),
         title = $('#viewer-title'), count = $('.viewer__count', viewer),
         altEl = $('[data-viewer-alt]', viewer);
-    var current = null, index = 0, lastFocus = null, touchX = null;
+    var current, index, lastFocus, hideTimer, request = 0;
 
     function show(i) {
-      var photos = current.photos;
+      if (!current) return;
+      var photos = current.photos, id = ++request;
+      var direction = i < index ? -1 : 1;
       index = (i + photos.length) % photos.length;
       var p = photos[index];
-      source.srcset = p.src + '.webp';
-      img.src = p.src + '.jpg';
+      var incoming = picture.cloneNode(true), img = $('img', incoming);
       img.width = p.w; img.height = p.h;
       img.alt = p.alt;
-      altEl.textContent = p.alt;
-      count.textContent = (index + 1) + ' / ' + photos.length;
-      var next = photos[(index + 1) % photos.length];      // warm the next one
-      if (next) { var pre = new Image(); pre.src = next.src + '.jpg'; }
+      incoming.style.setProperty('--slide', direction * 16 + 'px');
+
+      // Keep the previous photo in place while decoding. Only the last
+      // request can replace it, even when arrow keys repeat on a slow link.
+      function display() {
+        if (id !== request) return;
+        var previous = picture;
+        picture = incoming;
+        previous.setAttribute('aria-hidden', 'true');
+        incoming.removeAttribute('aria-hidden');
+        stage.insertBefore(incoming, altEl);
+        void incoming.offsetWidth;
+        previous.classList.remove('is-current');
+        incoming.classList.add('is-current');
+        window.setTimeout(function () { previous.remove(); }, reduceMotion ? 0 : 360);
+        altEl.textContent = p.alt;
+        count.textContent = (index + 1) + ' / ' + photos.length;
+      }
+      incoming.classList.remove('is-current');
+      $('source', incoming).srcset = p.src + '.webp';
+      img.src = p.src + '.jpg';
+      if (img.decode) img.decode().then(display, function () {
+        if (id !== request) return;
+        // Keep a usable JPEG fallback if the WebP request fails.
+        $('source', incoming).removeAttribute('srcset');
+        img.onload = img.onerror = display;
+        img.src = p.small + '.jpg';
+      });
+      else img.onload = img.onerror = display;
     }
     function open(slug, from, at) {
       current = albums[slug];
       if (!current) return;
+      clearTimeout(hideTimer);
+      viewer.inert = false;
       lastFocus = from || document.activeElement;
       title.textContent = current.title;
-      show(at || 0);
+      index = at || 0;
+      count.textContent = altEl.textContent = '';
+      picture.classList.remove('is-current');
+      picture.setAttribute('aria-hidden', 'true');
+      show(index);
       viewer.hidden = false;
       void viewer.offsetWidth;
       viewer.setAttribute('data-open', '');
       lockScroll();
-      $('[data-viewer-close]', viewer).focus();
+      $('[data-viewer-close]', viewer).focus({ preventScroll: true });
     }
     function close() {
-      if (viewer.hidden) return;
+      if (!current) return;
+      current = null;
+      request++;
       viewer.removeAttribute('data-open');
-      viewer.hidden = true;
+      viewer.inert = true;
       unlockScroll();
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      hideTimer = window.setTimeout(function () { viewer.hidden = true; }, reduceMotion ? 0 : 320);
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
     }
     // a cover tile opens its album at the first photo; a photo in an album
     // grid (Community, Run Club) opens it at that photo
@@ -708,18 +783,13 @@
     $('[data-viewer-next]', viewer).addEventListener('click', function () { show(index + 1); });
     viewer.addEventListener('click', function (e) { if (e.target === viewer || e.target.classList.contains('viewer__stage')) close(); });
     document.addEventListener('keydown', function (e) {
-      if (viewer.hidden) return;
+      if (!current) return;
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowLeft') show(index - 1);
       else if (e.key === 'ArrowRight') show(index + 1);
       else if (e.key === 'Tab') trapFocus(viewer, e);
     });
-    viewer.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
-    viewer.addEventListener('touchend', function (e) {
-      if (touchX === null) return;
-      var dx = e.changedTouches[0].clientX - touchX; touchX = null;
-      if (Math.abs(dx) > 40) show(index + (dx < 0 ? 1 : -1));
-    });
+    onSwipe(stage, function (dx) { show(index + (dx < 0 ? 1 : -1)); });
   }
 
   /* --------------------------------------------------------------------- */
@@ -1200,7 +1270,7 @@
     initAlbums();
     initFilm();
     initCateringForm();
-    initLocations();
+    initMotion();
     initHashLanding();
     initStaffMode();
     initPublishStatus();
