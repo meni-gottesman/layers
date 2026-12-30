@@ -637,11 +637,13 @@ class Site:
             hid = f"album-{a['slug']}"
             cells = []
             for i, p in enumerate(a["photos"]):
+                # One candidate per file: a photo no wider than the small size has only one.
+                srcset = lambda ext, p=p: (f'{p["small"]}.{ext} 960w, ' if p["small"] != p["src"] else '') + f'{p["src"]}.{ext} {p["w"]}w'
                 cells.append(
                     f'<li><button class="album-grid__photo" type="button" data-album="{_esc(a["slug"])}" '
                     f'data-album-index="{i}" aria-label="Open photo {i + 1} of {a["count"]}: {_esc(p["alt"])}">'
-                    f'<picture><source type="image/webp" srcset="{p["small"]}.webp 960w, {p["src"]}.webp {p["w"]}w" sizes="{sizes}">'
-                    f'<img src="{p["small"]}.jpg" srcset="{p["small"]}.jpg 960w, {p["src"]}.jpg {p["w"]}w" sizes="{sizes}" '
+                    f'<picture><source type="image/webp" srcset="{srcset("webp")}" sizes="{sizes}">'
+                    f'<img src="{p["small"]}.jpg" srcset="{srcset("jpg")}" sizes="{sizes}" '
                     f'width="{p["w"]}" height="{p["h"]}" alt="" loading="lazy" decoding="async"></picture></button></li>')
             out.append(
                 f'<section class="album-grid" id="{_esc(hid)}" aria-labelledby="{_esc(hid)}-h"{edit}>'
