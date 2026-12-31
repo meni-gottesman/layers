@@ -642,27 +642,9 @@
      "category_id": "RK2ABIUBNFDVNEKG3SWPCZJW"
     },
     {
-     "id": "654R5F7MTGZ6VYJGINQ324ZT",
-     "kind": "Market",
-     "name": "Protein Chocolate & Peanut Butter Chia Pudding",
-     "note": "",
-     "price": "5.50",
-     "calories": null,
-     "category_id": "RK2ABIUBNFDVNEKG3SWPCZJW"
-    },
-    {
      "id": "5VFMOQ6X727M2DJ4R2LH3IXX",
      "kind": "Market",
      "name": "Protein Chocolate Chia Pudding",
-     "note": "",
-     "price": "5.50",
-     "calories": null,
-     "category_id": "RK2ABIUBNFDVNEKG3SWPCZJW"
-    },
-    {
-     "id": "UIBLNQWPT6BL4FVSI6VTLN7L",
-     "kind": "Market",
-     "name": "Protein Vanilla Chia Pudding",
      "note": "",
      "price": "5.50",
      "calories": null,
