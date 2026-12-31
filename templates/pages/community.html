@@ -7,7 +7,9 @@
 {% block main %}
 
 <header class="story-head story-head--inner"{{ edit_attr(edit_page, "Edit the title and the line under it") }}>
+{% if page.eyebrow.strip() %}
   <p class="eyebrow">{{ page.eyebrow }}</p>
+{% endif %}
   <h1 class="story-head__title">{{ page.title }}</h1>
 {% if page.intro.strip() %}
   <p class="story-head__lede">{{ page.intro|br }}</p>

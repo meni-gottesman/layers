@@ -106,7 +106,7 @@
  },
  "home/slide-2": {
   "aspect": 0.5625,
-  "fp": "2ebc6e25d02c81c2ced2",
+  "fp": "09ed842e20d7d9b60f22",
   "widths": [
    640,
    960,
@@ -116,7 +116,7 @@
  },
  "home/slide-3": {
   "aspect": 0.5625,
-  "fp": "09ed842e20d7d9b60f22",
+  "fp": "0aa43f6fa73254f9cf05",
   "widths": [
    640,
    960,
@@ -126,7 +126,7 @@
  },
  "home/slide-4": {
   "aspect": 0.5625,
-  "fp": "0aa43f6fa73254f9cf05",
+  "fp": "9822c5ee05bac9fade4e",
   "widths": [
    640,
    960,
@@ -136,7 +136,7 @@
  },
  "home/slide-5": {
   "aspect": 0.5625,
-  "fp": "9822c5ee05bac9fade4e",
+  "fp": "f4c9aa74e45dc3253964",
   "widths": [
    640,
    960,
@@ -166,7 +166,7 @@
  },
  "home/wide-2": {
   "aspect": 1.6,
-  "fp": "ed1c370c5318be92f30f",
+  "fp": "1420de0fd1f51dc89701",
   "widths": [
    960,
    1440,
@@ -176,7 +176,7 @@
  },
  "home/wide-3": {
   "aspect": 1.6,
-  "fp": "1420de0fd1f51dc89701",
+  "fp": "f162ab40e79f2e1b41f7",
   "widths": [
    960,
    1440,
@@ -186,7 +186,7 @@
  },
  "home/wide-4": {
   "aspect": 1.6,
-  "fp": "ae678b70bdea45eee5f2",
+  "fp": "2c904f072bef9c30f176",
   "widths": [
    960,
    1440,
@@ -196,12 +196,32 @@
  },
  "home/wide-5": {
   "aspect": 1.6,
-  "fp": "2c904f072bef9c30f176",
+  "fp": "9f6677b92527ce935d0b",
   "widths": [
    960,
    1440,
    1920,
    2560
+  ]
+ },
+ "how/hero": {
+  "aspect": 2.333,
+  "fp": "a5ceb1eb5e88967cc19d",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "how/hero-m": {
+  "aspect": 1.25,
+  "fp": "7704bb58b095e3d07292",
+  "widths": [
+   640,
+   960,
+   1440,
+   1920
   ]
  },
  "locations/layers-berkeley": {
@@ -412,12 +432,12 @@
  },
  "visit/hero": {
   "aspect": 0.8,
-  "fp": "93d5edbc376f2c579bec",
+  "fp": "368701f24f891d17bc82",
   "widths": [
    480,
    720,
    960,
-   1122
+   1280
   ]
  },
  "what/hero": {

@@ -31,7 +31,8 @@ def test_header_pills_and_the_menu(repo):
     menu = home[home.index('<nav class="drawer__nav"'):home.index("</nav>", home.index('<nav class="drawer__nav"'))]
     hrefs = re.findall(r'data-drawer href="([^"]+)"', menu)
     # a short menu: five places, then FAQ small under them
-    assert hrefs == ["/menu", "/story", "/community", "/catering", "/visit", "/faq"]
+    assert hrefs == ["/menu", "/story", "/community", "/run-club", "/catering", "/visit",
+                     "/how-we-make-it", "/what-you-get", "/day-in-the-life", "/faq"]
     assert "Our story" in menu and "Our Story" not in menu           # sentence case, the brand's rule
     assert '<a class="drawer__home" href="/">' in home
     assert "Gift cards" not in menu and "Loyalty" not in menu          # not set: not shown
@@ -123,7 +124,9 @@ def test_run_club_on_the_homepage_and_its_own_page(repo):
 
 def test_community_page_one_album_per_partner():
     html = site().render("community")
-    titles = re.findall(r'<h2 class="album-grid__title" id="album-[a-z-]+-h">([^<]*)</h2>', html)
+    titles = re.findall(r'<h2 class="album-grid__title" id="album-[a-z-]+-h">(.*?)</h2>', html)
+    assert "Layers × <span>She Runs Berkeley</span>" in titles        # the partner's name stays on one line
+    titles = [re.sub("<[^>]+>", "", t) for t in titles]
     assert titles == ["Layers × She Runs Berkeley", "Layers × INSYNC Running", "Layers × Project.eee",
                       "Layers × Cal Tri Delta", "Layers × Cal Alpha Phi", "Layers × Pique"]
     assert "Equinox" not in html                                      # no photos yet: an unpublished draft
@@ -142,6 +145,17 @@ def test_community_page_one_album_per_partner():
     assert "Layers ×" not in day and "Behind the counter" in day and "Around Berkeley" in day
     js = (ROOT / "public" / "assets" / "js" / "main.js").read_text()
     assert "data-album-index" in js and "trapFocus(viewer, e)" in js and "touchend" in js
+
+
+def test_community_photos_on_the_homepage_open_their_album(repo):
+    """The live links lead to albums that exist; a photo without a link is just a photo."""
+    live = C.load_all(ROOT)["pages"]["home"]["community"]
+    slugs = {p.stem for p in (ROOT / "content" / "albums").glob("*.json")}
+    links = [live["wide"]["link"]] + [q["link"] for q in live["squares"]]
+    assert all(x == "/community" or x.removeprefix("/community#album-") in slugs for x in links), links
+    assert '<a class="ed-media"' not in site().render("home")
+    edit(repo, "pages/home.json", lambda d: d["community"]["wide"].update(link="/community#album-insync-running"))
+    assert '<a class="ed-media" href="/community#album-insync-running"><picture' in site(repo).render("home")
 
 
 def test_visit_layers_from_the_locations(repo):

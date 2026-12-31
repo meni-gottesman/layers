@@ -322,18 +322,14 @@
     "aspect": "4:5",
     "widths": "tall",
     "tuned": {
-      "image": "src-img/originals/shop-interior-pendants.jpg",
+      "image": "src-img/incoming-2026-12/team/IMG_2799.jpg",
       "focal": [
-        0.5,
-        0.5
+        0.55,
+        0.45
       ],
-      "zoom": 1.0,
+      "zoom": 1.25,
       "edit": {
-        "wb": 0.25,
-        "levels": 0.3,
-        "highlights": 0.15,
-        "exposure": 0.15,
-        "shadows": 0.2
+        "wb": 0.25
       }
     }
   },
@@ -717,64 +713,29 @@
   },
   "home/slide-5": {
     "tuned": {
-      "image": "src-img/originals/slicing-bananas.jpg",
+      "image": "src-img/incoming-2026-12/team/IMG_6448.jpg",
       "focal": [
-        0.55,
+        0.5,
         0.5
-      ],
-      "edit": {
-        "wb": 0.55,
-        "exposure": 0.25,
-        "shadows": 0.2
-      }
+      ]
     }
   },
   "home/wide-5": {
     "tuned": {
-      "image": "src-img/originals/slicing-bananas.jpg",
+      "image": "src-img/incoming-2026-12/team/IMG_6448.jpg",
       "focal": [
         0.5,
-        0.51
-      ],
-      "edit": {
-        "wb": 0.55,
-        "exposure": 0.25,
-        "shadows": 0.2
-      }
-    }
-  },
-  "home/slide-3": {
-    "tuned": {
-      "image": "src-img/originals/counter-receipt-laugh.jpg",
-      "focal": [
-        0.33,
-        0.5
-      ],
-      "zoom": 1.0,
-      "edit": {
-        "wb": 0.4,
-        "temp": 0.1,
-        "denoise": 1.5,
-        "highlights": 0.12,
-        "shadows": 0.1
-      }
+        0.39
+      ]
     }
   },
   "home/wide-3": {
     "tuned": {
-      "image": "src-img/originals/counter-receipt-laugh.jpg",
+      "image": "src-img/originals/studio-smoothies-cheers.jpg",
       "focal": [
-        0.4,
-        0.45
-      ],
-      "zoom": 1.0,
-      "edit": {
-        "wb": 0.4,
-        "temp": 0.1,
-        "denoise": 1.5,
-        "highlights": 0.12,
-        "shadows": 0.1
-      }
+        0.5,
+        0.41
+      ]
     }
   },
   "home/wide-1": {
@@ -792,5 +753,99 @@
   "locations/layers-berkeley": {
     "aspect": "4:3",
     "widths": "full"
+  },
+  "home/slide-2": {
+    "tuned": {
+      "image": "src-img/originals/counter-receipt-laugh.jpg",
+      "focal": [
+        0.33,
+        0.5
+      ],
+      "zoom": 1.0,
+      "edit": {
+        "wb": 0.4,
+        "temp": 0.1,
+        "denoise": 1.5,
+        "highlights": 0.12,
+        "shadows": 0.1
+      }
+    }
+  },
+  "home/wide-2": {
+    "tuned": {
+      "image": "src-img/originals/counter-receipt-laugh.jpg",
+      "focal": [
+        0.4,
+        0.45
+      ],
+      "zoom": 1.0,
+      "edit": {
+        "wb": 0.4,
+        "temp": 0.1,
+        "denoise": 1.5,
+        "highlights": 0.12,
+        "shadows": 0.1
+      }
+    }
+  },
+  "home/slide-4": {
+    "tuned": {
+      "image": "src-img/originals/slicing-bananas.jpg",
+      "focal": [
+        0.55,
+        0.5
+      ],
+      "edit": {
+        "wb": 0.55,
+        "exposure": 0.25,
+        "shadows": 0.2
+      }
+    }
+  },
+  "home/wide-4": {
+    "tuned": {
+      "image": "src-img/originals/slicing-bananas.jpg",
+      "focal": [
+        0.5,
+        0.51
+      ],
+      "edit": {
+        "wb": 0.55,
+        "exposure": 0.25,
+        "shadows": 0.2
+      }
+    }
+  },
+  "how/hero": {
+    "content": "pages/how:photos.hero",
+    "aspect": "2.333",
+    "widths": "full",
+    "tuned": {
+      "image": "src-img/originals/prep-cap-topdown.jpg",
+      "focal": [
+        0.5,
+        0.45
+      ],
+      "zoom": 1.0,
+      "edit": {
+        "shadows": 0.15
+      }
+    }
+  },
+  "how/hero-m": {
+    "content": "pages/how:photos.hero",
+    "aspect": "5:4",
+    "widths": "half",
+    "tuned": {
+      "image": "src-img/originals/prep-cap-topdown.jpg",
+      "focal": [
+        0.45,
+        0.5
+      ],
+      "zoom": 1.0,
+      "edit": {
+        "shadows": 0.15
+      }
+    }
   }
 }

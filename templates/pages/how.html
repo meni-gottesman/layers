@@ -14,6 +14,9 @@
 {% endif %}
 </header>
 
+<figure class="ed-tile ed-tile--wide"{{ edit_attr(edit_page, "Edit the photo (in the editor: Photos)") }}>
+  <span class="ed-media">{{ pic("how/hero", mobile="how/hero-m", mmedia="(max-width: 720px)", sizes="100vw", eager=True) }}</span>
+</figure>
 
 <article class="chapter" aria-label="How we make it"{{ edit_attr(edit_page, "Edit the text") }}>
   <div class="prose">

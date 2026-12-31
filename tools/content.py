@@ -920,10 +920,12 @@ PAGE_SCHEMAS = {
             "wide": Obj("Wide photo", {
                 "photo": Photo("Photo", full_width=True),
                 "caption": Text("Caption", required=True, max=80),
+                "link": Url("Link", help="Where a tap on the photo goes, for example /community."),
             }),
             "squares": List("Square photos", Obj("Square photo", {
                 "photo": Photo("Photo"),
                 "caption": Text("Caption", required=True, max=80),
+                "link": Url("Link", help="Where a tap on the photo goes, for example /community."),
             }), min=4, max=4, item_label=summary_label("Square photo", "caption")),
             "albums_label": _cta("Albums link text"),
         }),
@@ -980,7 +982,7 @@ PAGE_SCHEMAS = {
         "lead": Text("Opening sentence", required=True, multiline=True),
         "body": Text("Text", markdown=True),
         "closing_line": Text("Closing line"),
-        "photos": Obj("Photos", {}),
+        "photos": Obj("Photos", {"hero": Photo("Main photo", full_width=True)}),
         "pillars": PILLARS,
         "story_link_label": _cta("Story link text"),
         "menu_label": _cta("Menu button text"),
@@ -1023,7 +1025,7 @@ PAGE_SCHEMAS = {
     },
     "visit": {
         "seo": _seo(),
-        "eyebrow": _heading("Small label above the title"),
+        "eyebrow": Text("Small label above the title"),
         "title": _heading("Title"),
         "photos": Obj("Photos", {"hero": Photo("Main photo")}),
         "hours_label": _cta("Hours link text"),
@@ -1041,7 +1043,7 @@ PAGE_SCHEMAS = {
     # /community: one album per partner (content/albums, "Shown on" = community)
     "community": {
         "seo": _seo(),
-        "eyebrow": _heading("Small label above the title"),
+        "eyebrow": Text("Small label above the title"),
         "title": _heading("Title"),
         "intro": Text("Line under the title", multiline=True, warn_max=200,
                       warn_why="It sits under the title in large type: a sentence or two reads best."),
@@ -1144,7 +1146,7 @@ SCHEMAS = {
             "share_image": Image("Photo for shared links", help="Shown when a link to the site is shared. "
                                                      "Empty = the homepage photo."),
         }),
-        "footer_tagline": Text("Footer tagline", required=True),
+        "footer_tagline": Text("Footer tagline"),
         "signoff_tagline": Text("Sign-off tagline", required=True),
         "analytics": Obj("Analytics", {"cloudflare_web_analytics_token": Text("Cloudflare Web Analytics token")}),
         "spam_check": Obj("Spam check", {"turnstile_site_key": Text("Cloudflare Turnstile site key")}),
@@ -1184,7 +1186,7 @@ SCHEMAS = {
     },
     "menu": {
         "seo": _seo(),
-        "eyebrow": _heading("Small label above the title"),
+        "eyebrow": Text("Small label above the title"),
         "title": _heading("Title"),
         "intro": Text("Introduction", markdown=True),
         "status_note": Text("Prices note", required=True),

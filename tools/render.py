@@ -98,10 +98,16 @@ DRAWER_LINKS = [
     ("menu", "/menu", "Menu"),
     ("story", "/story", "Our story"),
     ("community", "/community", "Layers in the Community"),
+    ("run-club", "/run-club", "Layers Run Club"),
     ("catering", "/catering", "Catering"),
     ("visit", "/visit", "Visit"),
 ]
-DRAWER_MORE = [("faq", "/faq", "FAQ")]
+DRAWER_MORE = [
+    ("how", "/how-we-make-it", "How we make it"),
+    ("what", "/what-you-get", "What we make"),
+    ("day", "/day-in-the-life", "Day in the life"),
+    ("faq", "/faq", "FAQ"),
+]
 
 # Pages that read as one section: the same tabs at the top of each, the first
 # one being the section's link in the menu.
@@ -649,6 +655,9 @@ class Site:
         for a in albums:
             edit = edit_attr(editor_link(f"albums/{a['slug']}"), f"Edit the album “{a['title']}”")
             hid = f"album-{a['slug']}"
+            # "Layers × She Runs Berkeley": the partner's name stays on one line
+            first, x, partner = a["title"].partition(" × ")
+            title = f"{_esc(first)} × <span>{_esc(partner)}</span>" if x and len(partner) <= 20 else _esc(a["title"])
             cells = []
             for i, p in enumerate(a["photos"]):
                 # One candidate per file: a photo no wider than the small size has only one.
@@ -661,7 +670,7 @@ class Site:
                     f'width="{p["w"]}" height="{p["h"]}" alt="" loading="lazy" decoding="async"></picture></button></li>')
             out.append(
                 f'<section class="album-grid" id="{_esc(hid)}" aria-labelledby="{_esc(hid)}-h"{edit}>'
-                f'<div class="album-grid__head"><{heading} class="album-grid__title" id="{_esc(hid)}-h">{_esc(a["title"])}</{heading}>'
+                f'<div class="album-grid__head"><{heading} class="album-grid__title" id="{_esc(hid)}-h">{title}</{heading}>'
                 f'<p class="album-grid__count">{a["count"]} photo{"s" if a["count"] != 1 else ""}</p></div>'
                 f'<ul class="album-grid__photos" role="list">{"".join(cells)}</ul></section>')
         return Markup("\n".join(out) + "\n" + self._viewer(albums))

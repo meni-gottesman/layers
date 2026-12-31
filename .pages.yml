@@ -651,7 +651,6 @@ content:
       - name: eyebrow
         label: Small label above the title
         type: string
-        required: true
       - name: title
         label: Title
         type: string
@@ -808,6 +807,10 @@ content:
                     description: "Up to 80 characters."
                     options:
                       maxlength: 80
+                  - name: link
+                    label: Link
+                    component: site-link
+                    description: "Where a tap on the photo goes, for example /community."
               - name: squares
                 label: Square photos
                 type: object
@@ -829,6 +832,10 @@ content:
                     description: "Up to 80 characters."
                     options:
                       maxlength: 80
+                  - name: link
+                    label: Link
+                    component: site-link
+                    description: "Where a tap on the photo goes, for example /community."
               - name: albums_label
                 label: Albums link text
                 type: string
@@ -1030,6 +1037,14 @@ content:
             label: Closing line
             type: string
             description: "Optional — a short line at the end of the text."
+          - name: photos
+            label: Photos
+            type: object
+            fields:
+              - name: hero
+                label: Main photo
+                component: page-photo
+                description: "A wide strip: a big landscape photo, at least 1,200 pixels wide."
           - name: pillars
             label: Principles
             type: object
@@ -1170,7 +1185,6 @@ content:
           - name: eyebrow
             label: Small label above the title
             type: string
-            required: true
           - name: title
             label: Title
             type: string
@@ -1223,7 +1237,6 @@ content:
           - name: eyebrow
             label: Small label above the title
             type: string
-            required: true
           - name: title
             label: Title
             type: string
@@ -1897,8 +1910,7 @@ content:
       - name: footer_tagline
         label: Footer tagline
         type: string
-        required: true
-        description: "The line at the top of the footer on every page."
+        description: "Optional — a line at the top of the footer on every page."
       - name: signoff_tagline
         label: Sign-off tagline
         type: string

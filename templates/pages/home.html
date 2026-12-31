@@ -15,6 +15,8 @@
 {% import "partials/events.html" as events with context %}
 {% import "partials/sections.html" as sections with context %}
 {% import "partials/runclub.html" as runclub with context %}
+{# A photo that opens its album when it has a link. #}
+{% macro photo_link(link, img) %}{% if link and link_ok(link) %}<a class="ed-media" href="{{ link }}"{{ link_target(link) }}>{{ img }}</a>{% else %}<span class="ed-media">{{ img }}</span>{% endif %}{% endmacro %}
 {% block main %}
 {%- set square = site.ordering.square_url %}
 
@@ -73,7 +75,7 @@
 {% if photos %}
   <ul class="runclub__photos runclub__photos--{{ photos|length }}" role="list"{{ edit_attr(edit_url("albums"), "Edit the Run Club photos (Photo albums: the first Run Club album is the latest run)") }}>
 {% for p in photos %}
-{%- set sizes = "(max-width: 767px) " ~ ("100vw" if loop.first and photos|length % 2 else "50vw") ~ ", " ~ ("34vw" if photos|length == 3 else "50vw") %}
+{%- set sizes = "(max-width: 767px) " ~ ("100vw" if loop.last and photos|length % 2 else "50vw") ~ ", " ~ ("34vw" if photos|length == 3 else "50vw") %}
     <li><picture><source type="image/webp" srcset="{% if p.src != p.small %}{{ p.small }}.webp 960w, {% endif %}{{ p.src }}.webp {{ p.w }}w" sizes="{{ sizes }}"><img src="{{ p.small }}.jpg" srcset="{% if p.src != p.small %}{{ p.small }}.jpg 960w, {% endif %}{{ p.src }}.jpg {{ p.w }}w" sizes="{{ sizes }}" width="{{ p.w }}" height="{{ p.h }}" alt="{{ p.alt }}" loading="lazy" decoding="async"></picture></li>
 {% endfor %}
   </ul>
@@ -157,7 +159,7 @@
   </header>
 
   <figure class="ed-tile ed-tile--wide">
-    <span class="ed-media">{{ pic("home/community-1", sizes="100vw") }}</span>
+    {{ photo_link(c.wide.link, pic("home/community-1", sizes="100vw")) }}
     <figcaption class="ed-label">{{ c.wide.caption }}</figcaption>
   </figure>
 {# Four square slots, paired on phones. #}
@@ -166,7 +168,7 @@
   <div class="ed-row ed-row--2">
 {% for slot in square_slots %}
     <figure class="ed-tile">
-      <span class="ed-media">{{ pic(slot, sizes="(max-width: 767px) 50vw, 25vw") }}</span>
+      {{ photo_link(c.squares[loop.index0].link, pic(slot, sizes="(max-width: 767px) 50vw, 25vw")) }}
       <figcaption class="ed-label">{{ c.squares[loop.index0].caption }}</figcaption>
     </figure>
 {% endfor %}
@@ -199,7 +201,7 @@
   <article class="loc"{{ edit_attr(edit_url("locations/" ~ loc.slug), "Edit this location: address, photo and links (Locations)") }}>
     <div class="loc__media">
 {% if loc.slot %}
-      {{ pic(loc.slot, sizes="100vw", alt=loc.image_alt) }}
+      {{ pic(loc.slot, sizes="(max-width: 1023px) 100vw, 62vw", alt=loc.image_alt) }}
 {% endif %}
     </div>
     <div class="loc__body">

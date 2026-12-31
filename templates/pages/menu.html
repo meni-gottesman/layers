@@ -11,7 +11,9 @@
 {% block main %}
 
 <header class="story-head menu-head"{{ edit_attr(edit_page, "Edit the menu page’s title and notes (in the editor, after the menu items)") }}>
+{% if page.eyebrow.strip() %}
   <p class="eyebrow">{{ page.eyebrow }}</p>
+{% endif %}
   <h1 class="story-head__title">{{ page.title }}</h1>
 {% if page.intro %}
   <p class="story-head__lede">{{ md_inline(page.intro) }}</p>
@@ -20,14 +22,6 @@
   <div class="ed-ctas">
     <a class="btn btn--sage" href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">{{ page.order_label }}{{ icons.sq_hint() }}</a>
   </div>
-{#- The house rules from How We Make It, where people choose what to buy.
-    Edited there (How We Make It › principles), so both pages always agree. #}
-{%- set rules = pages.how.pillars | selectattr("name") | list %}
-{%- if rules %}
-  <ul class="menu-rules" aria-label="How every Layers recipe is made">
-{%- for p in rules %}<li><a href="/how-we-make-it" title="{{ p.description }}">{{ p.name }}</a></li>{% endfor %}
-  </ul>
-{%- endif %}
 </header>
 {% if specials_menu %}
 {# Limited-time specials ("Show on the menu"), above the Square menu #}
@@ -60,7 +54,7 @@
       <div class="sheet__allergen" data-sheet-allergens></div>
       <p class="sheet__allergen sheet__allergen--general">{{ page.allergen_note }}</p>
     </div>
-    <a class="btn btn--sage btn--block sheet__order" data-sheet-order href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">Order on Square</a>
+    <a class="btn btn--sage btn--block sheet__order" data-sheet-order href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">Order ahead</a>
   </div>
 </div>
 {% endblock %}

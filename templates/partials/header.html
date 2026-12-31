@@ -40,7 +40,7 @@
   </div>
   <nav class="drawer__nav" aria-label="Site">
 {% for key, href, label in drawer_links %}
-    <a data-drawer href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% elif section_tabs and section_tabs[0][0] == key %} aria-current="true"{% endif %}><span class="drawer__arrow" aria-hidden="true">↳</span>{{ label }}</a>
+    <a data-drawer href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% elif section_tabs and section_tabs[0][0] == key and cfg.nav not in (drawer_links + drawer_more) | map(attribute=0) | list %} aria-current="true"{% endif %}><span class="drawer__arrow" aria-hidden="true">↳</span>{{ label }}</a>
 {% endfor %}
     <div class="drawer__more">
 {% for key, href, label in drawer_more %}

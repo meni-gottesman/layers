@@ -5,6 +5,14 @@
   "lead": "We begin with whole ingredients and think carefully about what each one contributes, from flavor and texture to natural sweetness, fiber, nourishment, and function.",
   "body": "We use frozen fruit instead of ice, avoid added water, do not rely on refined sugar or syrups, and develop our bowl bases in house so we have greater control over ingredients, flavor, and texture.\n\nEvery recipe is tested and refined through real daily experience, including feedback from our team and customers.",
   "closing_line": "Real ingredients. Intentional recipes. Nothing unnecessary.",
+  "photos": {
+    "hero": {
+      "image": "src-img/originals/prep-cap-topdown.jpg",
+      "alt": "Hands preparing fresh fruit at the Layers counter, seen from above, beside a Layers cap",
+      "focus": "auto",
+      "zoom": "auto"
+    }
+  },
   "pillars": [
     {
       "name": "No ice",

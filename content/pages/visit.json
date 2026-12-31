@@ -1,17 +1,16 @@
 {
-  "eyebrow": "Visit",
   "title": "Visit Layers",
   "photos": {
     "hero": {
-      "image": "src-img/originals/shop-interior-pendants-restored.jpg",
-      "alt": "Inside Layers, empty and quiet: globe pendants over a long counter and pale wood floors",
+      "image": "src-img/incoming-2026-12/team/IMG_2799.jpg",
+      "alt": "The Layers counter with a wall of bananas, tall green plants and glowing globe lamps",
       "focus": "auto",
       "zoom": "auto"
     }
   },
   "hours_label": "See current hours",
   "directions_label": "Get directions",
-  "order_label": "Order ahead on Square",
+  "order_label": "Order ahead",
   "getting_here": {
     "heading": "Getting here",
     "sections": [

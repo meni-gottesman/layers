@@ -6,7 +6,9 @@
 {%- set b = site.business -%}
 <footer id="visit-footer" class="foot">
   <div class="foot__card">
+{% if site.footer_tagline.strip() %}
     <p class="foot__tagline"{{ edit_attr(edit_url("site"), "Edit the footer tagline (Business details)") }}>{{ site.footer_tagline }}</p>
+{% endif %}
     <div class="foot__cols">
 {% if b.public_email or b.phone %}
       <div class="foot__col"{{ edit_attr(edit_url("site"), "Edit the contact email (Business details)") }}>

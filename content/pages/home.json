@@ -9,12 +9,6 @@
         "zoom": "auto"
       },
       {
-        "image": "src-img/incoming-2026-12/team/IMG_5395.jpg",
-        "alt": "Two guests ordering at the Layers counter",
-        "focus": "auto",
-        "zoom": "auto"
-      },
-      {
         "image": "src-img/originals/counter-receipt-laugh.jpg",
         "alt": "A Layers team member laughing behind the counter beside a wall of fresh bananas",
         "focus": "auto",
@@ -29,6 +23,12 @@
       {
         "image": "src-img/originals/slicing-bananas.jpg",
         "alt": "A Layers team member slicing bananas beside a wall of fresh bananas",
+        "focus": "auto",
+        "zoom": "auto"
+      },
+      {
+        "image": "src-img/incoming-2026-12/team/IMG_6448.jpg",
+        "alt": "A Layers team member laughing as she packs an order to go",
         "focus": "auto",
         "zoom": "auto"
       }
@@ -81,7 +81,8 @@
         "focus": "auto",
         "zoom": "auto"
       },
-      "caption": "First run of the semester with INSYNC"
+      "caption": "First run of the semester with INSYNC",
+      "link": "/community#album-insync-running"
     },
     "squares": [
       {
@@ -91,7 +92,8 @@
           "focus": "auto",
           "zoom": "auto"
         },
-        "caption": "After the run"
+        "caption": "After the run",
+        "link": "/community#album-insync-running"
       },
       {
         "photo": {
@@ -100,7 +102,8 @@
           "focus": "auto",
           "zoom": "auto"
         },
-        "caption": "Saturday morning with She Runs Berkeley"
+        "caption": "Saturday morning with She Runs Berkeley",
+        "link": "/community#album-she-runs-berkeley"
       },
       {
         "photo": {
@@ -109,7 +112,8 @@
           "focus": "auto",
           "zoom": "auto"
         },
-        "caption": "Layers × Tri Delta, for St. Jude"
+        "caption": "Layers × Tri Delta, for St. Jude",
+        "link": "/community#album-cal-tri-delta"
       },
       {
         "photo": {
@@ -118,7 +122,8 @@
           "focus": "auto",
           "zoom": "auto"
         },
-        "caption": "Graduation day, Class of 2026"
+        "caption": "Graduation day, Class of 2026",
+        "link": "/community"
       }
     ],
     "albums_label": "See every community album"
