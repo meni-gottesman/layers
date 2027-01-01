@@ -30,9 +30,9 @@ def test_header_pills_and_the_menu(repo):
     assert header.count("<a ") == 2                         # the wordmark and Order ahead, nothing else
     menu = home[home.index('<nav class="drawer__nav"'):home.index("</nav>", home.index('<nav class="drawer__nav"'))]
     hrefs = re.findall(r'data-drawer href="([^"]+)"', menu)
-    # a short menu: five places, then FAQ small under them
-    assert hrefs == ["/menu", "/story", "/community", "/run-club", "/catering", "/visit",
-                     "/how-we-make-it", "/what-you-get", "/day-in-the-life", "/faq"]
+    # five places, each followed by the other pages of its section, small under it
+    assert hrefs == ["/menu", "/story", "/how-we-make-it", "/what-you-get", "/day-in-the-life",
+                     "/community", "/run-club", "/catering", "/visit", "/faq"]
     assert "Our story" in menu and "Our Story" not in menu           # sentence case, the brand's rule
     assert '<a class="drawer__home" href="/">' in home
     assert "Gift cards" not in menu and "Loyalty" not in menu          # not set: not shown
@@ -217,9 +217,13 @@ def test_removed_from_the_homepage_but_kept(repo):
 
 
 def test_every_page_is_one_or_two_taps_from_the_menu():
-    """The menu is short, so the pages it doesn't list are tabs of one it does."""
+    """The menu lists every page, the other pages of a section under its first
+    one; the same pages are tabs at the top of each other."""
     out = site().render_all()
-    menu = {h for _, h, _ in render.DRAWER_LINKS + render.DRAWER_MORE}
+    menu = {h for _, h, _ in render.DRAWER_LINKS}
+    drawer = out["home"][out["home"].index('class="drawer__nav"'):]
+    drawer = re.findall(r'href="(/[^"]*)"', drawer[:drawer.index("</nav>")])
+    assert sorted(drawer) == sorted(menu | {h for tabs in render.SECTION_TABS for _, h, _ in tabs})
     for tabs in render.SECTION_TABS:
         assert tabs[0][1] in menu
         for key, href, _ in tabs:
@@ -232,3 +236,18 @@ def test_every_page_is_one_or_two_taps_from_the_menu():
     for path in ("/how-we-make-it", "/what-you-get", "/run-club", "/day-in-the-life", "/faq"):
         assert path in menu, path
     assert '<nav class="tabs"' not in out["home"] and '<nav class="tabs"' not in out["menu"]
+
+
+def test_no_page_is_a_dead_end():
+    """Every page leads on to at least one other page from its own content, and
+    a link is never to the page it is on."""
+    out = site().render_all()
+    for key, cfg in render.PAGE_CONFIG.items():
+        if cfg.get("noindex") or key in ("home", "privacy") or not out.get(key):
+            continue
+        main = out[key][out[key].index("<main"):out[key].index("</main>")]
+        main = re.sub(r'<nav class="tabs".*?</nav>', "", main, flags=re.S)
+        assert re.search(r'href="/[a-z]', main), key
+    for key, links in render.NEXT_LINKS.items():
+        if out.get(key):
+            assert all(f'href="{href}"' in out[key] and href != f"/{render.PAGE_CONFIG[key]['out']}" for href, _ in links)

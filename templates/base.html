@@ -81,6 +81,14 @@
 </nav>
 {% endif %}
 {% block main %}{% endblock %}
+{% if next_links %}
+{# Where to go from here (NEXT_LINKS in tools/render.py), on pages without closing words of their own #}
+<nav class="next" aria-label="More from Layers">
+{% for href, label in next_links %}
+  <a class="pill pill--lg" href="{{ href }}">{{ label }}</a>
+{% endfor %}
+</nav>
+{% endif %}
 </main>
 {% block footer %}
 {% if cfg.signoff %}

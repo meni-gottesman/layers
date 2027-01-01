@@ -551,7 +551,7 @@ def test_where_a_page_is_linked(repo):
     home = site(repo).render("home")
     menu = home[home.index('<nav class="drawer__nav"'):home.index("</nav>", home.index('<nav class="drawer__nav"'))]
     footer = home[home.index('<footer'):]
-    assert re.findall(r'data-drawer href="/([a-z-]+)"', menu)[-6:-3] == ["a-menu", "d-menu", "how-we-make-it"]   # two, in title order, before the small links
+    assert re.findall(r'data-drawer href="/([a-z-]+)"', menu)[-3:] == ["faq", "a-menu", "d-menu"]   # two, in title order, after the site's own
     assert "/e-menu" not in menu and in_footer("/e-menu", "E menu") in footer                 # the third: footer
     assert "/c-nowhere" not in menu and "/c-nowhere" not in footer and "/f-draft" not in home
     assert in_footer("/b-footer", "B footer") in footer and "/b-footer" not in menu

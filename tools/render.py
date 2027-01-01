@@ -87,30 +87,14 @@ GEO = {"@type": "GeoCoordinates", "latitude": 37.86674, "longitude": -122.25940}
 # store) and "Shop" (site.json → Shop link; a disabled "Shop (coming soon)"
 # pill while it's empty). No text links in the header itself: the menu button
 # opens a short menu (DRAWER_LINKS, then her pages set to "Main menu and
-# footer"), with DRAWER_MORE and Gift cards / Loyalty (when their Square links
-# are set) smaller under it. The pages that belong to one of these are tabs at
-# the top of it (SECTION_TABS); the wordmark goes home. HEADER_LINKS stays for the width rules of her pages
+# footer"), with Gift cards / Loyalty (when their Square links are set)
+# smaller at its foot. The pages that belong to one of these sit under it in the
+# menu and are tabs at the top of it (SECTION_TABS); the wordmark goes home. HEADER_LINKS stays for the width rules of her pages
 # (content.custom_page_links) and is empty.
 HEADER_LINKS = []
 
-# The menu, in this order.
-DRAWER_LINKS = [
-    ("menu", "/menu", "Menu"),
-    ("story", "/story", "Our story"),
-    ("community", "/community", "Layers in the Community"),
-    ("run-club", "/run-club", "Layers Run Club"),
-    ("catering", "/catering", "Catering"),
-    ("visit", "/visit", "Visit"),
-]
-DRAWER_MORE = [
-    ("how", "/how-we-make-it", "How we make it"),
-    ("what", "/what-you-get", "What we make"),
-    ("day", "/day-in-the-life", "Day in the life"),
-    ("faq", "/faq", "FAQ"),
-]
-
 # Pages that read as one section: the same tabs at the top of each, the first
-# one being the section's link in the menu.
+# one being the section's link in the menu, the others listed under it there.
 SECTION_TABS = [
     [("story", "/story", "Our story"),
      ("how", "/how-we-make-it", "How we make it"),
@@ -118,7 +102,33 @@ SECTION_TABS = [
      ("day", "/day-in-the-life", "Day in the life")],
     [("community", "/community", "Layers in the Community"),
      ("run-club", "/run-club", "Layers Run Club")],
+    [("visit", "/visit", "Visit"),
+     ("faq", "/faq", "FAQ")],
 ]
+
+# The menu, in this order. Every page is in it: the other pages of a section
+# sit under its first one.
+DRAWER_LINKS = [
+    ("menu", "/menu", "Menu"),
+    ("story", "/story", "Our story"),
+    ("community", "/community", "Layers in the Community"),
+    ("catering", "/catering", "Catering"),
+    ("visit", "/visit", "Visit"),
+]
+DRAWER_SUB = {tabs[0][0]: tabs[1:] for tabs in SECTION_TABS}
+
+# Where a page leads when it has no closing words and buttons of its own, so
+# none is a dead end: two quiet buttons at its foot (base.html). A page is
+# called the same thing here, in the menu and in the tabs.
+NEXT_LINKS = {
+    "menu": [("/how-we-make-it", "How we make it"), ("/visit", "Visit")],
+    "day": [("/community", "Layers in the Community"), ("/menu", "Explore the menu")],
+    "community": [("/run-club", "Layers Run Club"), ("/catering", "Catering")],
+    "run-club": [("/community", "Layers in the Community"), ("/visit", "Visit")],
+    "catering": [("/menu", "Explore the menu"), ("/faq", "FAQ")],
+    "visit": [("/menu", "Explore the menu"), ("/run-club", "Layers Run Club")],
+    "faq": [("/menu", "Explore the menu"), ("/catering", "Catering")],
+}
 
 
 def section_tabs(nav):
@@ -1000,7 +1010,8 @@ class Site:
                 {"token": self.c["site"]["analytics"]["cloudflare_web_analytics_token"].strip()}))),
             analytics_hosts=Markup(script_json(list(PRODUCTION_HOSTS))),
             header_links=header_links, drawer_links=drawer_links, footer_links=footer_links,
-            drawer_more=DRAWER_MORE, section_tabs=section_tabs(cfg["nav"]),
+            drawer_sub=DRAWER_SUB, section_tabs=section_tabs(cfg["nav"]),
+            next_links=NEXT_LINKS.get(cfg["nav"], []) if not cfg["noindex"] else [],
             # the main menu with pages of her own in it needs the phone menu sooner (styles.css)
             header_more=header_more([label for _, _, label in header_links[len(HEADER_LINKS):]]),
             # staff mode (main.js): this page's own screen in the editor ("Edit

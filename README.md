@@ -77,8 +77,8 @@ has `"published": false` in its `content/pages/*.json`. Gift Cards waits on
 Square eGift Cards being switched on (the old eGift link is disabled) and on a
 photo; Loyalty waits on the programme details. An unpublished page is left out
 of the sitemap and its old output is removed; adding a published page to the
-navigation is a developer change (`HEADER_LINKS`/`DRAWER_LINKS` in
-`tools/render.py`) — the build report warns when a page is switched on that no
+navigation is a developer change (`DRAWER_LINKS`, `SECTION_TABS` and
+`NEXT_LINKS` in `tools/render.py`) — the build report warns when a page is switched on that no
 menu links to, and a page still holding placeholder copy ("[… client to
 supply]") can't be published.
 

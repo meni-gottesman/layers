@@ -63,8 +63,8 @@
 <section class="story-close" aria-label="Order"{{ edit_attr(edit_page, "Edit the closing words and buttons") }}>
   <h2 class="ed-statement">{{ page.closing.statement }}</h2>
   <div class="ed-ctas">
-    <a class="btn btn--sage" href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">{{ page.closing.order_label }}{{ icons.sq_hint() }}</a>
-    <a class="btn btn--line" href="/menu">{{ page.closing.menu_label }}</a>
+    <a class="btn btn--sage" href="/menu">{{ page.closing.menu_label }}</a>
+    <a class="btn btn--line" href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">{{ page.closing.order_label }}{{ icons.sq_hint() }}</a>
   </div>
 </section>
 {% endblock %}

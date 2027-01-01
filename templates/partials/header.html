@@ -40,12 +40,16 @@
   </div>
   <nav class="drawer__nav" aria-label="Site">
 {% for key, href, label in drawer_links %}
-    <a data-drawer href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% elif section_tabs and section_tabs[0][0] == key and cfg.nav not in (drawer_links + drawer_more) | map(attribute=0) | list %} aria-current="true"{% endif %}><span class="drawer__arrow" aria-hidden="true">↳</span>{{ label }}</a>
+    <a data-drawer href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% endif %}><span class="drawer__arrow" aria-hidden="true">↳</span>{{ label }}</a>
+{% if drawer_sub.get(key) %}
+    <div class="drawer__sub">
+{% for skey, shref, slabel in drawer_sub[key] %}
+      <a data-drawer href="{{ shref }}"{% if cfg.nav == skey %} aria-current="page"{% endif %}>{{ slabel }}</a>
+{% endfor %}
+    </div>
+{% endif %}
 {% endfor %}
     <div class="drawer__more">
-{% for key, href, label in drawer_more %}
-    <a data-drawer href="{{ href }}"{% if cfg.nav == key %} aria-current="page"{% endif %}><span class="drawer__arrow" aria-hidden="true">↳</span>{{ label }}</a>
-{% endfor %}
 {% if o.gift_cards_url.strip() %}
     <a data-drawer href="{{ o.gift_cards_url.strip() }}" target="_blank" rel="noopener"><span class="drawer__arrow" aria-hidden="true">↳</span>Gift cards<span class="sr-only"> (opens Square in a new tab)</span></a>
 {% endif %}

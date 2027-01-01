@@ -2037,3 +2037,21 @@ a.arrow-row:hover .arrow-row__name{text-decoration-color:currentColor}
 .album-grid__photo,.album-tile .ed-media,.menu-card__media,.sheet__media{border-radius:var(--round);overflow:hidden}
 .sheet__panel{border-radius:var(--round);overflow:hidden}
 .page-catering .field :is(input,select,textarea){border-radius:12px}
+.ed-contained .ed-media{border-radius:var(--round);overflow:hidden}
+
+/* One set of page parts: every page title and the line under it are the same size,
+   lists of principles look the same (no numbers: they are not steps), and a page
+   without closing words ends with two quiet buttons onward. */
+.runclub--page .runclub__title{font-size:clamp(38px,6.4vw,84px);line-height:1.04;margin-top:0}
+.runclub--page .runclub__intro{font-size:clamp(17px,1.6vw,21px);line-height:1.5;color:var(--stone);margin-top:16px}
+.tabs~.runclub--page{padding-top:clamp(22px,3vw,44px)}
+.pillar__name::before,.steps__h::before{content:none}
+.steps li{align-items:baseline}
+.steps__h{font-size:clamp(28px,3.4vw,44px)}
+.next,.ed-ctas,.story-close .ed-ctas{gap:12px}
+.next{display:flex;flex-wrap:wrap;justify-content:center;padding:0 var(--g) var(--edge)}
+.drawer__sub{display:flex;flex-wrap:wrap;gap:0 20px;margin:-10px 0 8px}
+.drawer__nav .drawer__sub a{min-height:44px;padding:8px 0;font-size:16px;letter-spacing:0;color:var(--stone)}
+.drawer__nav .drawer__sub a:is(:hover,[aria-current]){color:var(--bop)}
+.page-catering .story-head .eyebrow{display:none}
+.tabs+.ed-split{margin-top:clamp(14px,1.6vw,22px)}
