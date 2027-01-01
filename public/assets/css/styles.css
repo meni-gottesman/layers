@@ -21,7 +21,7 @@
   --sans:var(--display);
   --serif:'Spectral',Georgia,'Times New Roman',serif;
   --narrow:100%;
-  --radius:0px;
+  --radius:0px;  /* edge-to-edge pieces; --round and --pill are at the end of this file */
   --card-deep:#DDD7CD;
   --g:clamp(20px,4vw,64px);
   --gutter:var(--g);
@@ -2028,3 +2028,12 @@ a.arrow-row:hover .arrow-row__name{text-decoration-color:currentColor}
 .film--make .film__still,.film--make .film__still img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .ed-tile--wide .film--make .film__still img{aspect-ratio:auto;object-fit:cover}
 @media (max-width:720px){.film--make{aspect-ratio:5/4}}
+
+/* Corners. Common Supply, her main reference, rounds its buttons and photo cards:
+   buttons are pills; anything with wall colour around it is softly rounded; photos and
+   films that run edge to edge stay square. */
+:root{--round:14px;--pill:999px}
+.btn,.pill,.hdr .pill--solid,.drawer__foot .pill,.ed-ctas .btn,.pp__choose{border-radius:var(--pill)}
+.album-grid__photo,.album-tile .ed-media,.menu-card__media,.sheet__media{border-radius:var(--round);overflow:hidden}
+.sheet__panel{border-radius:var(--round);overflow:hidden}
+.page-catering .field :is(input,select,textarea){border-radius:12px}
