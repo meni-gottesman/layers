@@ -10,8 +10,8 @@
   ]
  },
  "home/bowls": {
-  "aspect": 1.0,
-  "fp": "d97e249799377bc2aa1a",
+  "aspect": 0.8,
+  "fp": "5b729aeeb602c4e60210",
   "widths": [
    640,
    960,
@@ -118,7 +118,7 @@
  },
  "home/slide-3": {
   "aspect": 0.5625,
-  "fp": "0aa43f6fa73254f9cf05",
+  "fp": "cb0dd517004556c377e4",
   "widths": [
    640,
    960,
@@ -157,8 +157,8 @@
   ]
  },
  "home/smoothies": {
-  "aspect": 1.0,
-  "fp": "1871f38534c6880ce935",
+  "aspect": 0.8,
+  "fp": "f066e3d12a950f1cdf48",
   "widths": [
    640,
    960,
@@ -188,7 +188,7 @@
  },
  "home/wide-3": {
   "aspect": 1.6,
-  "fp": "f162ab40e79f2e1b41f7",
+  "fp": "efc483ac839013f9c563",
   "widths": [
    960,
    1440,
@@ -399,12 +399,12 @@
  },
  "story/journey": {
   "aspect": 2.333,
-  "fp": "0d1a6d67da435f594465",
+  "fp": "d1981531d9e0abf81098",
   "widths": [
    960,
    1440,
    1920,
-   2560
+   2274
   ]
  },
  "story/make-1": {
@@ -429,10 +429,12 @@
  },
  "story/open-1": {
   "aspect": 1.0,
-  "fp": "8eea3f946f26c78c3008",
+  "fp": "ab00ad9824ed25a3a771",
   "widths": [
    640,
-   960
+   960,
+   1440,
+   1920
   ]
  },
  "story/open-2": {

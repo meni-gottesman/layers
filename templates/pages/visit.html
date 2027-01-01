@@ -25,7 +25,7 @@
 {% endif %}
     <div class="ed-ctas">
       <a class="pill pill--solid pill--lg" href="{{ directions_url }}" target="_blank" rel="noopener">{{ page.directions_label }}<span class="sr-only"> (opens Google Maps in a new tab)</span></a>
-      <a class="pill pill--lg" href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">{{ page.order_label }}{{ icons.sq_hint() }}</a>
+      <a class="pill pill--lg is-order" href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">{{ page.order_label }}{{ icons.sq_hint() }}</a>
     </div>
 {% if delivery_links %}
     {#- delivery services, only those with a link (content/site.json → Ordering) #}

@@ -23,7 +23,7 @@ rules): headlines in **Spectral** regular (400); body text, navigation and
 buttons in **Hanken Grotesk**; sentence case everywhere, capitals only for
 small labels; the shop's limewash wall **#E5E0D8** as the ground, soft cards a
 lighter tone of it (`--card`), **Birds of Paradise green #3A4A2C** for the
-brand colour and the footer card; pill buttons, one 18 px corner on every photo, film, panel and form box, photos at the page margin, 16–20 px gutters
+brand colour and the footer card; pill buttons, solid green for order buttons and outlines for the rest, one 18 px corner on every photo, film, panel and form box, photos at the page margin, 16–20 px gutters
 on phones. Mobile first. Tokens live at the top of
 `public/assets/css/styles.css`; the redesign is its last block ("V9"), which
 re-skins everything above it (later rules win).
@@ -32,7 +32,7 @@ re-skins everything above it (later rules win).
 reorder it under Home › Page layout): the **opening** (big wordmark, one line,
 a slow auto-drifting row of rounded photo cards, `home/slide-<n>` from Home ›
 Top of the page › Moving photos; pause button; static and swipeable with
-`prefers-reduced-motion`) → **Order ahead** (a soft card of "↳ Name" rows:
+`prefers-reduced-motion`) → **Order ahead** (a bowl and a smoothie photo, then the list:
 Square store categories, `<store>/#<category id>`, or "Coming soon") →
 **Layers Run Club** (`content/pages/run-club.json`: label/value rows between
 hairlines, the latest run's first photos, a button to /run-club) → **Layers in

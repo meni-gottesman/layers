@@ -50,7 +50,16 @@
 {# 2 · Order ahead: the Square store's categories as a list; a
      category still in the works says Coming soon and isn't a link. #}
 <section class="order-card" aria-labelledby="order-title"{{ edit_attr(edit_page, "Edit “Order ahead”: the heading and the categories (in the editor: Order ahead)") }}>
-  <div class="order-card__photo">{{ pic("home/bowls", sizes="(max-width: 767px) 100vw, 46vw") }}</div>
+{# A bowl and a smoothie in full colour; each photo opens its own category #}
+{% for slot, word in (("home/bowls", "bowl"), ("home/smoothies", "smoothie")) %}
+{%- set ns = namespace(href="") %}
+{%- for c in o.categories if word in c.name|lower and c.link.strip() and not c.coming_soon and not ns.href %}{% set ns.href = c.link.strip() %}{% endfor %}
+{% if ns.href %}
+  <a class="order-card__photo" href="{{ ns.href }}" target="_blank" rel="noopener" tabindex="-1">{{ pic(slot, sizes="(max-width: 767px) 50vw, 32vw") }}{{ icons.sq_hint() }}</a>
+{% else %}
+  <div class="order-card__photo">{{ pic(slot, sizes="(max-width: 767px) 50vw, 32vw") }}</div>
+{% endif %}
+{% endfor %}
   <div class="order-card__body">
   <h2 id="order-title" class="card-title">{{ o.heading }}</h2>
   <ul class="arrow-list" role="list">
