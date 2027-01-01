@@ -1,0 +1,25 @@
+{
+  "published": true,
+  "title": "Layers × Delta Sigma",
+  "page": "community",
+  "photos": [
+    {
+      "image": "src-img/albums/07-instagram-2026-12/delta-sigma-storefront.jpg",
+      "alt": "Four Delta Sigma friends laughing over Layers smoothies at the tables outside the shop"
+    },
+    {
+      "image": "src-img/albums/07-instagram-2026-12/delta-sigma-bench.jpg",
+      "alt": "Two friends leaning together on the bench inside Layers with pink and green smoothies"
+    },
+    {
+      "image": "src-img/albums/07-instagram-2026-12/delta-sigma-sip.jpg",
+      "alt": "A Delta Sigma member sipping the pink and green Sweet Like Sigma smoothie beside the banana wall"
+    },
+    {
+      "image": "src-img/albums/07-instagram-2026-12/delta-sigma-overhead.jpg",
+      "alt": "Looking down on a friend lying back in a café chair with a pink Layers smoothie"
+    }
+  ],
+  "cover_focus": "auto",
+  "order": 4
+}

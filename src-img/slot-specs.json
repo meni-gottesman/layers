@@ -304,16 +304,14 @@
     "aspect": "2.333",
     "widths": "full",
     "tuned": {
-      "image": "src-img/originals/pique-table-bowls.jpg",
+      "image": "src-img/albums/07-instagram-2026-12/chia-bowl-banana-fan.jpg",
       "focal": [
         0.5,
-        0.6
+        0.38
       ],
       "zoom": 1.0,
       "edit": {
-        "wb": 0.5,
-        "highlights": 0.3,
-        "shadows": 0.15
+        "levels": 0.15
       }
     }
   },
@@ -553,7 +551,7 @@
     "aspect": "1",
     "widths": "card",
     "tuned": {
-      "image": "src-img/menu/sq-mango-coco.png",
+      "image": "src-img/originals/mango-coco-restored.jpg",
       "focal": [
         0.5,
         0.5
@@ -713,20 +711,30 @@
   },
   "home/slide-5": {
     "tuned": {
-      "image": "src-img/incoming-2026-12/team/IMG_6448.jpg",
+      "image": "src-img/originals/slicing-bananas.jpg",
       "focal": [
-        0.5,
+        0.55,
         0.5
-      ]
+      ],
+      "edit": {
+        "wb": 0.55,
+        "exposure": 0.25,
+        "shadows": 0.2
+      }
     }
   },
   "home/wide-5": {
     "tuned": {
-      "image": "src-img/incoming-2026-12/team/IMG_6448.jpg",
+      "image": "src-img/originals/slicing-bananas.jpg",
       "focal": [
         0.5,
-        0.39
-      ]
+        0.51
+      ],
+      "edit": {
+        "wb": 0.55,
+        "exposure": 0.25,
+        "shadows": 0.2
+      }
     }
   },
   "home/wide-3": {
@@ -790,30 +798,20 @@
   },
   "home/slide-4": {
     "tuned": {
-      "image": "src-img/originals/slicing-bananas.jpg",
+      "image": "src-img/albums/07-instagram-2026-12/friends-sharing-bowls.jpg",
       "focal": [
-        0.55,
+        0.42,
         0.5
-      ],
-      "edit": {
-        "wb": 0.55,
-        "exposure": 0.25,
-        "shadows": 0.2
-      }
+      ]
     }
   },
   "home/wide-4": {
     "tuned": {
-      "image": "src-img/originals/slicing-bananas.jpg",
+      "image": "src-img/albums/07-instagram-2026-12/friends-sharing-bowls.jpg",
       "focal": [
-        0.5,
-        0.51
-      ],
-      "edit": {
-        "wb": 0.55,
-        "exposure": 0.25,
-        "shadows": 0.2
-      }
+        0.47,
+        0.54
+      ]
     }
   },
   "how/hero": {
@@ -846,6 +844,24 @@
       "edit": {
         "shadows": 0.15
       }
+    }
+  },
+  "home/slide-6": {
+    "tuned": {
+      "image": "src-img/incoming-2026-12/team/IMG_6448.jpg",
+      "focal": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "home/wide-6": {
+    "tuned": {
+      "image": "src-img/incoming-2026-12/team/IMG_6448.jpg",
+      "focal": [
+        0.5,
+        0.39
+      ]
     }
   }
 }

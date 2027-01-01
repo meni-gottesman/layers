@@ -1,10 +1,12 @@
 {
  "catering/hero": {
   "aspect": 2.333,
-  "fp": "82f15db77188a182b44a",
+  "fp": "7e97e6be260de5baca97",
   "widths": [
    960,
-   1440
+   1440,
+   1920,
+   2560
   ]
  },
  "home/bowls": {
@@ -126,7 +128,7 @@
  },
  "home/slide-4": {
   "aspect": 0.5625,
-  "fp": "9822c5ee05bac9fade4e",
+  "fp": "0bb8704cbe734131d257",
   "widths": [
    640,
    960,
@@ -135,6 +137,16 @@
   ]
  },
  "home/slide-5": {
+  "aspect": 0.5625,
+  "fp": "9822c5ee05bac9fade4e",
+  "widths": [
+   640,
+   960,
+   1280,
+   1440
+  ]
+ },
+ "home/slide-6": {
   "aspect": 0.5625,
   "fp": "f4c9aa74e45dc3253964",
   "widths": [
@@ -186,7 +198,7 @@
  },
  "home/wide-4": {
   "aspect": 1.6,
-  "fp": "2c904f072bef9c30f176",
+  "fp": "d808c54c147677fac5c1",
   "widths": [
    960,
    1440,
@@ -195,6 +207,16 @@
   ]
  },
  "home/wide-5": {
+  "aspect": 1.6,
+  "fp": "2c904f072bef9c30f176",
+  "widths": [
+   960,
+   1440,
+   1920,
+   2560
+  ]
+ },
+ "home/wide-6": {
   "aspect": 1.6,
   "fp": "9f6677b92527ce935d0b",
   "widths": [
@@ -310,9 +332,12 @@
  },
  "menu/mango-coco": {
   "aspect": 1.0,
-  "fp": "2907498d1e2d15bfc722",
+  "fp": "6cfa1374004b2dab317e",
   "widths": [
-   337
+   480,
+   720,
+   960,
+   1207
   ]
  },
  "menu/mango-mellow": {
