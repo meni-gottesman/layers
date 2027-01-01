@@ -2029,15 +2029,31 @@ a.arrow-row:hover .arrow-row__name{text-decoration-color:currentColor}
 .ed-tile--wide .film--make .film__still img{aspect-ratio:auto;object-fit:cover}
 @media (max-width:720px){.film--make{aspect-ratio:5/4}}
 
-/* Corners. Common Supply, her main reference, rounds its buttons and photo cards:
-   buttons are pills; anything with wall colour around it is softly rounded; photos and
-   films that run edge to edge stay square. */
-:root{--round:14px;--pill:999px}
+/* One shape for everything, after Common Supply, her main reference. Buttons are
+   pills. Every photo, film, panel and form box has the same rounded corners, and
+   photos line up with the header and the text at the page margin (--g) with the
+   same gap between them. The opening and the footer fill the screen's width, so
+   they round the two corners that show. */
+:root{--round:18px;--pill:999px;--seam:clamp(10px,1vw,14px)}
 .btn,.pill,.hdr .pill--solid,.drawer__foot .pill,.ed-ctas .btn,.pp__choose{border-radius:var(--pill)}
-.album-grid__photo,.album-tile .ed-media,.menu-card__media,.sheet__media{border-radius:var(--round);overflow:hidden}
-.sheet__panel{border-radius:var(--round);overflow:hidden}
-.page-catering .field :is(input,select,textarea){border-radius:12px}
-.ed-contained .ed-media{border-radius:var(--round);overflow:hidden}
+.ed-media,.film,.order-card__photo,.runclub__photos li,.loc__media,.album-grid__photo,.menu-card__media,
+.sheet__media,.sheet__panel{border-radius:var(--round);overflow:hidden}
+.viewer__stage img,.page-catering .field :is(input,select,textarea){border-radius:var(--round)}
+.opening{border-radius:0 0 var(--round) var(--round);overflow:hidden}
+.foot{border-radius:var(--round) var(--round) 0 0}
+.drawer{border-radius:0 var(--round) var(--round) 0}
+.order-card__photo,.runclub__photos,.ed-tile--wide,.ed-row,.ed-split,.loc__media{margin-inline:var(--g)}
+.ed-row{gap:var(--seam)}
+.album-grid__photos,.ed--community .ed-row{column-gap:var(--seam)}
+.ed-row .ed-tile--wide,.page-home :is(.ed--fresh,.ed--products,.ed--specials,.ed--film) :is(.ed-row,.ed-tile--wide){margin-inline:0}
+.order-card{padding-top:var(--space)}
+.sheet__media{flex-shrink:0}
+.sheet__media img{border-radius:var(--round)}
+.sheet__close{border-radius:var(--pill)}
+@media (min-width:768px){.order-card__photo{margin-right:0}}
+@media (min-width:821px){.ed-split__text{padding-right:0}}
+@media (min-width:1024px){.loc__media{margin-right:0}}
+@media (max-width:820px){.page-visit .ed-split__text{padding-inline:0}}
 
 /* One set of page parts: every page title and the line under it are the same size,
    lists of principles look the same (no numbers: they are not steps), and a page

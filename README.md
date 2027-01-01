@@ -23,7 +23,7 @@ rules): headlines in **Spectral** regular (400); body text, navigation and
 buttons in **Hanken Grotesk**; sentence case everywhere, capitals only for
 small labels; the shop's limewash wall **#E5E0D8** as the ground, soft cards a
 lighter tone of it (`--card`), **Birds of Paradise green #3A4A2C** for the
-brand colour and the footer card; pill buttons, 14 px corners on photo tiles (edge-to-edge photos stay square), 16–20 px gutters
+brand colour and the footer card; pill buttons, one 18 px corner on every photo, film, panel and form box, photos at the page margin, 16–20 px gutters
 on phones. Mobile first. Tokens live at the top of
 `public/assets/css/styles.css`; the redesign is its last block ("V9"), which
 re-skins everything above it (later rules win).
