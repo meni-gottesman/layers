@@ -2,7 +2,9 @@
 """
 Cuts the homepage film from Layers' own phone clips.
 
-  python3 tools/compose-film.py            # write src-video/home-film*.mp4
+  python3 tools/compose-film.py            # write src-video/home-film*.mp4 (film.json)
+  python3 tools/compose-film.py make-film  # write src-video/make-film*.mp4 (make-film.json),
+                                           # the film on How we make it
   python3 tools/build-home-media.py --film # then encode for the web + posters
 
 Almost all of the footage is vertical phone video, so the wide film is a
@@ -105,8 +107,8 @@ def column(names, clips, w, h, seg, offset, tmp, tag):
     return out, cycle
 
 
-def main():
-    spec = json.loads((VID / "film.json").read_text())
+def main(stem="home-film"):
+    spec = json.loads((VID / ("film.json" if stem == "home-film" else f"{stem}.json")).read_text())
     clips = spec["clips"]
     with tempfile.TemporaryDirectory() as td:
         tmp = pathlib.Path(td)
@@ -131,18 +133,18 @@ def main():
         for o in outs:
             cmd += ["-i", str(o)]
         cmd += ["-filter_complex", f"{fc}hstack=inputs={len(outs)}[o]", "-map", "[o]",
-                "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-movflags", "+faststart", str(VID / "home-film.mp4")]
+                "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-movflags", "+faststart", str(VID / f"{stem}.mp4")]
         run(cmd)
-        print(f"  home-film.mp4    {len(cols)} columns × {cw}x{H}, loop {cycle:.1f}s")
+        print(f"  {stem}.mp4    {len(cols)} columns × {cw}x{H}, loop {cycle:.1f}s")
         # ---- narrow (phones) ----------------------------------------------
         nd = spec["narrow"]
         nw, nh = nd["size"]
         o, cycle = column(nd["sequence"], clips, nw, nh, nd.get("seg", 3.6), 0, tmp, "narrow")
-        shutil.copy(o, VID / "home-film-m.mp4")
-        print(f"  home-film-m.mp4  {nw}x{nh}, loop {cycle:.1f}s")
+        shutil.copy(o, VID / f"{stem}-m.mp4")
+        print(f"  {stem}-m.mp4  {nw}x{nh}, loop {cycle:.1f}s")
 
 
 if __name__ == "__main__":
     if not shutil.which("ffmpeg"):
         sys.exit("error: ffmpeg is required")
-    main()
+    main(*sys.argv[1:2])

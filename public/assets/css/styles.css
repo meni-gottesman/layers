@@ -2023,3 +2023,8 @@ a.arrow-row:hover .arrow-row__name{text-decoration-color:currentColor}
 
 @media (max-width:767px){.viewer__stage img{max-height:calc(100dvh - 152px)}}
 @media (max-width:379px){.tabs:has(:nth-child(3)){gap:0 6px}.tabs:has(:nth-child(3)) .tabs__link{font-size:12px;letter-spacing:-.01em}}
+
+/* How we make it: the page's photo is the film's still, so the film keeps the photo's shape */
+.film--make .film__still,.film--make .film__still img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ed-tile--wide .film--make .film__still img{aspect-ratio:auto;object-fit:cover}
+@media (max-width:720px){.film--make{aspect-ratio:5/4}}

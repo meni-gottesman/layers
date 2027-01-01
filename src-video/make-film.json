@@ -1,0 +1,104 @@
+{
+ "_comment": "The film on How we make it: see tools/compose-film.py. Clips are Layers' own Instagram reels (December 2026), only the parts without words on them. Each column reads as two steps, so across the three it goes fruit in, blend, pour, served.",
+ "clips": {
+  "fruit-in": {
+   "src": "clips/ig-fruit-to-cup.mp4",
+   "start": 1.04,
+   "speed": 0.76,
+   "y": 0.34,
+   "grade": {
+    "gamma": 1.09,
+    "contrast": 1.02,
+    "saturation": 0.97
+   }
+  },
+  "milk-in": {
+   "src": "clips/ig-fruit-to-cup.mp4",
+   "start": 3.76,
+   "y": 0.34,
+   "grade": {
+    "gamma": 1.09,
+    "contrast": 1.02,
+    "saturation": 0.97
+   }
+  },
+  "at-the-blender": {
+   "src": "clips/ig-blend-and-pour.mp4",
+   "start": 0.02,
+   "speed": 0.7,
+   "y": 0.45,
+   "grade": {
+    "gamma": 1.09,
+    "contrast": 1.02,
+    "saturation": 0.97
+   }
+  },
+  "pour": {
+   "src": "clips/ig-blend-and-pour.mp4",
+   "start": 5.86,
+   "speed": 0.56,
+   "y": 0.42,
+   "grade": {
+    "gamma": 1.09,
+    "contrast": 1.02,
+    "saturation": 0.97
+   }
+  },
+  "swirl-pour": {
+   "src": "clips/ig-fruit-to-cup.mp4",
+   "start": 10.98,
+   "speed": 0.54,
+   "y": 0.55,
+   "grade": {
+    "gamma": 1.09,
+    "contrast": 1.02,
+    "saturation": 0.97
+   }
+  },
+  "served": {
+   "src": "clips/ig-blend-and-pour.mp4",
+   "start": 8.45,
+   "speed": 0.98,
+   "y": 0.62,
+   "grade": {
+    "gamma": 1.09,
+    "contrast": 1.02,
+    "saturation": 0.97
+   }
+  }
+ },
+ "wide": {
+  "size": [
+   1920,
+   824
+  ],
+  "seg": 3.4,
+  "columns": [
+   [
+    "fruit-in",
+    "milk-in"
+   ],
+   [
+    "at-the-blender",
+    "pour"
+   ],
+   [
+    "swirl-pour",
+    "served"
+   ]
+  ]
+ },
+ "narrow": {
+  "size": [
+   1080,
+   864
+  ],
+  "seg": 3.4,
+  "sequence": [
+   "fruit-in",
+   "at-the-blender",
+   "pour",
+   "served"
+  ]
+ }
+}

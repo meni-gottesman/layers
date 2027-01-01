@@ -14,8 +14,20 @@
 {% endif %}
 </header>
 
-<figure class="ed-tile ed-tile--wide"{{ edit_attr(edit_page, "Edit the photo (in the editor: Photos)") }}>
-  <span class="ed-media">{{ pic("how/hero", mobile="how/hero-m", mmedia="(max-width: 720px)", sizes="100vw", eager=True) }}</span>
+{# The photo is the still; a short silent film of the same work fades in over it
+   while it is on screen. Reduced motion, Save-Data or no script: the photo stays.
+   Cut by tools/compose-film.py make-film, encoded by build-home-media.py --film. #}
+<figure class="ed-tile ed-tile--wide"{{ edit_attr(edit_page, "Edit the photo behind the film (in the editor: Photos). The film itself is changed by your website developer.") }}>
+  <div class="film film--make" data-film data-src-narrow="/assets/video/make-film-m.mp4">
+    <span class="ed-media film__still">{{ pic("how/hero", mobile="how/hero-m", mmedia="(max-width: 720px)", sizes="100vw", eager=True) }}</span>
+    <video class="film__video" muted loop playsinline preload="none" disablepictureinpicture aria-label="A Layers smoothie being made: fruit goes into the blender, it is blended and poured, and the finished cup is set on the counter">
+      <source src="/assets/video/make-film.mp4" type="video/mp4">
+    </video>
+    <button class="film__toggle" type="button" data-film-toggle aria-label="Pause the film" hidden>
+      <svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+      <svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
 </figure>
 
 <article class="chapter" aria-label="How we make it"{{ edit_attr(edit_page, "Edit the text") }}>

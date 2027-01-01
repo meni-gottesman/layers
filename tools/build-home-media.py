@@ -457,6 +457,8 @@ def build_images(only=None, force=False, today=None, cleanup=True):
 FILMS = {   # source stem in src-video/ -> (max width, CRF, poster widths, poster time in s)
     "home-film":   (2400, 26, (960, 1440, 1920, 2400), 1.2),
     "home-film-m": (1080, 26, (540, 720, 1080), 2.0),   # the team waving hello, facing camera
+    "make-film":   (1920, 25, (), 0),    # How we make it: the page's photo is its still, so no posters
+    "make-film-m": (1080, 26, (), 0),
 }
 
 
@@ -476,6 +478,9 @@ def build_film():
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(src), "-an", "-vf", vf,
                         "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-crf", str(crf),
                         "-movflags", "+faststart", str(out / f"{stem}.mp4")], check=True)
+        if not poster_ws:
+            print(f"  video/{stem}.mp4  {(out / f'{stem}.mp4').stat().st_size / 1024:7.0f} KB")
+            continue
         frame = out / f"_{stem}-frame.png"
         subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", str(poster_at), "-i", str(src),
                         "-frames:v", "1", str(frame)], check=True)
