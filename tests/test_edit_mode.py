@@ -203,7 +203,8 @@ def test_visitors_get_no_staff_mode_markup():
             continue
         for word in ("edit-chip", "edit-bar", "is-editing", "edit-host", "viewer__edit"):
             assert word not in html, (key, word)
-        assert re.search(r'<body class="[^"]*" data-edit-root="' + re.escape(render.EDITOR_URL) + '"', html), key
+        if not render.PAGE_CONFIG[key].get("part_of"):     # a forwarding page has nothing to edit
+            assert re.search(r'<body class="[^"]*" data-edit-root="' + re.escape(render.EDITOR_URL) + '"', html), key
         for url in re.findall(r'data-edit(?:-[a-z]+)?="([^"]*)"', html):
             assert url.startswith(render.EDITOR_URL) or not url.startswith("http"), (key, url)
         # no sections and no pages of her own: nothing of them is drawn
@@ -429,9 +430,10 @@ def test_every_main_page_can_have_sections(repo):
     s = site(repo)
     pages = {cfg["content"]: k for k, cfg in render.PAGE_CONFIG.items() if cfg.get("content")}
     for key in C.SECTION_FILES:
-        html = s.render(pages[key])
+        page = pages[key]
+        html = s.render(render.PAGE_CONFIG[page].get("part_of", (page,))[0])   # a part shows on its page
         assert f">Added to {key}</h2>" in html, key
-        assert ('<div class="more more--gap">' in html) == (key == "pages/catering"), key   # after the green form
+    assert '<div class="more more--gap">' in s.render("catering")                      # after the green form
     assert set(C.SECTION_FILES) == {f"pages/{k}" for k in ("home", "story", "how", "what", "day", "catering", "visit",
                                                            "community", "run-club")} | {"faq", "menu"}
 
@@ -524,7 +526,7 @@ def test_a_page_of_her_own(repo, tmp_path):
     assert f'data-edit-page="{render.editor_link("custom-pages/summer-menu")}"' in html
     assert html.count(f'data-edit="{render.editor_link("custom-pages/summer-menu")}"') == 3   # title + 2 sections
     assert in_menu("/summer-menu", "Summer menu", current=True) in html
-    for key in ("home", "menu", "faq"):
+    for key in ("home", "menu", "visit"):
         assert in_menu("/summer-menu", "Summer menu") in out[key]
         assert in_footer("/summer-menu", "Summer menu") in out[key]
     written, urls = render.write_pages(s, out, tmp_path / "out")
@@ -551,7 +553,7 @@ def test_where_a_page_is_linked(repo):
     home = site(repo).render("home")
     menu = home[home.index('<nav class="drawer__nav"'):home.index("</nav>", home.index('<nav class="drawer__nav"'))]
     footer = home[home.index('<footer'):]
-    assert re.findall(r'data-drawer href="/([a-z-]+)"', menu)[-3:] == ["faq", "a-menu", "d-menu"]   # two, in title order, after the site's own
+    assert re.findall(r'data-drawer href="/([a-z#-]+)"', menu)[-3:] == ["visit#faq", "a-menu", "d-menu"]   # two, in title order, after the site's own
     assert "/e-menu" not in menu and in_footer("/e-menu", "E menu") in footer                 # the third: footer
     assert "/c-nowhere" not in menu and "/c-nowhere" not in footer and "/f-draft" not in home
     assert in_footer("/b-footer", "B footer") in footer and "/b-footer" not in menu

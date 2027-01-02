@@ -31,8 +31,7 @@ def test_header_pills_and_the_menu(repo):
     menu = home[home.index('<nav class="drawer__nav"'):home.index("</nav>", home.index('<nav class="drawer__nav"'))]
     hrefs = re.findall(r'data-drawer href="([^"]+)"', menu)
     # five places, each followed by the other pages of its section, small under it
-    assert hrefs == ["/menu", "/story", "/how-we-make-it", "/what-you-get", "/day-in-the-life",
-                     "/community", "/run-club", "/catering", "/visit", "/faq"]
+    assert hrefs == ["/menu", "/story", "/how-we-make-it", "/community", "/run-club", "/catering", "/visit", "/visit#faq"]
     assert "Our story" in menu and "Our Story" not in menu           # sentence case, the brand's rule
     assert '<a class="drawer__home" href="/">' in home
     assert "Gift cards" not in menu and "Loyalty" not in menu          # not set: not shown
@@ -135,13 +134,17 @@ def test_community_page_one_album_per_partner():
     assert 'data-album="cal-tri-delta" data-album-index="3" aria-label="Open photo 4 of 4: ' in html
     assert 'data-edit="' + render.editor_link("albums/she-runs-berkeley") + '"' in html
     data = json.loads(html.split('<script type="application/json" id="albums-data">')[1].split("</script>")[0])
+    day_albums = [a["slug"] for a in site()._albums("day")]
+    assert day_albums
     assert [a["slug"] for a in data] == ["she-runs-berkeley", "insync-running", "project-eee", "cal-tri-delta",
-                                         "cal-alpha-phi", "pique"]
+                                         "cal-alpha-phi", "pique"] + day_albums
     css = (ROOT / "public" / "assets" / "css" / "styles.css").read_text()
     assert ".album-grid__photos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))" in css
     assert "@media (min-width:768px){.album-grid__photos{grid-template-columns:repeat(4,minmax(0,1fr))" in css
-    # A Day at Layers keeps its own albums (cover tiles), none of the partners'
-    day = site().render("day")
+    # A Day at Layers, under the partners on the same page: cover tiles, none of the partners'
+    page = site().render("community")
+    assert page.count('id="album-viewer"') == 1 == page.count('id="albums-data"')
+    day = page[page.index('id="day-in-the-life"'):]
     assert "Layers ×" not in day and "Behind the counter" in day and "Around Berkeley" in day
     js = (ROOT / "public" / "assets" / "js" / "main.js").read_text()
     assert "data-album-index" in js and "trapFocus(viewer, e)" in js and "touchend" in js
@@ -223,7 +226,7 @@ def test_every_page_is_one_or_two_taps_from_the_menu():
     menu = {h for _, h, _ in render.DRAWER_LINKS}
     drawer = out["home"][out["home"].index('class="drawer__nav"'):]
     drawer = re.findall(r'href="(/[^"]*)"', drawer[:drawer.index("</nav>")])
-    assert sorted(drawer) == sorted(menu | {h for tabs in render.SECTION_TABS for _, h, _ in tabs})
+    assert sorted(drawer) == sorted(menu | {h for tabs in render.SECTION_TABS for _, h, _ in tabs} | {"/visit#faq"})
     for tabs in render.SECTION_TABS:
         assert tabs[0][1] in menu
         for key, href, _ in tabs:
@@ -233,7 +236,7 @@ def test_every_page_is_one_or_two_taps_from_the_menu():
             assert re.findall(r'href="([^"]+)"', nav) == [h for _, h, _ in tabs]
             assert f'href="{href}" aria-current="page"' in nav
             menu.add(href)
-    for path in ("/how-we-make-it", "/what-you-get", "/run-club", "/day-in-the-life", "/faq"):
+    for path in ("/how-we-make-it", "/run-club"):
         assert path in menu, path
     assert '<nav class="tabs"' not in out["home"] and '<nav class="tabs"' not in out["menu"]
 
@@ -251,3 +254,22 @@ def test_no_page_is_a_dead_end():
     for key, links in render.NEXT_LINKS.items():
         if out.get(key):
             assert all(f'href="{href}"' in out[key] and href != f"/{render.PAGE_CONFIG[key]['out']}" for href, _ in links)
+
+
+def test_pages_that_became_parts_of_another(tmp_path):
+    """What we make, A Day at Layers and the FAQ are parts of other pages: shown
+    there in full, and their old addresses forward to them."""
+    s = site()
+    out = s.render_all()
+    written, urls = render.write_pages(s, out, tmp_path)
+    redirects = (tmp_path / "_redirects").read_text()
+    for key, old, new in (("what", "/what-you-get", "/how-we-make-it#what-we-make"),
+                          ("day", "/day-in-the-life", "/community#day-in-the-life"), ("faq", "/faq", "/visit#faq")):
+        host, anchor = new.split("#")
+        page = out[next(k for k, c in s.pages.items() if f"/{c['out']}" == host)]
+        assert f'id="{anchor}"' in page
+        for it in s.page_content(key).get("items", []):
+            assert render._esc(it.get("question") or it["heading"]) in page
+        assert f'content="0; url=..{host}/#{anchor}"' in out[key] and f"{old} {new} 301" in redirects
+        assert not any(u.endswith(old) for u in urls)
+        assert not any(f'href="{old}"' in html for html in out.values() if html)

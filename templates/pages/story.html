@@ -1,5 +1,5 @@
 {#- The deeper Layers story. All copy is the client's approved text, verbatim
-    (content/pages/story.json). Wide photos sit after chapters 2 and 4 — or,
+    (content/pages/story.json). Wide photos sit after chapters 2 and 3 — or,
     with fewer chapters, after the last one, so a photo the CMS still asks for
     never silently disappears. Her "More sections" come before the closing
     words and buttons, so what she adds never reads as an afterthought. -#}
@@ -37,19 +37,13 @@
   <span class="ed-media">{{ pic("story/philosophy", sizes="100vw") }}</span>
 </figure>
 {% endif %}
-{% if n == 4 or (loop.last and n < 4) %}
+{% if n == 3 or (loop.last and n < 3) %}
 
 <figure class="ed-tile ed-tile--wide story-media"{{ edit_attr(edit_page, "Edit this photo (in the editor: Photos)") }}>
   <span class="ed-media">{{ pic("story/journey", sizes="100vw") }}</span>
 </figure>
 {% endif %}
 {% endfor %}
-
-<ol class="pillars" aria-label="How every Layers recipe is made"{{ edit_attr(edit_page, "Edit the principles") }}>
-{% for p in page.pillars %}
-  <li class="pillar"><h3 class="pillar__name">{{ p.name }}</h3><p class="pillar__desc">{{ p.description|br }}</p></li>
-{% endfor %}
-</ol>
 
 <div class="ed-row ed-row--2 story-media"{{ edit_attr(edit_page, "Edit the closing photos (in the editor: Photos)") }}>
   <figure class="ed-tile"><span class="ed-media">{{ pic("story/make-1", sizes="(max-width: 720px) 100vw, 50vw") }}</span></figure>
@@ -66,5 +60,6 @@
     <a class="btn btn--sage" href="/menu">{{ page.closing.menu_label }}</a>
     <a class="btn btn--line" href="{{ site.ordering.square_url }}" target="_blank" rel="noopener">{{ page.closing.order_label }}{{ icons.sq_hint() }}</a>
   </div>
+  <p><a class="textlink" href="/how-we-make-it">How we make it</a></p>
 </section>
 {% endblock %}

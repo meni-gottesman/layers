@@ -17,8 +17,21 @@
 </header>
 
 <div id="albums" class="album-grids ed-block--last"{{ edit_attr(edit_url("albums"), "Edit the partner albums: add photos or a new partner (Photo albums)") }}>
-  {{ album_grids_html("community") }}
+  {{ album_grids_html("community", with_viewer_for=["day"]) }}
 </div>
+
+{# A Day at Layers (content/pages/day.json): a part of this page; cover tiles, each opens its album #}
+{%- set day = parts.day %}
+{%- set tiles = albums_html("day", viewer=False) %}
+{% if tiles %}
+<section id="{{ day.anchor }}" class="part albums ed-block--last" aria-labelledby="day-title">
+  <h2 id="day-title" class="part__title"{{ edit_attr(day.edit_page, "Edit A Day at Layers: the title") }}>{{ day.page.title }}</h2>
+  {{ tiles }}
+</section>
+{% endif %}
+{% if day.more_sections %}
+{{ sections.render(day.more_sections) }}
+{% endif %}
 {% if more_sections %}
 {{ sections.render(more_sections) }}
 {% endif %}

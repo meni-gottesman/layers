@@ -97,17 +97,13 @@ HEADER_LINKS = []
 # one being the section's link in the menu, the others listed under it there.
 SECTION_TABS = [
     [("story", "/story", "Our story"),
-     ("how", "/how-we-make-it", "How we make it"),
-     ("what", "/what-you-get", "What we make"),
-     ("day", "/day-in-the-life", "Day in the life")],
+     ("how", "/how-we-make-it", "How we make it")],
     [("community", "/community", "Layers in the Community"),
      ("run-club", "/run-club", "Layers Run Club")],
-    [("visit", "/visit", "Visit"),
-     ("faq", "/faq", "FAQ")],
 ]
 
 # The menu, in this order. Every page is in it: the other pages of a section
-# sit under its first one.
+# sit under its first one, and so does the FAQ, a part of Visit.
 DRAWER_LINKS = [
     ("menu", "/menu", "Menu"),
     ("story", "/story", "Our story"),
@@ -115,19 +111,17 @@ DRAWER_LINKS = [
     ("catering", "/catering", "Catering"),
     ("visit", "/visit", "Visit"),
 ]
-DRAWER_SUB = {tabs[0][0]: tabs[1:] for tabs in SECTION_TABS}
+DRAWER_SUB = {**{tabs[0][0]: tabs[1:] for tabs in SECTION_TABS}, "visit": [("faq", "/visit#faq", "FAQ")]}
 
 # Where a page leads when it has no closing words and buttons of its own, so
 # none is a dead end: two quiet buttons at its foot (base.html). A page is
 # called the same thing here, in the menu and in the tabs.
 NEXT_LINKS = {
     "menu": [("/how-we-make-it", "How we make it"), ("/visit", "Visit")],
-    "day": [("/community", "Layers in the Community"), ("/menu", "Explore the menu")],
     "community": [("/run-club", "Layers Run Club"), ("/catering", "Catering")],
     "run-club": [("/community", "Layers in the Community"), ("/visit", "Visit")],
-    "catering": [("/menu", "Explore the menu"), ("/faq", "FAQ")],
+    "catering": [("/menu", "Explore the menu"), ("/visit#faq", "FAQ")],
     "visit": [("/menu", "Explore the menu"), ("/run-club", "Layers Run Club")],
-    "faq": [("/menu", "Explore the menu"), ("/catering", "Catering")],
 }
 
 
@@ -149,6 +143,9 @@ HERO_MEDIA_NARROW = "(max-width: 720px), (orientation: portrait) and (max-width:
 #   header   "hero" = transparent over a full-bleed hero, solid on scroll (Home);
 #            "static" = solid from the top (every other page)
 #   signoff  True adds the brand sign-off band above the footer (off: the footer closes every page)
+#   part_of  (page key, anchor): this content is a part of that page (its
+#            template draws it from parts.<key>); its own old address only
+#            forwards there (templates/pages/moved.html, and _redirects)
 #   preload  [(slot, target width, sizes, media)] hero images to preload
 PAGE_CONFIG = {
     "home": {"content": "pages/home", "out": "index", "template": "home", "nav": "home",
@@ -157,11 +154,14 @@ PAGE_CONFIG = {
     "story": {"content": "pages/story", "out": "story", "template": "story", "nav": "story", "body": "page-story"},
     "how": {"content": "pages/how", "out": "how-we-make-it", "template": "how", "nav": "how",
             "body": "page-story page-how"},
-    "what": {"content": "pages/what", "out": "what-you-get", "template": "what", "nav": "what", "body": "page-what"},
-    "day": {"content": "pages/day", "out": "day-in-the-life", "template": "day", "nav": "day", "body": "page-day"},
+    "what": {"content": "pages/what", "out": "what-you-get", "template": "moved", "nav": "how", "body": "page-moved",
+             "part_of": ("how", "what-we-make"), "noindex": True, "analytics": False},
+    "day": {"content": "pages/day", "out": "day-in-the-life", "template": "moved", "nav": "community", "body": "page-moved",
+            "part_of": ("community", "day-in-the-life"), "noindex": True, "analytics": False},
     "catering": {"content": "pages/catering", "out": "catering", "template": "catering", "nav": "catering",
                  "body": "page-catering"},
-    "faq": {"content": "faq", "out": "faq", "template": "faq", "nav": "faq", "body": "page-faq"},
+    "faq": {"content": "faq", "out": "faq", "template": "moved", "nav": "visit", "body": "page-moved",
+            "part_of": ("visit", "faq"), "noindex": True, "analytics": False},
     "visit": {"content": "pages/visit", "out": "visit", "template": "visit", "nav": "visit", "body": "page-visit"},
     "community": {"content": "pages/community", "out": "community", "template": "community", "nav": "community",
                   "body": "page-community"},
@@ -627,8 +627,9 @@ class Site:
             '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 5 16 12 9 19"/></svg></button>'
             '</div>')
 
-    def albums_html(self, page="day"):
-        """Cover tiles (A Day at Layers); a tile opens its album in the viewer."""
+    def albums_html(self, page="day", viewer=True):
+        """Cover tiles (A Day at Layers); a tile opens its album in the viewer.
+        viewer=False: the page's other albums bring the viewer (with_viewer_for)."""
         albums = self._albums(page)
         if not albums:
             return ""
@@ -652,11 +653,12 @@ class Site:
         n = len(albums)
         cols = n if n <= 4 else 3 if n in (5, 6, 9) else 4
         return Markup(f'<div class="albums__grid" style="--album-cols:{cols}">{"".join(tiles)}</div>\n'
-                      + self._viewer(albums))
+                      + (self._viewer(albums) if viewer else ""))
 
-    def album_grids_html(self, page, heading="h2"):
+    def album_grids_html(self, page, heading="h2", with_viewer_for=()):
         """Every album shown on a page, each a heading and a grid of all its
-        photos; a photo opens the viewer at that photo."""
+        photos; a photo opens the viewer at that photo. with_viewer_for: the
+        albums shown elsewhere on the page that open in the same viewer."""
         albums = self._albums(page)
         if not albums:
             return ""
@@ -683,7 +685,7 @@ class Site:
                 f'<div class="album-grid__head"><{heading} class="album-grid__title" id="{_esc(hid)}-h">{title}</{heading}>'
                 f'<p class="album-grid__count">{a["count"]} photo{"s" if a["count"] != 1 else ""}</p></div>'
                 f'<ul class="album-grid__photos" role="list">{"".join(cells)}</ul></section>')
-        return Markup("\n".join(out) + "\n" + self._viewer(albums))
+        return Markup("\n".join(out) + "\n" + self._viewer(albums + [a for p in with_viewer_for for a in self._albums(p)]))
 
     # ------------------------------------------------------------------ pages
     def page_content(self, key):
@@ -854,8 +856,7 @@ class Site:
                                    "scheduleTimezone": "America/Los_Angeles"}
         return ev
 
-    PAGE_TYPES = {"faq": "FAQPage", "story": "AboutPage", "visit": "ContactPage",
-                  "community": "CollectionPage", "day": "CollectionPage"}
+    PAGE_TYPES = {"story": "AboutPage", "visit": "ContactPage", "community": "CollectionPage"}
 
     def _jsonld(self, key, page, url, description, image):
         """One linked graph per page: the shop, the website, this page and
@@ -876,10 +877,12 @@ class Site:
             graph.append({"@type": "BreadcrumbList", "@id": f"{url}#breadcrumb", "itemListElement": [
                 {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE_URL}/"},
                 {"@type": "ListItem", "position": 2, "name": name, "item": url}]})
-        if key == "faq":
-            wp["mainEntity"] = [{"@type": "Question", "name": q["question"].strip(),
-                                 "acceptedAnswer": {"@type": "Answer", "text": plain_text(q["answer"])}}
-                                for q in page.get("items", []) if q.get("question", "").strip()]
+        if key == "visit":
+            graph.append({"@type": "FAQPage", "@id": f"{url}#faq", "url": f"{url}#faq", "isPartOf": {"@id": wp["@id"]},
+                          "name": self.c["faq"]["title"], "inLanguage": "en-US", "mainEntity": [
+                              {"@type": "Question", "name": q["question"].strip(),
+                               "acceptedAnswer": {"@type": "Answer", "text": plain_text(q["answer"])}}
+                              for q in self.c["faq"].get("items", []) if q.get("question", "").strip()]})
         elif key == "menu":
             graph.append(self._menu_ld())
             wp["mainEntity"] = {"@id": f"{SITE_URL}/menu#menu"}
@@ -1018,6 +1021,8 @@ class Site:
             # this page"), its "More sections", and a page of her own's top photo
             edit_page=editor_link(src) if src else "",
             more_sections=self.sections_view(src, page) if "sections" in page else [],
+            parts=self.parts_of(key),
+            moved_to=self.moved_to(key),
             home_layout=content_mod.home_layout(page) if key == "home" else [],
             # the moving photos at the top of the homepage that have been built
             home_slides=[x for x in content_mod.home_slides(page) if x["slot"] in self.manifest and x["wide"] in self.manifest] if key == "home" else [],
@@ -1032,6 +1037,22 @@ class Site:
                            + urllib.parse.quote_plus(address, safe=","),
         )
         return ctx
+
+    def parts_of(self, key):
+        """{key: its content, editor screen and "More sections"} for the
+        content shown as a part of this page (PAGE_CONFIG part_of)."""
+        out = {}
+        for k, cfg in self.pages.items():
+            if cfg.get("part_of", ("",))[0] == key:
+                page = self.page_content(k)
+                out[k] = {"page": page, "anchor": cfg["part_of"][1], "edit_page": editor_link(cfg["content"]),
+                          "more_sections": self.sections_view(cfg["content"], page)}
+        return out
+
+    def moved_to(self, key):
+        """Where a part's own old address forwards to ("" for a real page)."""
+        part = self.pages[key].get("part_of")
+        return f"{self.path_of(part[0])}#{part[1]}" if part else ""
 
     def note_link(self, problem):
         """The editor screen a validation problem is about ("" when it isn't
@@ -1103,6 +1124,10 @@ def write_pages(site, rendered, out_dir):
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (out_dir / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    # the old addresses of pages that are parts of another one now (Cloudflare
+    # Pages; elsewhere templates/pages/moved.html forwards the visitor)
+    (out_dir / "_redirects").write_text("".join(
+        f"{site.path_of(k)} {site.moved_to(k)} 301\n" for k in rendered if site.moved_to(k)))
     (out_dir / "llms.txt").write_text(llms_txt(site, rendered), encoding="utf-8")
     return written, urls
 

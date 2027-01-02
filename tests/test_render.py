@@ -55,7 +55,7 @@ def test_content_is_escaped(repo):
     edit(repo, "faq.json", lambda d: d["items"][0].update(answer="[x](javascript:alert(1)) <b>hi</b>"))
     out = render.Site(root=repo, today=TODAY).render_all()
     assert "<script>alert" not in out["home"] and "&lt;script&gt;" in out["home"]
-    assert "javascript:" not in out["faq"] and "<b>hi" not in out["faq"]
+    assert "<details" in out["visit"] and "javascript:" not in out["visit"] and "<b>hi" not in out["visit"]
 
 
 def test_business_details_flow_into_the_chrome(repo):
@@ -85,7 +85,7 @@ def test_no_opening_hours_only_the_google_maps_link(repo):
             continue
         assert "layers-hours" not in html and "data-open-now" not in html and "data-hours" not in html, key
         assert "openingHours" not in html and "OpeningHoursSpecification" not in html, key
-    for key in ("visit", "faq", "links"):
+    for key in ("visit", "links"):
         assert 'href="https://maps.app.goo.gl/layers" target="_blank" rel="noopener">' in out[key], key
     home = out["home"]
     assert 'href="https://maps.app.goo.gl/layers" target="_blank" rel="noopener">See current hours' in home
@@ -94,7 +94,7 @@ def test_no_opening_hours_only_the_google_maps_link(repo):
 
 
 def test_square_links_in_text_say_so():
-    faq = site().render("faq")
+    faq = site().render("visit")
     assert ('<a href="https://layerssuperfoodbar.square.site" target="_blank" rel="noopener">online'
             '<span class="sr-only"> (opens Square in a new tab)</span></a>') in faq
 
@@ -130,12 +130,12 @@ def test_hostile_text_cannot_change_how_the_page_parses(repo):
     p.write_text(json.dumps(albums))
     edit(repo, "site.json", lambda d: d["business"].update(name="Layers <!--<script>"))
     s = render.Site(root=repo, today=TODAY)
-    day, home = s.render("day"), s.render("home")
+    day, home = s.render("community"), s.render("home")
     for html, kind in ((day, "application/json"), (home, "application/ld+json")):
         payloads = [body for t, body in _scripts(html) if t == kind]
         assert payloads and all("<" not in body and ">" not in body for body in payloads), kind
     data = json.loads(next(b for t, b in _scripts(day) if t == "application/json"))
-    assert data[1]["photos"][0]["alt"] == evil          # same text once parsed
+    assert evil in [a["photos"][0]["alt"] for a in data]          # same text once parsed
     ld = business_ld(home)
     assert ld["name"] == "Layers <!--<script>"
     assert day.rstrip().endswith("</html>") and re.search(r'<script src="/assets/js/main\.js\?v=[0-9a-f]{10}" defer></script>', day)
@@ -330,10 +330,10 @@ def test_story_wide_photos_follow_fewer_chapters(repo):
     edit(repo, "pages/story.json", lambda d: d.update(chapters=d["chapters"][:1]))
     story = render.Site(root=repo, today=TODAY).render("story")
     assert story.count("/assets/img/story/philosophy-") > 0 and story.count("/assets/img/story/journey-") > 0
-    assert story.index("story/philosophy") < story.index("story/journey") < story.index('class="pillars"')
+    assert story.index("story/philosophy") < story.index("story/journey") < story.index("story/make-1")
     full = site().render("story")
     assert full.index('id="ch-2"') < full.index("story/philosophy") < full.index('id="ch-3"')   # seed: unchanged
-    assert full.index('id="ch-4"') < full.index("story/journey") < full.index('id="ch-5"')
+    assert full.index('id="ch-3"') < full.index("story/journey") < full.index('id="ch-4"')
 
 
 def test_an_event_without_a_photo_keeps_the_column(repo):
@@ -385,7 +385,7 @@ def test_structured_data_describes_each_page():
             continue
         has = '<script type="application/ld+json">' in html
         assert has != bool(s.pages[key].get("noindex")), key
-    faq = {n["@type"]: n for n in ld_graph(out["faq"])}["FAQPage"]
+    faq = {n["@type"]: n for n in ld_graph(out["visit"])}["FAQPage"]
     assert faq["mainEntity"] and all(q["acceptedAnswer"]["text"] and "](" not in q["acceptedAnswer"]["text"]
                                      for q in faq["mainEntity"])
     menu = {n["@type"]: n for n in ld_graph(out["menu"])}["Menu"]

@@ -105,7 +105,8 @@ def test_only_the_set_service_shows_and_no_duplicate_button(repo):
     edit(repo, "site.json", lambda d: d.setdefault("ordering", {}).update(ubereats_url=UE))
     edit(repo, "links.json", lambda d: d["buttons"].append({"label": "Uber Eats", "url": UE, "highlight": False}))
     s = render.Site(root=repo, today=TODAY)
-    assert "DoorDash" not in s.render("visit") and "Uber Eats" in s.render("visit")
+    line = re.search(r'<p class="[^"]*visit__delivery.*?</p>', s.render("visit"), re.S).group(0)
+    assert "DoorDash" not in line and "Uber Eats" in line
     assert s.render("links").count(f'href="{UE}"') == 1
 
 
@@ -142,7 +143,8 @@ def test_staff_pages_load_their_script_and_skip_analytics(repo):
         if html is None:
             continue
         assert ('/assets/js/staff.js' in html) == (key in ("photo-prep", "brand")), key
-        assert ("cloudflareinsights" in html) != (key in TOOLS), key
+        uncounted = key in TOOLS or bool(render.PAGE_CONFIG[key].get("part_of"))     # forwarding pages
+        assert ("cloudflareinsights" in html) != uncounted, key
     assert (ROOT / "public" / "assets" / "js" / "staff.js").is_file()
 
 

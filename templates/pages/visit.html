@@ -38,7 +38,7 @@
   </div>
 </section>
 
-<section class="ed-block ed-block--last" aria-labelledby="getting-here"{{ edit_attr(edit_page, "Edit “Getting here”") }}>
+<section class="ed-block" aria-labelledby="getting-here"{{ edit_attr(edit_page, "Edit “Getting here”") }}>
   <h2 id="getting-here" class="ed-section-title">{{ page.getting_here.heading }}</h2>
   <div class="visit-facts">
 {% for s in page.getting_here.sections %}
@@ -49,7 +49,25 @@
 {% endfor %}
   </div>
 </section>
-{% if more_sections %}
-{{ sections.render(more_sections) }}
+
+{#- FAQ (content/faq.json): a part of this page. Answers use Layers' own
+    published wording where it exists (the "You asked. We answered." Instagram
+    post, Apr 2026; Square item descriptions; the approved site copy).
+    "{hours}" in an answer becomes a "See current hours" link. Native
+    details/summary: accessible, works with JS off. #}
+{%- set faq = parts.faq %}
+<section id="{{ faq.anchor }}" class="part faq" aria-labelledby="faq-title">
+  <h2 id="faq-title" class="part__title"{{ edit_attr(faq.edit_page, "Edit the FAQ: the title") }}>{{ faq.page.title }}</h2>
+  <div class="wrap wrap--narrow"{{ edit_attr(faq.edit_page, "Edit the questions and answers") }}>
+{% for q in faq.page["items"] %}
+    <details class="faq__item">
+      <summary><span>{{ q.question }}</span>{{ icons.chevron() }}</summary>
+      {{ faq_answer(q.answer) }}
+    </details>
+{% endfor %}
+  </div>
+</section>
+{% if more_sections or faq.more_sections %}
+{{ sections.render(more_sections + faq.more_sections) }}
 {% endif %}
 {% endblock %}

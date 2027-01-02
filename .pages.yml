@@ -952,9 +952,9 @@ content:
                 component: page-photo
                 description: "A wide strip: a big landscape photo, at least 1,200 pixels wide. With fewer than 2 chapters it goes after the last one."
               - name: journey
-                label: Wide photo after chapter 4
+                label: Wide photo after chapter 3
                 component: page-photo
-                description: "A wide strip: a big landscape photo, at least 1,200 pixels wide. With fewer than 4 chapters it goes after the last one."
+                description: "A wide strip: a big landscape photo, at least 1,200 pixels wide. With fewer than 3 chapters it goes after the last one."
               - name: make_1
                 label: Closing photo, left
                 component: page-photo
@@ -988,17 +988,6 @@ content:
                 label: Closing line
                 type: string
                 description: "Optional — a short line at the end of the chapter."
-          - name: pillars
-            label: Principles
-            type: object
-            list:
-              min: 1
-              collapsible:
-                collapsed: false
-                summary: "{name}"
-            fields:
-              - {name: name, label: Name, type: string, required: true}
-              - {name: description, label: Description, type: text, required: true}
           - name: closing
             label: Closing
             type: object

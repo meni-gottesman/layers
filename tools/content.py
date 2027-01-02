@@ -956,7 +956,7 @@ PAGE_SCHEMAS = {
             "open_1": Photo("Opening photo, left"),
             "open_2": Photo("Opening photo, right"),
             "philosophy": Photo("Wide photo after chapter 2", full_width=True),
-            "journey": Photo("Wide photo after chapter 4", full_width=True),
+            "journey": Photo("Wide photo after chapter 3", full_width=True),
             "make_1": Photo("Closing photo, left"),
             "make_2": Photo("Closing photo, right"),
         }),
@@ -966,7 +966,6 @@ PAGE_SCHEMAS = {
             "body": Text("Text", markdown=True),
             "closing_line": Text("Closing line"),
         }), min=1, item_label=summary_label("Chapter", "title")),
-        "pillars": PILLARS,
         "closing": Obj("Closing", {
             "statement": _heading("Statement"),
             "order_label": _cta("Order button text"),

@@ -2071,3 +2071,13 @@ a.arrow-row:hover .arrow-row__name{text-decoration-color:currentColor}
 .drawer__nav .drawer__sub a:is(:hover,[aria-current]){color:var(--bop)}
 .page-catering .story-head .eyebrow{display:none}
 .tabs+.ed-split{margin-top:clamp(14px,1.6vw,22px)}
+
+/* A part of a page (What we make, A Day at Layers, the FAQ): one title size, one space above */
+.part{padding-top:var(--edge);scroll-margin-top:var(--header-h)}
+.part__title{margin:0 auto var(--space);padding:0 var(--g);max-width:18em;text-align:center;text-wrap:balance;
+  font:400 clamp(34px,4.4vw,64px)/1.07 var(--serif);letter-spacing:-.03em;color:var(--bop)}
+.part .steps{padding-top:var(--space)}
+.album-grids:has(+.part){padding-bottom:0}
+.story-close p{margin:16px 0 0}
+.part .steps h3::before{content:none}
+.part .steps h3{color:var(--bop);letter-spacing:-.025em;line-height:1.08;font-size:clamp(28px,3.4vw,44px)}

@@ -1,0 +1,16 @@
+{#- The old address of a page that is a part of another one now (PAGE_CONFIG
+    part_of): forwards there at once. The relative address works at the
+    site's root and under the preview's /layers/. -#}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{ seo.title }}</title>
+<meta http-equiv="refresh" content="0; url=..{{ moved_to|replace("#", "/#") }}">
+</head>
+<body class="{{ cfg.body }}">
+<p><a href="{{ moved_to }}">{{ page.title }}</a></p>
+</body>
+</html>

@@ -69,28 +69,6 @@
       "closing_line": "Real ingredients. Intentional recipes. Nothing unnecessary."
     }
   ],
-  "pillars": [
-    {
-      "name": "No ice",
-      "description": "Frozen fruit brings the cold without diluting the flavor."
-    },
-    {
-      "name": "No water",
-      "description": "Full flavor and satisfying texture, without watering things down."
-    },
-    {
-      "name": "No refined sugar or syrups",
-      "description": "Natural sweetness comes from whole ingredients."
-    },
-    {
-      "name": "House-made bases",
-      "description": "Developed in-house for better control over ingredients, flavor, and texture."
-    },
-    {
-      "name": "Functional ingredients",
-      "description": "Chosen with intention to support the purpose of each recipe."
-    }
-  ],
   "closing": {
     "statement": "Real Food. Functional Fuel.",
     "order_label": "Order on Square",

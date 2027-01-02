@@ -212,10 +212,10 @@ def test_an_empty_text_section_is_left_out(repo):
     assert 'data-edit-label="Edit section 2 (quote) under More sections"' in html      # still numbered as in the CMS
 
 
-@pytest.mark.parametrize("key", ["story", "how", "what"])
-def test_sections_come_before_the_closing_words(repo, key):
+@pytest.mark.parametrize("key, shown", [("story", "story"), ("how", "how"), ("what", "how")])
+def test_sections_come_before_the_closing_words(repo, key, shown):
     edit(repo, f"pages/{key}.json", lambda d: d.update(sections=[{"type": "quote", "quote": "Hi"}]))
-    html = site(repo).render(key)
+    html = site(repo).render(shown)
     assert html.index('<div class="more more--gap more--before-close">') < html.index('<section class="story-close"')
     assert html.index("</section>", html.index('<section class="story-close"')) > html.rindex("more-quote")
 
