@@ -2042,13 +2042,15 @@ a.arrow-row:hover .arrow-row__name{text-decoration-color:currentColor}
 .opening{border-radius:0 0 var(--round) var(--round);overflow:hidden}
 .foot{border-radius:var(--round) var(--round) 0 0}
 .drawer{border-radius:0 var(--round) var(--round) 0}
-.runclub__photos,.ed-tile--wide,.ed-row,.ed-split,.loc__media{margin-inline:var(--g)}
+.order-card__photo,.runclub__photos,.ed-tile--wide,.ed-row,.ed-split,.loc__media{margin-inline:var(--g)}
 .ed-row{gap:var(--seam)}
 .album-grid__photos,.ed--community .ed-row{column-gap:var(--seam)}
 .ed-row .ed-tile--wide,.page-home :is(.ed--fresh,.ed--products,.ed--specials,.ed--film) :is(.ed-row,.ed-tile--wide){margin-inline:0}
+.order-card{padding-top:var(--space)}
 .sheet__media{flex-shrink:0}
 .sheet__media img{border-radius:var(--round)}
 .sheet__close{border-radius:var(--pill)}
+@media (min-width:768px){.order-card__photo{margin-right:0}}
 @media (min-width:821px){.ed-split__text{padding-right:0}}
 @media (min-width:1024px){.loc__media{margin-right:0}}
 @media (max-width:820px){.page-visit .ed-split__text{padding-inline:0}}
@@ -2069,22 +2071,3 @@ a.arrow-row:hover .arrow-row__name{text-decoration-color:currentColor}
 .drawer__nav .drawer__sub a:is(:hover,[aria-current]){color:var(--bop)}
 .page-catering .story-head .eyebrow{display:none}
 .tabs+.ed-split{margin-top:clamp(14px,1.6vw,22px)}
-
-/* The best of the two designs. From Common Supply, her reference: the calm, the
-   order, the shape. From the October site: food in full colour, headlines with
-   confidence, and one button that stands out. */
-.card-title,.runclub__title,.ed--community .ed-statement,.runclub--page .runclub__title,.story-head__title{
-  font-size:clamp(38px,6.4vw,84px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
-.order-card{grid-template-columns:1fr 1fr;gap:var(--seam);padding:var(--space) var(--g) var(--edge)}
-.order-card__photo{display:block}
-.order-card__photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
-.order-card__body{grid-column:1/-1;padding:calc(var(--space) - var(--seam)) 0 0}
-.order-card .card-title{font-size:clamp(32px,3.3vw,48px);line-height:1.08}
-@media (min-width:1024px){
-  .order-card{grid-template-columns:repeat(3,1fr)}
-  .order-card__body{grid-column:auto;padding:0 0 0 clamp(20px,3vw,48px)}
-  .order-card .arrow-row{font-size:clamp(22px,2vw,30px)}
-  .order-card .arrow-row--soon{font-size:clamp(18px,1.6vw,23px)}
-}
-main :is(.pill--lg,.ed-ctas .btn).is-order{background:var(--bop);color:var(--warm-white);box-shadow:none}
-main :is(.pill--lg,.ed-ctas .btn).is-order:hover{background:var(--bop-deep)}

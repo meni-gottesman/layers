@@ -82,9 +82,7 @@ def test_order_ahead_links_to_the_square_categories_and_says_coming_soon(repo):
     for name in ("Layers Breakfast Plates", "Layers Coffee"):
         assert (f'<span class="arrow-row arrow-row--soon"><span class="arrow-row__arrow" aria-hidden="true">↳</span>'
                 f'<span class="arrow-row__name">{name}</span><span class="tag">Coming soon</span></span>') in card
-    assert card.count('<a class="arrow-row"') == 3                    # coming soon: not links
-    # the two photos open the category they show
-    assert re.findall(r'class="order-card__photo" href="[^"#]+#([^"]+)"', card) == [ids["Bowls"], ids["Smoothies"]]
+    assert card.count("<a ") == 3                                    # coming soon: not links
     edit(repo, "pages/home.json", lambda d: d["order"]["categories"].insert(0, {"name": "Layers Tea", "coming_soon": True}))
     assert site(repo).render("home").index("Layers Tea") < site(repo).render("home").index("Layers Bowls")
 
